@@ -1,0 +1,18 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import { getArticles } from '../../lib/data';
+const articles = await getArticles();
+const cats = [...new Set(articles.map((a) => a.data.category))];
+---
+<Base title="机场测评深度文章：方法、网络、套餐与风险 | 机场观察" description="机场观察原创深度文章目录，覆盖机场测评方法、网络性能指标、套餐价格计算、客户端与协议、售后退款风险以及品牌长期运营观察。" searchType="文章" crumbs={[{ name: '深度文章', href: '/articles/' }]}>
+  <PageHead kicker="Editorial" title="机场测评深度文章" lede={`${articles.length} 篇原创文章，按主题分组。方法论与知识研究为主，涉及品牌数据处注明来源与日期。`} />
+  <div class="wrap section">
+    {cats.map((c) => (
+      <div style="margin-bottom:40px"><SectionHead title={c} />
+        <ul class="index-list">{articles.filter((a) => a.data.category === c).map((a) => <li><span class="n">{String(a.data.number).padStart(2, '0')}</span><div><a href={`/articles/${a.id}/`}>{a.data.title}</a><p>{a.data.description}</p></div></li>)}</ul>
+      </div>
+    ))}
+  </div>
+</Base>

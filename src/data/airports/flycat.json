@@ -1,0 +1,228 @@
+{
+  "id": "AO-004",
+  "order": 4,
+  "slug": "flycat",
+  "name": "飞猫云",
+  "nameEn": "FlyCat Cloud",
+  "founded": null,
+  "promoUrl": "https://flycat1.flycatvipaff.cc/#/?code=N50J15HY",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "多地区覆盖的 IPLC 专线机场，入门 ¥25/月含 150 GB，另有 ¥84 学生年付版",
+  "highlights": [
+    "节点地区最广之一（含韩国、东南亚、欧洲、南美），单节点最高 2.5Gbps"
+  ],
+  "audiences": [
+    "学生群体",
+    "低预算用户",
+    "机场新手",
+    "AI 轻度用户",
+    "日常浏览用户",
+    "开发者与学习用户",
+    "轻度流媒体用户",
+    "低频使用用户"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国",
+      "韩国",
+      "马来西亚",
+      "越南",
+      "菲律宾",
+      "泰国",
+      "印度",
+      "英国",
+      "法国",
+      "德国",
+      "阿根廷"
+    ],
+    "nodeCount": 63,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国、韩国、马来西亚、越南、菲律宾、泰国、印度、英国、法国、德国、阿根廷等，共 63 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 20
+      },
+      {
+        "region": "台湾",
+        "count": 10
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      },
+      {
+        "region": "韩国",
+        "count": 3
+      }
+    ],
+    "regionCountNote": "香港 20、台湾 10、日本 10、新加坡 10、美国 10、韩国 3",
+    "lineTypes": [
+      "全 IPLC 专线"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "protocolText": "Shadowsocks、VLESS",
+    "multiplier": "全节点 1x 倍率，高峰不降速"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "星耀版",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 25,
+        "quarter": 67,
+        "half": 127,
+        "year": 240
+      },
+      "note": null,
+      "raw": "150 GB/月，月付 ¥25｜季付 ¥67｜半年付 ¥127｜年付 ¥240"
+    },
+    {
+      "category": "periodic",
+      "name": "星环版",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 45,
+        "quarter": 121,
+        "half": 229,
+        "year": 432
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥45｜季付 ¥121｜半年付 ¥229｜年付 ¥432"
+    },
+    {
+      "category": "periodic",
+      "name": "银河版",
+      "trafficGB": 600,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 85,
+        "quarter": 229,
+        "half": 433,
+        "year": 816
+      },
+      "note": null,
+      "raw": "600 GB/月，月付 ¥85｜季付 ¥229｜半年付 ¥433｜年付 ¥816"
+    },
+    {
+      "category": "periodic",
+      "name": "宇宙版",
+      "trafficGB": 1000,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 150,
+        "quarter": 400,
+        "half": 750,
+        "year": 1360
+      },
+      "note": null,
+      "raw": "1000 GB/月，月付 ¥150｜季付 ¥400｜半年付 ¥750｜年付 ¥1360"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "学生版",
+      "trafficGB": 50,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 84
+      },
+      "note": "每月自动刷新",
+      "raw": "50 GB/月，¥84/年（每月自动刷新）"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "不限时套餐",
+      "trafficGB": 1000,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 680
+      },
+      "note": "用完可付费重置，¥612",
+      "raw": "1000 GB，¥680（用完可付费重置，¥612）"
+    },
+    {
+      "category": "dedicated",
+      "name": "定制套餐",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 550
+      },
+      "note": "独享原生 IP、可选地区、独立带宽，细节以客服报价为准",
+      "raw": "500 GB/月，¥550/月（独享原生 IP、可选地区、独立带宽，细节以客服报价为准）"
+    }
+  ],
+  "longTermNotes": [
+    "年付 8 折、两年付 7 折、三年付 6 折，长期有效"
+  ],
+  "trafficRules": [
+    "季付及以上从购买日起每 30 天刷新流量，未用完的流量不结转",
+    "高峰不降速，单节点最高 2.5Gbps"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [],
+    "platformText": null,
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "支持导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "supported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "TikTok"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "crossBorder": null,
+    "ipNote": "使用原生 IP",
+    "checks": []
+  },
+  "coupon": {
+    "code": "flycat888",
+    "discount": "8 折",
+    "applies": "季付及以上周期套餐",
+    "excludes": "月付",
+    "limit": "新用户专享"
+  },
+  "support": {
+    "channels": null,
+    "hours": null,
+    "refund": null,
+    "trial": null,
+    "payment": null,
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

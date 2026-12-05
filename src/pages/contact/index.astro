@@ -1,0 +1,11 @@
+---
+import Plain from '../../layouts/Plain.astro';
+const email = import.meta.env.PUBLIC_CONTACT_EMAIL;
+---
+<Plain title="联系机场观察与数据纠错 | 机场观察" h1="联系与纠错" kicker="Contact" description="机场观察的联系方式与纠错提交说明，包括需要附带的证据、隐私遮盖要求，以及品牌账户和售后问题应联系对应品牌客服。">
+  <h2>联系本站</h2>
+  {email ? <p>邮箱：<a href={`mailto:${email}`}>{email}</a></p> : <p>对外联系邮箱尚未公布。公布后将在本页显示。</p>}
+  <h2>纠错请附带</h2><ul><li>页面地址与有误内容</li><li>正确信息与证据来源</li><li>如为品牌方，请说明身份</li></ul>
+  <p>请勿发送账号密码、订阅链接或 Token。</p>
+  <h2>账户与售后问题</h2><p>订单、退款、节点连接问题请通过所购品牌官网联系其客服。本站无法代办。</p>
+</Plain>

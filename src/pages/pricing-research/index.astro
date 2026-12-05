@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import { getAirports } from '../../lib/data';
+import { entryMonthly, lowestUnit, perGB, yuan, unitPrice } from '../../lib/pricing';
+const airports = await getAirports();
+const packs = airports.flatMap((a) => a.plans.filter((p) => p.category === 'traffic-pack' && p.prices.once).map((p) => ({ a, p }))).sort((x, y) => unitPrice(x.p)! - unitPrice(y.p)!);
+const yearly = airports.flatMap((a) => a.plans.filter((p) => p.category === 'yearly-mini').map((p) => ({ a, p }))).sort((x, y) => x.p.prices.year! - y.p.prices.year!);
+---
+<Base title="机场套餐价格研究：月付、年付与流量包 | 机场观察" description="对 20 个机场品牌的周期套餐、年付小包与不限时流量包做标价研究，计算每 GB 单价，说明优惠适用范围与长周期付款风险。" searchType="套餐研究" crumbs={[{ name: '套餐价格研究', href: '/pricing-research/' }]}>
+  <PageHead kicker="Pricing Research" title="机场套餐价格研究" lede="价格版本：2026-12-03 资料（大佬云 12-04 收录）。标价以结算页为准。" />
+  <div class="wrap section">
+    <p><a href="/reports/price-snapshot-2026-12/">价格快照专项研究</a> · <a href="/rankings/cost/">套餐成本比较榜</a> · <a href="/tools/per-gb/">单价计算器</a> · <a href="/tools/fit/">套餐适用性评估</a></p>
+    <SectionHead title="周期套餐入门价" />
+    <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">品牌</th><th scope="col">入门套餐</th><th scope="col">月付 / 流量</th><th scope="col">最低单价</th><th scope="col">优惠码（资料）</th></tr></thead>
+      <tbody>{airports.map((a) => { const p = entryMonthly(a)!; return <tr><th scope="row" data-label="品牌"><a href={`/brands/${a.slug}/`}>{a.name}</a></th><td data-label="套餐">{p.name}</td><td data-label="月付">{yuan(p.prices.month!)} / {p.trafficGB} GB</td><td data-label="最低单价">{perGB(lowestUnit(a))}</td><td data-label="优惠码">{a.coupon ? `${a.coupon.code}${a.coupon.discount ? `（${a.coupon.discount}）` : '（折扣未说明）'}` : '无'}</td></tr>; })}</tbody></table></div>
+  </div>
+  <section class="section tint"><div class="wrap grid12">
+    <div class="c6"><SectionHead title="年付小包（按年价从低到高）" /><ul class="index-list">{yearly.map(({ a, p }, i) => <li><span class="n">{i + 1}</span><div><a href={`/brands/${a.slug}/`}>{a.name} · {p.name}</a><p>{yuan(p.prices.year!)}/年 · {p.trafficGB} GB/月 · {perGB(unitPrice(p))}/GB</p></div></li>)}</ul></div>
+    <div class="c6"><SectionHead title="不限时流量包（单价最低的 12 个）" desc="“不限时”指流量不过期，不保证服务永久存在。" /><ul class="index-list">{packs.slice(0, 12).map(({ a, p }, i) => <li><span class="n">{i + 1}</span><div><a href={`/brands/${a.slug}/`}>{a.name} · {p.name}</a><p>{p.trafficGB} GB · {yuan(p.prices.once!)} · {perGB(unitPrice(p))}/GB</p></div></li>)}</ul></div>
+  </div></section>
+</Base>

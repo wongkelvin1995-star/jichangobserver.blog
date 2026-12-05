@@ -1,0 +1,15 @@
+---
+// 条款与说明：只展示该品牌资料确认的内容，不套用其他品牌政策。
+import type { Airport } from '../../types';
+interface Props { a: Airport }
+const { a } = Astro.props;
+const s = a.support;
+---
+<dl class="kv">
+  <dt>支付方式</dt><dd>{s.payment ? s.payment : '品牌资料未说明，请以结算页为准。'}</dd>
+  <dt>客服渠道</dt><dd>{[s.channels, s.hours].filter(Boolean).join('；') || '品牌资料未说明。'}</dd>
+  <dt>售后协助</dt><dd>{s.channels || s.hours ? `遇到节点无法连接或其他使用问题，可通过${a.name}官网联系官方客服。` : '请在购买前确认可用的客服入口。'}</dd>
+  <dt>退款申请</dt><dd>{s.refund ? `${s.refund}。具体以品牌官方售后政策为准，本站不承诺可退款。` : '品牌资料未说明退款政策，付款前请向客服取得书面答复。'}</dd>
+  <dt>试用</dt><dd>{s.trial ?? '品牌资料未说明。'}</dd>
+  <dt>防骗提醒</dt><dd>{s.antiFraud ?? '只通过官网注册购买，价格与优惠以结算页为准。'}</dd>
+</dl>

@@ -1,0 +1,263 @@
+{
+  "id": "AO-001",
+  "order": 1,
+  "slug": "lingdong",
+  "name": "灵动云",
+  "nameEn": "LingDongYun",
+  "founded": "2026 年 7 月",
+  "promoUrl": "https://varnexa.lingdongaff.com/#/?code=kvkETGFJ",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "主打 IEPL / IPLC 专线，全节点 1x 倍率、不限设备，月付 ¥20 起",
+  "highlights": [
+    "IEPL / IPLC 优化线路",
+    "官方客户端，上手更简单",
+    "套餐选择灵活，入门门槛较低",
+    "适合多种网络使用场景",
+    "部分套餐支持第三方客户端",
+    "官方客服与使用指导"
+  ],
+  "audiences": [
+    "AI 人工智能爱好者",
+    "海外流媒体用户",
+    "机场新手与普通用户",
+    "跨境电商与远程办公人员",
+    "学生与科研学习用户",
+    "注重性价比的用户",
+    "多设备网络用户",
+    "第三方客户端进阶用户"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 60,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 20
+      },
+      {
+        "region": "台湾",
+        "count": 10
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      }
+    ],
+    "regionCountNote": "香港 20、台湾 10、日本 10、新加坡 10、美国 10",
+    "lineTypes": [
+      "IEPL 专线 + BGP 智能调度，穿云套餐为 IPLC 专线"
+    ],
+    "protocols": [
+      "Shadowsocks"
+    ],
+    "protocolText": "Shadowsocks",
+    "multiplier": "全节点统一 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "拂风",
+      "trafficGB": 100,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 20,
+        "quarter": 57,
+        "half": 108,
+        "year": 204,
+        "two": 384,
+        "three": 540
+      },
+      "note": null,
+      "raw": "100 GB/月，月付 ¥20｜季付 ¥57｜半年付 ¥108｜年付 ¥204｜两年付 ¥384｜三年付 ¥540"
+    },
+    {
+      "category": "periodic",
+      "name": "驭浪",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 50,
+        "quarter": 142.5,
+        "half": 270,
+        "year": 510,
+        "two": 960,
+        "three": 1350
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥50｜季付 ¥142.5｜半年付 ¥270｜年付 ¥510｜两年付 ¥960｜三年付 ¥1350"
+    },
+    {
+      "category": "periodic",
+      "name": "破晓",
+      "trafficGB": 700,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 100,
+        "quarter": 285,
+        "half": 540,
+        "year": 1020,
+        "two": 1920,
+        "three": 2700
+      },
+      "note": null,
+      "raw": "700 GB/月，月付 ¥100｜季付 ¥285｜半年付 ¥540｜年付 ¥1020｜两年付 ¥1920｜三年付 ¥2700"
+    },
+    {
+      "category": "periodic",
+      "name": "凌霄",
+      "trafficGB": 1500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 180,
+        "quarter": 513,
+        "half": 972,
+        "year": 1836,
+        "two": 3456,
+        "three": 4860
+      },
+      "note": null,
+      "raw": "1500 GB/月，月付 ¥180｜季付 ¥513｜半年付 ¥972｜年付 ¥1836｜两年付 ¥3456｜三年付 ¥4860"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "穿云（IPLC 专线）",
+      "trafficGB": 70,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 99
+      },
+      "note": "每 30 天刷新",
+      "raw": "70 GB/月，¥99/年（每 30 天刷新）"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "闲云",
+      "trafficGB": 150,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 199
+      },
+      "note": null,
+      "raw": "150 GB，¥199"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "惊云",
+      "trafficGB": 400,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 499
+      },
+      "note": null,
+      "raw": "400 GB，¥499"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "飞云",
+      "trafficGB": 800,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 899
+      },
+      "note": null,
+      "raw": "800 GB，¥899"
+    },
+    {
+      "category": "dedicated",
+      "name": "至尊私人定制",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 680
+      },
+      "note": "独立带宽、专属公网 IP，约 2–3 个工作日交付",
+      "raw": "500 GB/月，¥680/月（独立带宽、专属公网 IP，约 2–3 个工作日交付）"
+    }
+  ],
+  "longTermNotes": [
+    "季付 95 折、半年付 9 折、年付 85 折、两年付 8 折、三年付 75 折"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "月内流量用完，可购买同档重置包，价格等于该套餐月付价",
+    "穿云套餐从购买日起每 30 天刷新 70 GB",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows、macOS、Android、iOS（见资料品牌概述）",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "关于订阅链接需要询问客服获取订阅链接最新情报",
+    "thirdPartyText": "关于第三方客户端，订阅链接支持导入兼容的第三方客户端，但是相关资讯必须通过客服渠道确认。",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用；已购套餐不受影响，登录客户端即可继续使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "apply",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "HBO",
+      "YouTube",
+      "TikTok",
+      "Abema",
+      "Spotify"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Midjourney"
+    ],
+    "crossBorder": "至尊私人定制适合跨境电商、独立站与 TikTok 直播；站长实测（2026-11-10，日本5）：IPCheck.ing 连通性测试 23 项服务全部可用，含 ChatGPT、Claude、Gemini、Perplexity、YouTube、TikTok、Spotify 等",
+    "ipNote": null,
+    "checks": [
+      "站长实测（2026-11-10，日本5）：IPCheck.ing 连通性测试 23 项服务全部可用，含 ChatGPT、Claude、Gemini、Perplexity、YouTube、TikTok、Spotify 等",
+      "站长实测：ChatGPT 实际打开可正常使用"
+    ]
+  },
+  "coupon": {
+    "code": "ld888",
+    "discount": "8 折",
+    "applies": "拂风、驭浪、破晓、凌霄四档周期套餐（含长周期）",
+    "excludes": "穿云、不限时流量包、至尊私人定制",
+    "limit": null
+  },
+  "support": {
+    "channels": "Crisp 在线客服、工单、Telegram 公告频道",
+    "hours": "工单 24 小时内回复",
+    "refund": "可申请退款与升级补差价，具体条件以平台指引为准",
+    "trial": "无免费试用",
+    "payment": null,
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

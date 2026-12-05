@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import { getAirports, getReviews, getBenchmarks } from '../../lib/data';
+import { CATEGORIES } from '../../lib/categories';
+import StatusMini from '../../components/status/StatusMini.astro';
+const airports = await getAirports();
+const reviews = (await getReviews()).sort((x, y) => airports.findIndex((a) => a.slug === x.data.brand) - airports.findIndex((a) => a.slug === y.data.brand));
+const bench = await getBenchmarks();
+const others = airports.filter((a) => !reviews.some((r) => r.data.brand === a.slug));
+---
+<Base title="机场测评报告目录：品牌深度评测与专题 | 机场观察" description="机场观察的机场测评报告目录：有站长实测记录的品牌深度评测、稳定性与性价比等七个专题，以及尚待实测品牌的资料档案入口。" searchType="测评报告" crumbs={[{ name: '机场测评', href: '/reviews/' }]}>
+  <PageHead kicker="Review Gazette" title="机场测评报告目录" lede="独立测评报告只为取得站长测试记录的品牌建立。其余品牌先归入档案，避免用同一份资料写出两篇重复内容。" />
+  <div class="wrap section">
+    <SectionHead title="品牌深度测评" />
+    <ul class="index-list">{reviews.map((r) => { const a = airports.find((x) => x.slug === r.data.brand)!; return <li><span class="n">{String(a.order).padStart(2, '0')}</span><div><a href={`/reviews/${a.slug}/`}>{a.name}机场测评</a><p>{r.data.summary}</p><p>记录 {bench.filter((b) => b.brand === a.slug).length} 条 · 更新 {r.data.updatedAt.toISOString().slice(0, 10)}</p><div style="max-width:420px"><StatusMini slug={a.slug} name={a.name} /></div></div></li>; })}</ul>
+  </div>
+  <section class="section tint"><div class="wrap"><SectionHead title="专题测评" /><ul class="cards">{CATEGORIES.map((c) => <li class="card"><h3><a href={`/reviews/${c.slug}/`}>{c.h1}</a></h3><p>{c.description}</p></li>)}</ul></div></section>
+  <section class="section"><div class="wrap"><SectionHead title="尚待站长实测的品牌" desc="可阅读资料档案；部分含品牌方提供的测速。" />
+    <ul class="tags">{others.map((a) => <li class="tag"><a href={`/brands/${a.slug}/`}>{a.name}</a>{bench.some((b) => b.brand === a.slug) ? ' · 有品牌方测速' : ''}</li>)}</ul></div></section>
+</Base>

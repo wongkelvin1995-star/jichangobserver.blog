@@ -1,0 +1,66 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import StatusBadge from '../../components/status/StatusBadge.astro';
+import DayStrip from '../../components/status/DayStrip.astro';
+import Legend from '../../components/status/Legend.astro';
+import { getAirports, getBenchmarks, benchmarkDateText, benchmarkTimeText, getReviews } from '../../lib/data';
+import { days, nodeDays, signals, today } from '../../lib/status';
+import { samples, summarize, downStreak, stagePeriods, monthPeriods, periodState, OBSERVATION_START } from '../../lib/status-core';
+export async function getStaticPaths() {
+  return (await getAirports()).map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const list = samples(days, a.slug);
+const all = summarize(list, OBSERVATION_START, today);
+const streak = downStreak(list);
+const periods = [...stagePeriods(), ...monthPeriods(today)];
+const nodes = nodeDays.flatMap((d) => d.records.filter((r) => r.brand === a.slug).map((r) => ({ ...r, date: d.date }))).reverse();
+const bench = (await getBenchmarks()).filter((b) => b.brand === a.slug);
+const mine = signals.filter((s) => s.brand === a.slug);
+const reviewed = (await getReviews()).some((r) => r.data.brand === a.slug);
+const host = list.at(-1)?.host ?? new URL(a.officialSite ?? a.promoUrl!).host;
+const manual = ['公告渠道', '客服与工单', '注册与支付'];
+const description = `${a.name}连接稳定性观察：官网入口近 30 天逐日记录、有效检测次数、异常与缺测情况、节点记录和停服风险信号，自 ${OBSERVATION_START} 起累积。`;
+---
+<Base title={`${a.name}在线状态与连接稳定性观察 | 机场观察`} description={description} searchType="连接观察" crumbs={[{ name: '连接观察', href: '/status/' }, { name: a.name, href: `/status/${a.slug}/` }]}>
+  <PageHead kicker={`连接观察 ${a.id}`} title={`${a.name}连接稳定性观察`} lede={`观测对象：${host}（${a.officialSite ? '资料所列官网' : '推广链接域名根路径'}）。观察起点 ${OBSERVATION_START}。`}>
+    <p style="margin:14px 0 0"><StatusBadge list={list} /></p>
+  </PageHead>
+  <div class="wrap section">
+    <dl class="stats">
+      <div class="stat"><dt>连接正常率</dt><dd>{all.rate === null ? '—' : `${all.rate}%`}<small>{all.rate === null ? '记录不足' : ''}</small></dd></div>
+      <div class="stat"><dt>有效检测</dt><dd>{all.checks}<small>次</small></dd></div>
+      <div class="stat"><dt>异常</dt><dd>{all.failedChecks}<small>次 / {all.issueDays} 天</small></dd></div>
+      <div class="stat"><dt>缺测</dt><dd>{all.missingPercent}<small>%</small></dd></div>
+      <div class="stat"><dt>响应耗时中位数</dt><dd>{all.medianMs ?? '—'}<small>{all.medianMs === null ? '' : 'ms'}</small></dd></div>
+    </dl>
+    <div style="margin-top:26px"><SectionHead title="近 30 天记录" /><Legend /><DayStrip list={list} name={a.name} /></div>
+    <div style="margin-top:30px" class="tablebox"><table class="rtable"><caption>最近检测明细（最多 60 条）</caption><thead><tr><th scope="col">时间</th><th scope="col">结果</th><th scope="col">HTTP</th><th scope="col">耗时</th><th scope="col">说明</th></tr></thead>
+      <tbody>{[...list].reverse().slice(0, 60).map((s) => <tr><th scope="row" data-label="时间">{s.time.slice(0, 16).replace('T', ' ')}</th><td data-label="结果">{s.ok ? '可访问' : '异常'}</td><td data-label="HTTP">{s.http ?? '—'}</td><td data-label="耗时">{s.ms === null ? '—' : `${s.ms} ms`}</td><td data-label="说明">{s.error ?? (s.http && s.http >= 400 ? '服务器有响应，返回拦截或错误页' : '')}</td></tr>)}</tbody></table></div>
+    {!list.length && <p>尚无检测记录。</p>}
+  </div>
+  <section class="section tint"><div class="wrap">
+    <SectionHead title="分阶段汇总" desc="进行中的周期按已有记录累计，尚未开始的不显示数值。" />
+    <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">周期</th><th scope="col">日期</th><th scope="col">检测 / 异常</th><th scope="col">正常率</th><th scope="col">状态</th></tr></thead>
+      <tbody>{periods.map((p) => { const st = periodState(p, days, today); const s = summarize(list, p.from, p.to < today ? p.to : today); return <tr><th scope="row" data-label="周期">{st === 'published' ? <a href={`/status/reports/${p.id}/`}>{p.title}</a> : p.title}</th><td data-label="日期">{p.from} 至 {p.to}</td><td data-label="检测">{st === 'upcoming' ? '—' : `${s.checks} / ${s.failedChecks}`}</td><td data-label="正常率">{st === 'upcoming' || s.rate === null ? '记录不足' : `${s.rate}%`}</td><td data-label="状态">{{ upcoming: '未开始', running: '记录中', published: '已发布', insufficient: '记录不足' }[st]}</td></tr>; })}</tbody></table></div>
+  </div></section>
+  <section class="section"><div class="wrap grid12">
+    <div class="c6">
+      <SectionHead title="停服风险信号" desc="单一信号不足以下结论。" />
+      <dl class="kv">
+        <dt>官网入口</dt><dd>{!list.length ? '尚无记录' : streak >= 3 ? `连续 ${streak} 个记录日无法访问，待核实` : list.at(-1)!.ok ? '最近一次可访问' : '最近一次异常，需继续观察'}</dd>
+        <dt>节点连通</dt><dd>{nodes.length ? `最近记录 ${nodes[0]!.date} ${nodes[0]!.time}：${nodes[0]!.responded}/${nodes[0]!.total} 有读数` : '观察起点后尚无节点记录'}</dd>
+        {manual.map((t) => { const x = mine.filter((s) => s.type === t).at(-1); return (<><dt>{t}</dt><dd>{x ? `${x.date}：${x.detail}（${x.status}；来源：${x.source}）` : '尚未记录'}</dd></>); })}
+      </dl>
+    </div>
+    <div class="c6">
+      <SectionHead title="节点记录" desc="节点记录需要账户在客户端内测试，由站长提供。" />
+      {nodes.length ? <ul class="index-list">{nodes.slice(0, 10).map((r, i) => <li><span class="n">{i + 1}</span><div><strong>{r.date} {r.time}</strong><p>{r.responded}/{r.total} 有读数 · 中位数 {r.medianMs ?? '—'} ms{r.timeouts.length ? ` · 超时：${r.timeouts.slice(0, 8).join('、')}` : ''}</p></div></li>)}</ul> : <p>观察起点之后尚无节点记录。</p>}
+      {bench.length > 0 && (<><h3 style="margin-top:20px">起点之前的测试记录</h3><ul style="list-style:disc;padding-left:1.3em">{bench.map((b) => <li><a href={`/benchmarks/${b.id}/`}>{benchmarkDateText(b)} {benchmarkTimeText(b)} · {b.tool}</a></li>)}</ul></>)}
+    </div>
+  </div>
+  <div class="wrap"><p><a href="/status/">← 全部机场连接观察</a> · <a href={`/brands/${a.slug}/`}>{a.name}品牌档案</a>{reviewed && <> · <a href={`/reviews/${a.slug}/`}>{a.name}测评报告</a></>} · <a href="/status/#judge">如何判断停服风险</a></p></div>
+  </section>
+</Base>

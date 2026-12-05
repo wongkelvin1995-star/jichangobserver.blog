@@ -1,0 +1,19 @@
+---
+import ReviewDetail from '../../components/reviews/ReviewDetail.astro';
+import CategoryPage from '../../components/reviews/CategoryPage.astro';
+import { CATEGORIES } from '../../lib/categories';
+import { getAirports, getReviews, getBenchmarks } from '../../lib/data';
+
+export async function getStaticPaths() {
+  const airports = await getAirports();
+  const bench = await getBenchmarks();
+  const reviews = (await getReviews()).map((r) => ({
+    params: { slug: r.data.brand },
+    props: { kind: 'review' as const, a: airports.find((a) => a.slug === r.data.brand)!, r: r.data, bench: bench.filter((b) => b.brand === r.data.brand) },
+  }));
+  const cats = CATEGORIES.map((c) => ({ params: { slug: c.slug }, props: { kind: 'category' as const, slug: c.slug } }));
+  return [...reviews, ...cats];
+}
+const props = Astro.props;
+---
+{props.kind === 'review' ? <ReviewDetail a={props.a} r={props.r} bench={props.bench} /> : <CategoryPage c={CATEGORIES.find((c) => c.slug === props.slug)!} />}

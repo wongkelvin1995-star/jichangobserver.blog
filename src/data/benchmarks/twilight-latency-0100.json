@@ -1,0 +1,83 @@
+{
+  "id": "twilight-latency-0100",
+  "brand": "twilight",
+  "kind": "latency-broadband",
+  "source": "station",
+  "tool": "客户端节点延迟（站长提供的原套餐测试图整理）",
+  "location": "中国（未注明具体省市、运营商与带宽）",
+  "device": null,
+  "dateFrom": "2026-11-30",
+  "dateTo": "2026-12-02",
+  "date": null,
+  "timeFrom": "01:00",
+  "timeTo": "02:00",
+  "protocol": null,
+  "summary": {
+    "nodes": 60,
+    "responded": 60,
+    "timeout": 0,
+    "avg": 71.8,
+    "min": 42,
+    "max": 110
+  },
+  "regions": [
+    {
+      "region": "日本",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 44.5,
+      "min": 42,
+      "max": 50
+    },
+    {
+      "region": "台湾",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 61.2,
+      "min": 59,
+      "max": 63
+    },
+    {
+      "region": "香港",
+      "nodes": 20,
+      "responded": 20,
+      "avg": 70.8,
+      "min": 68,
+      "max": 87
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 80.4,
+      "min": 77,
+      "max": 85
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 103.1,
+      "min": 97,
+      "max": 110
+    }
+  ],
+  "timeouts": [],
+  "auxiliary": "自动选择 79 ms｜故障转移 79 ms｜DIRECT 6 ms",
+  "notes": [
+    "数据为客户端节点延迟（ms）。平均值只统计有读数的节点；延迟不等于下载速度，也不代表长期在线率。"
+  ],
+  "title": "暮光加速 节点延迟记录（北京时间 01:00–02:00）",
+  "images": {
+    "full": {
+      "src": "/images/benchmarks/twilight-latency-0100-1600.webp",
+      "width": 1600,
+      "height": 2411
+    },
+    "small": {
+      "src": "/images/benchmarks/twilight-latency-0100-720.webp",
+      "width": 720,
+      "height": 1085
+    }
+  }
+}

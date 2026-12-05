@@ -1,0 +1,18 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import { getAirports } from '../../lib/data';
+const airports = await getAirports();
+const items = await Promise.all((await getCollection('protocols')).sort((a, b) => a.data.order - b.data.order).map(async (p) => ({ p, Content: (await render(p)).Content })));
+---
+<Base title="机场网络协议研究：SS、VLESS、Trojan 等 | 机场观察" description="介绍 Shadowsocks、VLESS、REALITY、VMess、Trojan、Hysteria2、TUIC、WireGuard 的技术特点，并对照各机场品牌资料声明的协议。" searchType="协议" crumbs={[{ name: '协议研究', href: '/protocols/' }]}>
+  <PageHead kicker="Protocol Research" title="机场网络协议研究" lede="协议决定兼容性与部分传输特性，但不决定全部网络体验。品牌是否支持以其资料与实际订阅为准。" />
+  <div class="wrap section grid12">
+    <aside class="c3"><nav class="toc sticky" aria-label="协议目录"><strong>协议目录</strong><ol>{items.map(({ p }) => <li><a href={`#${p.id}`}>{p.data.title}</a></li>)}</ol></nav></aside>
+    <div class="c9 prose">{items.map(({ p, Content }) => { const brands = airports.filter((a) => a.network.protocols.includes(p.data.title as never)); return (
+      <section><h2 id={p.id}>{p.data.title}</h2><Content /><p>资料声明使用的品牌：{brands.length ? brands.map((a, i) => <>{i > 0 && '、'}<a href={`/brands/${a.slug}/`}>{a.name}</a></>) : p.data.title === 'REALITY' ? <a href="/brands/invisible/">隐形人（资料写 VLESS 配合 TLS / REALITY）</a> : '现有资料中无'}</p></section>); })}
+      <p><a href="/articles/shadowsocks-yu-vless/">Shadowsocks 与 VLESS 比较</a> · <a href="/articles/reality-changjing/">REALITY 使用场景</a></p>
+    </div>
+  </div>
+</Base>

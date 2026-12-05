@@ -1,0 +1,96 @@
+---
+import type { Benchmark } from '../../types';
+import { benchmarkDateText, benchmarkTimeText, benchmarkStart, KIND_LABEL } from '../../lib/data';
+import { timeSlot, distribution } from '../../lib/stats';
+import Bars from '../charts/Bars.astro';
+import SourceTag from '../common/SourceTag.astro';
+interface Props { b: Benchmark; level?: 2 | 3; showImage?: boolean; link?: boolean }
+const { b, level = 3, showImage = false, link = true } = Astro.props;
+const H = `h${level}` as 'h2' | 'h3';
+const isLatency = b.kind === 'latency-broadband';
+const isSpeed = b.kind === 'brand-speedtest';
+const start = benchmarkStart(b);
+const dist = b.nodes ? distribution(b.nodes.map((n) => n.ms)) : [];
+---
+<article>
+  {link ? <H><a href={`/benchmarks/${b.id}/`}>{b.title}</a></H> : <H>记录详情</H>}
+  <p class="tags" style="margin:10px 0 14px">
+    <SourceTag type={b.source === 'brand' ? 'brand' : 'station'} />
+    <span class="tag">{KIND_LABEL[b.kind]}</span>
+    <span class="tag">日期：{benchmarkDateText(b)}</span>
+    <span class="tag">北京时间 {benchmarkTimeText(b)}{start ? ` · ${timeSlot(start)}` : ''}</span>
+  </p>
+  <dl class="kv">
+    <dt>测试工具</dt><dd>{b.tool}</dd>
+    <dt>测试环境</dt><dd>{b.location ?? '未注明'}</dd>
+    <dt>协议</dt><dd>{b.protocol ?? '未注明'}</dd>
+    {b.node && (<><dt>节点</dt><dd>{b.node}</dd></>)}
+    <dt>测试设备</dt><dd>{b.device ?? '未注明'}</dd>
+  </dl>
+  {b.summary && (
+    <dl class="stats" style="margin-top:18px">
+      <div class="stat"><dt>节点 / 有读数</dt><dd>{b.summary.nodes}<small>/ {b.summary.responded}</small></dd></div>
+      <div class="stat"><dt>超时节点</dt><dd>{b.summary.timeout}</dd></div>
+      <div class="stat"><dt>平均延迟</dt><dd>{b.summary.avg}<small>ms</small></dd></div>
+      <div class="stat"><dt>最低 / 最高</dt><dd>{b.summary.min}<small>/ {b.summary.max} ms</small></dd></div>
+    </dl>
+  )}
+  {isLatency && (
+    <div class="tablebox" style="margin-top:18px">
+      <table class="rtable">
+        <caption>分地区延迟（平均值不含超时节点）</caption>
+        <thead><tr><th scope="col">地区</th><th scope="col">节点</th><th scope="col">有读数</th><th scope="col">平均</th><th scope="col">范围</th></tr></thead>
+        <tbody>{b.regions.map((r) => (
+          <tr><th scope="row" data-label="地区">{r.region}</th><td data-label="节点">{r.nodes}</td><td data-label="有读数">{r.responded}</td>
+            <td data-label="平均">{r.avg == null ? '超时' : `${r.avg} ms`}</td><td data-label="范围">{r.min == null ? '—' : `${r.min}–${r.max} ms`}</td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+  )}
+  {isLatency && (
+    <div style="margin-top:20px">
+      <Bars label="各地区平均延迟" max={120} items={b.regions.map((r) => ({ label: r.region, value: r.avg ?? null, display: r.avg == null ? '无读数' : `${r.avg} ms` }))} caption="各地区平均延迟，横轴 0–120 ms，条越短读数越低。仅代表本次时段与环境。" />
+    </div>
+  )}
+  {dist.length > 0 && (
+    <div style="margin-top:20px">
+      <Bars label="节点延迟区间分布" items={dist.map((d) => ({ label: d.label, value: d.count, display: `${d.count} 个` }))} caption={`按 ${b.nodes!.length} 个节点逐一读数统计的区间分布。`} />
+    </div>
+  )}
+  {b.nodes && (
+    <details style="margin-top:14px">
+      <summary>查看 {b.nodes.length} 个节点的逐一读数</summary>
+      <ul class="tags" style="margin-top:10px">{b.nodes.map((n) => <li class="tag">{n.name} {n.ms} ms</li>)}</ul>
+    </details>
+  )}
+  {isSpeed && (
+    <div class="tablebox" style="margin-top:18px">
+      <table class="rtable">
+        <caption>分地区结果（共 {b.totalNodes} 个节点，品牌方高带宽测试线路）</caption>
+        <thead><tr><th scope="col">地区</th><th scope="col">节点</th><th scope="col">平均速度中位数</th><th scope="col">TLS 延迟中位数</th></tr></thead>
+        <tbody>{b.regions.map((r) => (
+          <tr><th scope="row" data-label="地区">{r.region}</th><td data-label="节点">{r.nodes}</td><td data-label="速度">{r.speedMBps} MB/s（约 {r.speedMbps} Mbps）</td><td data-label="TLS 延迟">{r.tlsMs} ms</td></tr>
+        ))}</tbody>
+      </table>
+    </div>
+  )}
+  {b.metrics && (
+    <dl class="kv" style="margin-top:18px">{b.metrics.map(([k, v]) => (<><dt>{k}</dt><dd>{v}</dd></>))}</dl>
+  )}
+  {(b.timeouts?.length || b.anomalies || b.auxiliary) && (
+    <div class="note">
+      {b.timeouts?.length ? <p>超时节点：{b.timeouts.join('、')}</p> : null}
+      {b.anomalies && <p>异常节点：{b.anomalies}</p>}
+      {b.auxiliary && <p>辅助策略（不计入统计）：{b.auxiliary}</p>}
+    </div>
+  )}
+  <ul style="font-size:13.5px;color:var(--muted);padding-left:1.2em;list-style:disc">{b.notes.map((n) => <li>{n}</li>)}</ul>
+  {showImage && b.images && (
+    <figure>
+      <a class="shot" href={b.images.full.src}>
+        <img src={b.images.small.src} srcset={`${b.images.small.src} ${b.images.small.width}w, ${b.images.full.src} ${b.images.full.width}w`} sizes="(min-width: 900px) 760px, 100vw" width={b.images.full.width} height={b.images.full.height} loading="lazy" decoding="async" alt={`${b.title}整理图：分地区节点延迟与统计汇总`} />
+      </a>
+      <figcaption>站长提供的整理图（图中带有制图方站点标识 jichangjiedian.blog，图内“适合人群”等文字为制图方观点）。点击查看大图。</figcaption>
+    </figure>
+  )}
+</article>

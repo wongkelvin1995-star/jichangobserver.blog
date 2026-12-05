@@ -1,0 +1,25 @@
+---
+import type { Plan } from '../../types';
+import { CATEGORY_LABEL, PRICE_LABEL, unitPrice, perGB, yuan } from '../../lib/pricing';
+interface Props { plans: Plan[]; caption: string }
+const { plans, caption } = Astro.props;
+const traffic = (p: Plan) => (p.trafficGB ? `${p.trafficGB} GB${p.trafficPeriod === 'month' ? '/月' : ''}` : '按需定制');
+const prices = (p: Plan) => Object.entries(p.prices).map(([k, v]) => `${PRICE_LABEL[k] ?? k} ${yuan(v)}`);
+---
+<div class="tablebox">
+  <table class="rtable">
+    <caption>{caption}</caption>
+    <thead><tr><th scope="col">套餐</th><th scope="col">类型</th><th scope="col">流量</th><th scope="col">标价</th><th scope="col">每 GB 单价</th></tr></thead>
+    <tbody>
+      {plans.map((p) => (
+        <tr>
+          <th scope="row" data-label="套餐">{p.name}</th>
+          <td data-label="类型">{CATEGORY_LABEL[p.category]}</td>
+          <td data-label="流量">{traffic(p)}</td>
+          <td data-label="标价">{prices(p).join('｜')}</td>
+          <td data-label="每 GB">{perGB(unitPrice(p))}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

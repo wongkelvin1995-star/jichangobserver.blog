@@ -1,0 +1,54 @@
+{
+  "id": "civet-miaoko",
+  "brand": "civet",
+  "kind": "brand-speedtest",
+  "source": "brand",
+  "title": "灵猫网络 品牌方测速记录（MiaoKo，2026-07-19）",
+  "date": "2026-07-19",
+  "time": "17:24",
+  "tool": "MiaoKo 测速机器人（32 线程）",
+  "protocol": "VLESS",
+  "location": "珠海联通 9 Gbps 测试线路",
+  "totalNodes": 50,
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 15,
+      "speedMBps": 530,
+      "speedMbps": 4238,
+      "tlsMs": 105
+    },
+    {
+      "region": "台湾",
+      "nodes": 5,
+      "speedMBps": 78,
+      "speedMbps": 626,
+      "tlsMs": 176
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "speedMBps": 134,
+      "speedMbps": 1074,
+      "tlsMs": 137
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "speedMBps": 231,
+      "speedMbps": 1851,
+      "tlsMs": 96
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "speedMBps": 12,
+      "speedMbps": 92,
+      "tlsMs": 252
+    }
+  ],
+  "anomalies": null,
+  "notes": [
+    "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+  ]
+}

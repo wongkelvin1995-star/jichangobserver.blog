@@ -1,0 +1,219 @@
+{
+  "id": "AO-007",
+  "order": 7,
+  "slug": "wavenet",
+  "name": "浪网",
+  "nameEn": "WaveNet",
+  "founded": "2026 年 7 月",
+  "promoUrl": "https://varnexa.wavenetaff.com/#/?code=FYTbyfNp",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "大流量档位的 IEPL 专线机场，月付 ¥30 起，商业档每月 2 TB（官方标注）",
+  "highlights": [
+    "四档都有月付、季付、半年付、年付，最高每月 2 TB；全节点 1x 倍率、不限设备"
+  ],
+  "audiences": [
+    "流量用量大的人",
+    "团队用户",
+    "需要定制线路的人",
+    "多设备用户"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 60,
+    "nodeCountApprox": true,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 60+ 个节点",
+    "regionCounts": [],
+    "regionCountNote": null,
+    "lineTypes": [
+      "企业级 IEPL 专线 + 三网优化 + 智能负载均衡"
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolText": "VLESS",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "入门",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 30,
+        "quarter": 85.5,
+        "half": 162,
+        "year": 306
+      },
+      "note": null,
+      "raw": "150 GB/月，月付 ¥30｜季付 ¥85.5｜半年付 ¥162｜年付 ¥306"
+    },
+    {
+      "category": "periodic",
+      "name": "进阶",
+      "trafficGB": 400,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 70,
+        "quarter": 199.5,
+        "half": 378,
+        "year": 714
+      },
+      "note": null,
+      "raw": "400 GB/月，月付 ¥70｜季付 ¥199.5｜半年付 ¥378｜年付 ¥714"
+    },
+    {
+      "category": "periodic",
+      "name": "高端",
+      "trafficGB": 800,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 120,
+        "quarter": 342,
+        "half": 648,
+        "year": 1224
+      },
+      "note": null,
+      "raw": "800 GB/月，月付 ¥120｜季付 ¥342｜半年付 ¥648｜年付 ¥1224"
+    },
+    {
+      "category": "periodic",
+      "name": "商业",
+      "trafficGB": 2000,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 200,
+        "quarter": 570,
+        "half": 1080,
+        "year": 2040
+      },
+      "note": null,
+      "raw": "2000 GB/月，月付 ¥200｜季付 ¥570｜半年付 ¥1080｜年付 ¥2040"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "年付标准（全 IPLC 专线）",
+      "trafficGB": 80,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 119
+      },
+      "note": null,
+      "raw": "80 GB/月，¥119/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "小流量包",
+      "trafficGB": 180,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 239
+      },
+      "note": null,
+      "raw": "180 GB，¥239"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "标准流量包",
+      "trafficGB": 450,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 569
+      },
+      "note": null,
+      "raw": "450 GB，¥569"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "精英流量包",
+      "trafficGB": 900,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 1099
+      },
+      "note": null,
+      "raw": "900 GB，¥1099"
+    },
+    {
+      "category": "dedicated",
+      "name": "定制线路包",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 640
+      },
+      "note": "独享专线、独立公网 IP，约 2–3 个工作日交付",
+      "raw": "500 GB/月，¥640/月（独享专线、独立公网 IP，约 2–3 个工作日交付）"
+    }
+  ],
+  "longTermNotes": [
+    "季付 95 折、半年付 9 折、年付 85 折"
+  ],
+  "trafficRules": [
+    "流量从购买当日起按月重置，未用完的流量不结转到下月",
+    "当月流量用完可以复购，也支持叠加流量包（价格以官网为准）",
+    "是否限速：官方资料未说明"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不提供，只能使用官方客户端",
+    "thirdPartyText": "不支持导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "unsupported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "HBO",
+      "YouTube"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Gemini"
+    ],
+    "crossBorder": "TikTok",
+    "ipNote": null,
+    "checks": [
+      "站长实测（2026-11-10，香港节点）：IPCheck.ing 连通性测试 23 项服务全部可用，含 ChatGPT、Claude、Gemini、Perplexity、YouTube、TikTok、Spotify 等"
+    ]
+  },
+  "coupon": {
+    "code": "lw888",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": null,
+    "limit": "新用户首单专享"
+  },
+  "support": {
+    "channels": "Telegram 真人客服",
+    "hours": null,
+    "refund": "需联系客服",
+    "trial": "需联系客服",
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

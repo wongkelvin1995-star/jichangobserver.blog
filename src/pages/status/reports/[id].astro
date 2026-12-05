@@ -1,0 +1,37 @@
+---
+// 阶段报告与月报：仅在周期结束且记录覆盖达标时生成。
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/common/PageHead.astro';
+import SectionHead from '../../../components/common/SectionHead.astro';
+import PeriodTable from '../../../components/status/PeriodTable.astro';
+import { getAirports } from '../../../lib/data';
+import { days, today, signals } from '../../../lib/status';
+import { stagePeriods, monthPeriods, periodState, samples, summarize, range } from '../../../lib/status-core';
+export function getStaticPaths() {
+  return [...stagePeriods(), ...monthPeriods(today)].filter((p) => periodState(p, days, today) === 'published').map((p) => ({ params: { id: p.id }, props: { p } }));
+}
+const { p } = Astro.props;
+const airports = await getAirports();
+const rows = airports.map((a) => ({ a, s: summarize(samples(days, a.slug), p.from, p.to) }));
+const clean = rows.filter((r) => r.s.checks > 0 && r.s.failedChecks === 0);
+const troubled = rows.filter((r) => r.s.failedChecks > 0).sort((x, y) => y.s.failedChecks / y.s.checks - x.s.failedChecks / x.s.checks);
+const recorded = days.filter((d) => d.date >= p.from && d.date <= p.to && d.runs.some((r) => r.valid)).length;
+const total = range(p.from, p.to).length;
+const notes = signals.filter((s) => s.date >= p.from && s.date <= p.to);
+const name = (s: string) => airports.find((a) => a.slug === s)?.name ?? s;
+const description = `${p.title}（${p.from} 至 ${p.to}）：${total} 天中 ${recorded} 天有记录，${clean.length} 个品牌官网入口未记录到异常，${troubled.length} 个出现过异常，附逐品牌汇总与局限。`;
+---
+<Base title={`${p.title} | 机场观察`} description={description} ogType="article" searchType="研究报告" crumbs={[{ name: '连接观察', href: '/status/' }, { name: p.title, href: `/status/reports/${p.id}/` }]}>
+  <PageHead kicker={`${p.kind} · ${p.from} 至 ${p.to}`} title={p.title} lede={description} />
+  <div class="wrap section">
+    <SectionHead title="研究结论" />
+    <ul style="list-style:disc;padding-left:1.3em">
+      <li>记录覆盖：{recorded} / {total} 天。</li>
+      <li>未记录到异常：{clean.map((r) => r.a.name).join('、') || '无'}。</li>
+      <li>出现过异常（按异常占比）：{troubled.map((r) => `${r.a.name}（${r.s.failedChecks}/${r.s.checks}）`).join('、') || '无'}。</li>
+    </ul>
+    <PeriodTable airports={airports} from={p.from} to={p.to} caption="逐品牌汇总（按编辑编号排列，不是排名）" />
+    <div style="margin-top:30px"><SectionHead title="人工记录的信号" />{notes.length ? <ul style="list-style:disc;padding-left:1.3em">{notes.map((s) => <li>{s.date} {name(s.brand)} · {s.type}：{s.detail}（{s.status}；{s.source}）</li>)}</ul> : <p>本周期没有人工记录的公告、客服或支付信号。</p>}</div>
+    <div class="note"><p><strong>研究局限：</strong>单一观测点，只检测官网入口；不代表节点稳定性与速度；任何品牌是否停服不能仅凭本报告判断。灵动云与本站存在品牌运营关系。</p></div>
+  </div>
+</Base>

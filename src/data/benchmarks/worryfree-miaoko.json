@@ -1,0 +1,54 @@
+{
+  "id": "worryfree-miaoko",
+  "brand": "worryfree",
+  "kind": "brand-speedtest",
+  "source": "brand",
+  "title": "无忧连接 品牌方测速记录（MiaoKo，2026-07-18）",
+  "date": "2026-07-18",
+  "time": "21:40",
+  "tool": "MiaoKo 测速机器人（32 线程）",
+  "protocol": "VLESS",
+  "location": "珠海联通 9 Gbps 测试线路",
+  "totalNodes": 50,
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 15,
+      "speedMBps": 540,
+      "speedMbps": 4320,
+      "tlsMs": 105
+    },
+    {
+      "region": "台湾",
+      "nodes": 5,
+      "speedMBps": 80,
+      "speedMbps": 642,
+      "tlsMs": 181
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "speedMBps": 94,
+      "speedMbps": 748,
+      "tlsMs": 139
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "speedMBps": 192,
+      "speedMbps": 1540,
+      "tlsMs": 128
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "speedMBps": 13,
+      "speedMbps": 104,
+      "tlsMs": 245
+    }
+  ],
+  "anomalies": "新加坡 SIN - 02 节点平均速度只有 17.59 KB/s",
+  "notes": [
+    "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+  ]
+}

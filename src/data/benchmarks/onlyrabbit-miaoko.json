@@ -1,0 +1,75 @@
+{
+  "id": "onlyrabbit-miaoko",
+  "brand": "onlyrabbit",
+  "kind": "brand-speedtest",
+  "source": "brand",
+  "title": "唯兔云 品牌方测速记录（MiaoKo，2026-05-02）",
+  "date": "2026-05-02",
+  "time": "18:21",
+  "tool": "MiaoKo 测速机器人（32 线程）",
+  "protocol": "VLESS",
+  "location": "珠海联通 9 Gbps 测试线路",
+  "totalNodes": 63,
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 20,
+      "speedMBps": 271,
+      "speedMbps": 2170,
+      "tlsMs": 132
+    },
+    {
+      "region": "台湾",
+      "nodes": 5,
+      "speedMBps": 98,
+      "speedMbps": 781,
+      "tlsMs": 134
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "speedMBps": 377,
+      "speedMbps": 3018,
+      "tlsMs": 84
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "speedMBps": 270,
+      "speedMbps": 2157,
+      "tlsMs": 148
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "speedMBps": 30,
+      "speedMbps": 239,
+      "tlsMs": 180
+    },
+    {
+      "region": "马来西亚",
+      "nodes": 2,
+      "speedMBps": 11,
+      "speedMbps": 92,
+      "tlsMs": 198
+    },
+    {
+      "region": "欧洲",
+      "nodes": 5,
+      "speedMBps": 31,
+      "speedMbps": 244,
+      "tlsMs": 212
+    },
+    {
+      "region": "巴西",
+      "nodes": 1,
+      "speedMBps": 30,
+      "speedMbps": 242,
+      "tlsMs": 379
+    }
+  ],
+  "anomalies": "马来 02 节点速度为 0，日本 04 节点没有延迟读数、速度为 0",
+  "notes": [
+    "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+  ]
+}

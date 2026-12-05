@@ -1,0 +1,54 @@
+{
+  "id": "kuajie-miaoko",
+  "brand": "kuajie",
+  "kind": "brand-speedtest",
+  "source": "brand",
+  "title": "跨界云 品牌方测速记录（MiaoKo，2026-07-19）",
+  "date": "2026-07-19",
+  "time": "16:18",
+  "tool": "MiaoKo 测速机器人（32 线程）",
+  "protocol": "VLESS",
+  "location": "珠海联通 9 Gbps 测试线路",
+  "totalNodes": 50,
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 15,
+      "speedMBps": 514,
+      "speedMbps": 4116,
+      "tlsMs": 107
+    },
+    {
+      "region": "台湾",
+      "nodes": 5,
+      "speedMBps": 68,
+      "speedMbps": 544,
+      "tlsMs": 173
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "speedMBps": 137,
+      "speedMbps": 1099,
+      "tlsMs": 137
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "speedMBps": 205,
+      "speedMbps": 1641,
+      "tlsMs": 93
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "speedMBps": 12,
+      "speedMbps": 96,
+      "tlsMs": 245
+    }
+  ],
+  "anomalies": "台湾 TWN03 节点速度为 0",
+  "notes": [
+    "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+  ]
+}

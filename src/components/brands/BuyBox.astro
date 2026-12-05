@@ -1,0 +1,16 @@
+---
+import type { Airport } from '../../types';
+interface Props { a: Airport }
+const { a } = Astro.props;
+const c = a.coupon;
+const detail = c ? [c.discount, c.applies && `适用：${c.applies}`, c.excludes && `不适用：${c.excludes}`, c.limit].filter(Boolean).join('；') : '';
+---
+<aside class="note" data-pagefind-ignore>
+  {a.slug === 'lingdong' && <p><strong>利益关系：</strong>灵动云与本站存在品牌运营关系。</p>}
+  <p>以下为推广链接，经此注册或购买本站可能获得返利。返利不参与评分计算。</p>
+  {c && <p>资料记载优惠码 <code>{c.code}</code>{detail ? `（${detail}）` : '（折扣与适用范围资料未说明）'}，是否生效以结算页为准。</p>}
+  <p class="btnrow">
+    {a.promoUrl && <a class="btn" href={a.promoUrl} rel="sponsored nofollow noopener" target="_blank">前往{a.name}（推广链接）</a>}
+    {a.officialSite && <a class="btn ghost" href={a.officialSite} rel="sponsored nofollow noopener" target="_blank">资料所列官网</a>}
+  </p>
+</aside>

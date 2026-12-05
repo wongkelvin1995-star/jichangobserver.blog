@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import { BOARDS } from '../../lib/boards';
+---
+<Base title="机场榜单：编辑推荐、实测对照、成本与质量 | 机场观察" description="机场观察把榜单分成四类：编辑推荐榜、网络实测记录对照、套餐成本比较榜与综合质量测评榜，并公开各自的排序规则和发布条件。" searchType="榜单" crumbs={[{ name: '榜单', href: '/rankings/' }]}>
+  <PageHead kicker="Four Separate Boards" title="四类机场榜单" lede="编辑安排与客观数据分开发布。推广返利不进入任何计算。" />
+  <div class="wrap section"><ul class="cards">{BOARDS.map((b) => <li class="card"><h3><a href={`/rankings/${b.slug}/`}>{b.name}</a></h3><p>{b.rule}</p></li>)}</ul></div>
+</Base>

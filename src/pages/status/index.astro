@@ -1,0 +1,74 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import StatusBadge from '../../components/status/StatusBadge.astro';
+import DayStrip from '../../components/status/DayStrip.astro';
+import Legend from '../../components/status/Legend.astro';
+import { getAirports } from '../../lib/data';
+import { days, today } from '../../lib/status';
+import { samples, summarize, currentStatus, stagePeriods, monthPeriods, periodState, OBSERVATION_START, MIN_CHECKS_FOR_RATE, ATTENTION_DAYS, addDays } from '../../lib/status-core';
+const airports = await getAirports();
+const from = addDays(today, -29) < OBSERVATION_START ? OBSERVATION_START : addDays(today, -29);
+const rows = airports.map((a) => { const list = samples(days, a.slug); return { a, list, s: summarize(list, from, today), cur: currentStatus(list) }; });
+const n = (l: string) => rows.filter((r) => r.cur.level === l).length;
+const periods = [...stagePeriods(), ...monthPeriods(today)];
+const STATE = { upcoming: '未开始', running: '记录中', published: '已发布', insufficient: '记录不足，不发布' };
+const lastRun = days.flatMap((d) => d.runs).at(-1);
+---
+<Base title="机场连接观察：在线状态与30天稳定性记录 | 机场观察" description="机场连接观察逐日记录 20 个机场品牌官网入口的可访问情况，展示近 30 天记录、连接正常率、缺测比例、阶段与月度报告，以及停服风险的判断方法。" searchType="连接观察" crumbs={[{ name: '连接观察', href: '/status/' }]}>
+  <PageHead kicker="Connection Watch" title="机场连接观察" lede={`自 ${OBSERVATION_START} 起记录各品牌官网入口能否访问。它回答“入口今天打不打得开”，不回答节点快不快，也不能单独证明机场停服或跑路。`}>
+    <div class="meta"><span>最近一轮检测：{lastRun ? lastRun.time.slice(0, 16).replace('T', ' ') : '尚无'}（北京时间）</span><span>观测点：单一，站长本机网络</span></div>
+  </PageHead>
+  <div class="wrap section">
+    <dl class="stats" style="margin-bottom:24px">
+      <div class="stat"><dt>最近一次可访问</dt><dd>{n('ok')}<small>家</small></dd></div>
+      <div class="stat"><dt>最近一次异常</dt><dd>{n('issue')}<small>家</small></dd></div>
+      <div class="stat"><dt>连续异常待核实</dt><dd>{n('watch')}<small>家</small></dd></div>
+      <div class="stat"><dt>暂无记录</dt><dd>{n('nodata')}<small>家</small></dd></div>
+    </dl>
+    <p style="font-size:14.5px">正常率只计算有记录的时间，缺测不算机场故障。累计有效检测少于 {MIN_CHECKS_FOR_RATE} 次时不计算。结果不能当作整家机场或其节点的在线率。</p>
+    <Legend />
+    <div class="statusrows">
+      <div class="statusrow head" aria-hidden="true"><span>机场 / 最近状态</span><span>有记录时的连接正常率</span><span>近 30 天每天的记录（一格一天）</span><span></span></div>
+      {rows.map(({ a, list, s }) => (
+        <div class="statusrow">
+          <div><h2><a href={`/status/${a.slug}/`}>{a.name}</a></h2><StatusBadge list={list} showTime={false} /></div>
+          <div><strong class:list={['rate', { small: s.rate === null }]}>{s.rate === null ? '记录不足，暂不判断' : `${s.rate}%`}</strong><span class="when">有效检测 {s.checks} 次 · 缺测 {s.missingPercent}%</span></div>
+          <div><DayStrip list={list} name={a.name} /></div>
+          <div><a href={`/status/${a.slug}/`} aria-label={`查看${a.name}连接详情`}>查看详情</a></div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <section class="section tint"><div class="wrap">
+    <SectionHead id="reports" title="每日记录、阶段报告与月报" desc="阶段与月度报告在周期结束且至少一半日期有记录时生成，之前不提前发布。" href="/status/daily/" linkText="全部每日观察记录" />
+    <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">报告</th><th scope="col">覆盖日期</th><th scope="col">最早发布</th><th scope="col">状态</th></tr></thead>
+      <tbody>{periods.map((p) => { const st = periodState(p, days, today); return <tr><th scope="row" data-label="报告">{st === 'published' ? <a href={`/status/reports/${p.id}/`}>{p.title}</a> : p.title}</th><td data-label="覆盖">{p.from} 至 {p.to}</td><td data-label="发布">{p.publishFrom}</td><td data-label="状态">{STATE[st]}</td></tr>; })}</tbody></table></div>
+  </div></section>
+  <section class="section"><div class="wrap grid12">
+    <div class="c7 prose">
+      <h2 id="judge">怎样判断一家机场是否可能停服</h2>
+      <p>入口打不开很常见：换域名、被网络阻断、临时维护、你自己的网络问题都会造成。至少要看下面几类信号是否同时、持续出现。</p>
+      <table><thead><tr><th>信号</th><th>怎么核对</th><th>本站记录方式</th></tr></thead><tbody>
+        <tr><td>官网入口</td><td>换网络、换时间再试；查看是否公布了新域名</td><td>自动检测</td></tr>
+        <tr><td>节点连通</td><td>用官方客户端测延迟，看是否大面积超时</td><td>人工记录</td></tr>
+        <tr><td>公告渠道</td><td>官方频道是否长期无更新或被关闭</td><td>人工记录</td></tr>
+        <tr><td>客服与工单</td><td>提交具体问题，记录是否回应与耗时</td><td>人工记录</td></tr>
+        <tr><td>注册与支付</td><td>能否正常下单；是否突然大幅促销长周期套餐</td><td>人工记录</td></tr>
+      </tbody></table>
+      <p>本站只在记录到“连续 {ATTENTION_DAYS} 个记录日全部无法访问”时标记<strong>待核实</strong>。是否停服需要多项可追溯证据，本站不会因为单一信号称某品牌“跑路”。</p>
+    </div>
+    <aside class="c5"><div class="dossier"><h2>读者现在能做什么</h2><p>优先月付，不在促销压力下购买长周期。</p><p>保存订单与条款截图。</p><p><a href="/tools/risk-check/">消费风险自查清单 →</a></p><p><a href="/corrections/">提交异常线索或品牌回应 →</a></p></div></aside>
+  </div></section>
+  <section class="section tint"><div class="wrap narrow prose">
+    <h2 id="method">检测方法与局限</h2>
+    <ul>
+      <li>对象：资料所列官网；未列官网的品牌使用推广链接所在域名的根路径，不带推广码。这类域名打开后多为品牌的“线路检测”跳转页，页面可访问不代表主站或节点可用。</li>
+      <li>判定：15 秒内得到低于 500 的响应记为可访问（含 403 等拦截页）；失败 5 秒后复测一次。</li>
+      <li>对照：同时访问两个常见网站，全部失败则整轮作废。</li>
+      <li>局限：单一观测点，不同运营商和地区结果可能不同；不登录账户，不检测节点、速度或解锁。</li>
+      <li>灵动云与本站存在品牌运营关系，检测与判定规则与其他品牌相同。</li>
+    </ul>
+  </div></section>
+</Base>

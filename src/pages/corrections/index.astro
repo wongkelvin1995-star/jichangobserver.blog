@@ -1,0 +1,10 @@
+---
+import Plain from '../../layouts/Plain.astro';
+import { conflicts } from '../../lib/data';
+---
+<Plain title="数据纠错、品牌回应与修订记录 | 机场观察" h1="数据纠错与修订记录" kicker="Corrections" description="如何向机场观察提交数据纠错或品牌回应、需要附带的证据、处理方式，以及本站公开的修订记录和待核查事项。">
+  <h2>如何提交</h2><p>请通过<a href="/contact/">联系页面</a>公布的方式提交：页面地址、有误内容、正确内容、证据（公告链接、带日期的截图等）。提交前请遮盖账号、订阅链接、Token、IP 与订单号。</p>
+  <h2>处理方式</h2><ul><li>事实错误：修正正文并在下方记录。</li><li>情况发生变化：追加新记录，保留旧记录。</li><li>品牌回应：在对应页面注明“品牌回应”与日期。</li><li>无法核实：保留原内容并标注争议。</li></ul>
+  <h2>修订记录</h2><table><thead><tr><th>日期</th><th>内容</th></tr></thead><tbody><tr><td>2026-12-04</td><td>建站首版：收录 20 个品牌资料、节点延迟与测速记录。</td></tr></tbody></table>
+  <h2>待核查事项</h2><table><thead><tr><th>编号</th><th>事项</th><th>情况</th></tr></thead><tbody>{conflicts.map((c) => <tr><td>{c.id}</td><td>{c.topic}</td><td>{c.detail}</td></tr>)}</tbody></table>
+</Plain>

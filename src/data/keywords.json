@@ -1,0 +1,702 @@
+[
+ {
+  "tier": "SSS",
+  "url": "/",
+  "intent": "寻找机场测评入口",
+  "positioning": "品牌门户首页，唯一承担核心词",
+  "links": "链接至测评目录、品牌档案、方法页",
+  "conflict": "/reviews/ 避免使用与首页相同的 Title",
+  "keywords": [
+   "机场测评",
+   "机场评测",
+   "2027机场测评",
+   "机场测评2027",
+   "2027机场评测",
+   "机场评测2027",
+   "机场观察"
+  ]
+ },
+ {
+  "tier": "SSS",
+  "url": "/reviews/",
+  "intent": "浏览测评报告",
+  "positioning": "测评报告目录",
+  "links": "链接各品牌测评与专题",
+  "conflict": "与首页区分：本页是目录意图",
+  "keywords": [
+   "机场综合测评",
+   "机场深度测评",
+   "机场质量测评",
+   "机场真实测评",
+   "机场专业测评",
+   "机场服务测评",
+   "机场品牌测评",
+   "机场测评网站",
+   "机场测评博客",
+   "机场测评报告",
+   "机场测评大全"
+  ]
+ },
+ {
+  "tier": "SSS",
+  "url": "/reports/",
+  "intent": "查找研究报告",
+  "positioning": "专项与周期报告目录",
+  "links": "链接各报告",
+  "conflict": "“长期测评”与观察中心区分：此处为成文报告",
+  "keywords": [
+   "机场长期测评",
+   "机场年度报告",
+   "机场行业研究报告",
+   "机场月度观察",
+   "机场季度报告"
+  ]
+ },
+ {
+  "tier": "SSS",
+  "url": "/methodology/",
+  "intent": "了解测评标准",
+  "positioning": "方法与评分规则",
+  "links": "链接评分计算器与质量榜",
+  "conflict": "与测评指南类文章区分：本页为规则文本",
+  "keywords": [
+   "机场测评指南",
+   "机场测评标准",
+   "机场测评方法",
+   "机场测评指标",
+   "机场评分标准",
+   "机场质量评估方法"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/brands/",
+  "intent": "查品牌口碑与概况",
+  "positioning": "品牌研究档案目录",
+  "links": "链接 20 份档案",
+  "conflict": "“评价”类词不做虚构评分",
+  "keywords": [
+   "机场怎么样",
+   "机场好不好用",
+   "机场品牌评价",
+   "机场品牌研究"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/rankings/quality/",
+  "intent": "比较质量与靠谱度",
+  "positioning": "质量榜发布条件",
+  "links": "链接方法页与档案",
+  "conflict": "无证据不发布排名",
+  "keywords": [
+   "机场质量怎么样",
+   "靠谱机场测评",
+   "优质机场测评",
+   "机场综合评价",
+   "机场靠谱吗"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/service-quality/",
+  "intent": "了解服务质量",
+  "positioning": "客服与售后政策研究",
+  "links": "链接售后文章与风险页",
+  "conflict": "与售后文章区分：本页为对照表",
+  "keywords": [
+   "机场服务怎么样",
+   "机场服务评价",
+   "机场售后测评",
+   "机场客服测评"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/articles/jichang-ceping-2027-zonghe-panduan/",
+  "intent": "学习如何判断质量",
+  "positioning": "综合判断框架文章",
+  "links": "链接方法页",
+  "conflict": "不与首页争夺“2027机场测评”：本文意图为方法",
+  "keywords": [
+   "机场质量分析",
+   "机场购买前评估",
+   "机场选购测评",
+   "好用机场测评"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/articles/guanfang-kehuduan-tiyan/",
+  "intent": "了解使用体验如何评价",
+  "positioning": "客户端与体验评价方法",
+  "links": "链接客户端中心",
+  "conflict": "不虚构体验",
+  "keywords": [
+   "机场真实使用体验",
+   "机场使用评价",
+   "机场优缺点",
+   "机场长期使用体验",
+   "机场官方客户端测评",
+   "机场客户端使用体验",
+   "机场软件质量分析"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/observatory/",
+  "intent": "追踪品牌变化",
+  "positioning": "长期观察中心",
+  "links": "链接时间轴与档案",
+  "conflict": "与月度报告区分：本页为记录流",
+  "keywords": [
+   "机场运营质量",
+   "机场运营观察",
+   "机场品牌观察",
+   "机场行业观察",
+   "机场市场观察",
+   "机场服务动态",
+   "机场品牌动态",
+   "机场运营历史",
+   "机场服务更新",
+   "机场线路更新",
+   "机场价格更新",
+   "机场品牌发展",
+   "机场长期研究",
+   "机场年度观察"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/reviews/stability/",
+  "intent": "找稳定机场",
+  "positioning": "稳定性样本与门槛",
+  "links": "链接稳定性文章",
+  "conflict": "单次样本不称稳定榜",
+  "keywords": [
+   "稳定机场测评",
+   "机场稳定性测评",
+   "机场连接稳定性",
+   "机场长期稳定性",
+   "机场连接成功率"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/network-quality/",
+  "intent": "研究网络质量",
+  "positioning": "指标与现有记录",
+  "links": "链接实测中心",
+  "conflict": "与实测中心区分：本页为分析",
+  "keywords": [
+   "机场网络质量测评",
+   "机场网络性能分析",
+   "机场网络质量报告",
+   "机场网络表现",
+   "机场下载速度分析",
+   "机场上传速度分析"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/benchmarks/",
+  "intent": "查看测速数据",
+  "positioning": "测试记录中心",
+  "links": "链接各记录",
+  "conflict": "不使用“机场节点”作首要词",
+  "keywords": [
+   "机场速度测评",
+   "机场延迟测评",
+   "机场节点质量评估"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/articles/wangaofeng-biaoxian/",
+  "intent": "晚高峰表现",
+  "positioning": "晚高峰评估方法",
+  "links": "链接晚间记录",
+  "conflict": "“高峰期”“晚高峰”合并",
+  "keywords": [
+   "机场高峰期测评",
+   "机场晚高峰测评",
+   "机场网络波动"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/articles/doudong-diubao/",
+  "intent": "理解丢包与抖动",
+  "positioning": "指标知识文章",
+  "links": "链接工具",
+  "conflict": "无丢包数据时只讲方法",
+  "keywords": [
+   "机场丢包率测评",
+   "机场网络抖动"
+  ]
+ },
+ {
+  "tier": "SS",
+  "url": "/articles/zhuanxian-yu-gongwang-zhongzhuan/",
+  "intent": "理解线路",
+  "positioning": "线路类型分析",
+  "links": "链接专线专题",
+  "conflict": "与专线专题区分：知识意图",
+  "keywords": [
+   "机场线路质量评估",
+   "公网中转机场测评",
+   "直连机场测评",
+   "机场线路分析",
+   "机场网络架构",
+   "机场线路适用场景"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/reviews/budget/",
+  "intent": "找低价机场",
+  "positioning": "低价套餐筛选",
+  "links": "链接成本榜",
+  "conflict": "“便宜”与“性价比”分页",
+  "keywords": [
+   "便宜机场测评",
+   "月付机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/reviews/value/",
+  "intent": "比较性价比",
+  "positioning": "单价排序专题",
+  "links": "链接计算器",
+  "conflict": "与成本榜内容角度不同",
+  "keywords": [
+   "性价比机场测评",
+   "机场套餐性价比分析",
+   "机场价格合理性"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/reviews/premium/",
+  "intent": "高价档与独享方案",
+  "positioning": "高端方案核对",
+  "links": "链接档案",
+  "conflict": "不把价格等同质量",
+  "keywords": [
+   "高端机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/reviews/high-traffic/",
+  "intent": "大流量需求",
+  "positioning": "大流量筛选",
+  "links": "链接大流量文章",
+  "conflict": "文章侧重质量研究",
+  "keywords": [
+   "大流量机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/pricing-research/",
+  "intent": "研究套餐价格",
+  "positioning": "套餐价格研究页",
+  "links": "链接价格报告",
+  "conflict": "“价格变化”长期词暂指向本页",
+  "keywords": [
+   "机场套餐测评",
+   "机场价格测评",
+   "机场套餐质量",
+   "机场使用成本",
+   "机场购买成本研究",
+   "机场套餐优缺点",
+   "机场价格变化",
+   "机场套餐变化观察",
+   "年付机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/articles/taocan-xingjiabi-jisuan/",
+  "intent": "计算流量成本",
+  "positioning": "计算方法文章",
+  "links": "链接单价计算器",
+  "conflict": "工具页承担操作意图",
+  "keywords": [
+   "机场流量成本分析"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/articles/buxianshi-shiyong-renqun/",
+  "intent": "不限时套餐",
+  "positioning": "适用人群分析",
+  "links": "链接流量包限制",
+  "conflict": "按量付费与不限时合并",
+  "keywords": [
+   "不限时机场测评",
+   "按量付费机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/articles/nianfu-zhuyi-shixiang/",
+  "intent": "年付风险",
+  "positioning": "年付注意事项",
+  "links": "链接月年付工具",
+  "conflict": "“风险”“注意事项”合并",
+  "keywords": [
+   "机场年付风险",
+   "机场年付注意事项"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/reviews/dedicated/",
+  "intent": "专线机场",
+  "positioning": "专线声明整理",
+  "links": "链接 IEPL 文章",
+  "conflict": "知识意图交给文章",
+  "keywords": [
+   "专线机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/articles/iepl-iplc-pinggu/",
+  "intent": "评估 IEPL/IPLC",
+  "positioning": "评估方法文章",
+  "links": "链接专线专题",
+  "conflict": "IEPL 与 IPLC 合并",
+  "keywords": [
+   "IEPL机场测评",
+   "IPLC机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/protocols/",
+  "intent": "了解协议",
+  "positioning": "协议研究中心",
+  "links": "链接协议文章",
+  "conflict": "各协议词合并到单页锚点",
+  "keywords": [
+   "Shadowsocks机场测评",
+   "SS机场测评",
+   "Trojan机场测评",
+   "VMess机场测评",
+   "Hysteria2机场测评",
+   "机场协议比较",
+   "机场协议性能分析",
+   "机场技术架构评估",
+   "机场传输效率"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/articles/shadowsocks-yu-vless/",
+  "intent": "SS 与 VLESS",
+  "positioning": "协议比较",
+  "links": "链接协议中心",
+  "conflict": "与协议中心区分：比较意图",
+  "keywords": [
+   "VLESS机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/articles/reality-changjing/",
+  "intent": "REALITY",
+  "positioning": "技术与场景",
+  "links": "链接协议中心",
+  "conflict": "无",
+  "keywords": [
+   "REALITY机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/clients/clash/",
+  "intent": "Clash 兼容",
+  "positioning": "Clash 政策核对",
+  "links": "链接兼容性文章",
+  "conflict": "内核名词合并",
+  "keywords": [
+   "Clash机场测评",
+   "Clash Verge机场测评",
+   "Mihomo机场测评",
+   "FlClash机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/clients/v2rayn/",
+  "intent": "v2rayN 兼容",
+  "positioning": "v2rayN 政策核对",
+  "links": "链接方法文章",
+  "conflict": "v2rayNG 合并",
+  "keywords": [
+   "v2rayN机场测评",
+   "V2Ray机场测评",
+   "v2rayNG机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/clients/shadowrocket/",
+  "intent": "小火箭",
+  "positioning": "小火箭政策核对",
+  "links": "链接适用性研究",
+  "conflict": "iOS 词合并",
+  "keywords": [
+   "Shadowrocket机场测评",
+   "小火箭机场测评",
+   "iOS机场测评"
+  ]
+ },
+ {
+  "tier": "S",
+  "url": "/clients/",
+  "intent": "客户端与平台",
+  "positioning": "客户端研究中心",
+  "links": "链接三个专题与查询工具",
+  "conflict": "平台词不单独建页",
+  "keywords": [
+   "sing-box机场测评",
+   "机场第三方客户端测评",
+   "机场客户端兼容性测评",
+   "Windows机场测评",
+   "Android机场测评",
+   "macOS机场测评",
+   "多设备机场测评",
+   "机场协议兼容性",
+   "机场跨平台体验"
+  ]
+ },
+ {
+  "tier": "A+",
+  "url": "/reviews/established/",
+  "intent": "老牌机场",
+  "positioning": "按成立时间整理",
+  "links": "链接老牌文章",
+  "conflict": "不称老牌即稳定",
+  "keywords": [
+   "老牌机场测评",
+   "机场运营时间"
+  ]
+ },
+ {
+  "tier": "A+",
+  "url": "/articles/xin-jichang-guancha-zhibiao/",
+  "intent": "新机场",
+  "positioning": "观察指标",
+  "links": "链接观察中心",
+  "conflict": "无",
+  "keywords": [
+   "新机场测评"
+  ]
+ },
+ {
+  "tier": "A+",
+  "url": "/risk/",
+  "intent": "避坑与风险",
+  "positioning": "风险研究中心",
+  "links": "链接风险页与清单",
+  "conflict": "风险词集中",
+  "keywords": [
+   "机场避坑",
+   "机场购买避坑",
+   "机场消费风险",
+   "机场运营风险",
+   "机场服务风险",
+   "机场停服风险",
+   "机场消费保障",
+   "机场选购风险评估",
+   "机场信息安全",
+   "机场隐私保护"
+  ]
+ },
+ {
+  "tier": "A+",
+  "url": "/risk/payment-refund-check/",
+  "intent": "支付与条款",
+  "positioning": "核对清单",
+  "links": "链接服务质量页",
+  "conflict": "与退款文章区分：清单意图",
+  "keywords": [
+   "机场服务条款分析",
+   "机场支付安全",
+   "机场退款注意事项"
+  ]
+ },
+ {
+  "tier": "A+",
+  "url": "/articles/tuikuan-xiaofei-fengxian/",
+  "intent": "退款政策",
+  "positioning": "政策研究",
+  "links": "链接清单",
+  "conflict": "无",
+  "keywords": [
+   "机场退款政策分析"
+  ]
+ },
+ {
+  "tier": "A+",
+  "url": "/risk/subscription-link-security/",
+  "intent": "订阅安全",
+  "positioning": "链接保护",
+  "links": "链接客户端中心",
+  "conflict": "无",
+  "keywords": [
+   "机场订阅安全"
+  ]
+ },
+ {
+  "tier": "A+",
+  "url": "/risk/price-change-and-service-interruption/",
+  "intent": "中断与异常",
+  "positioning": "应对知识",
+  "links": "链接观察中心",
+  "conflict": "无",
+  "keywords": [
+   "机场服务异常",
+   "机场服务中断"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/articles/ai-gongju-wangluo/",
+  "intent": "AI 场景",
+  "positioning": "AI 网络评估",
+  "links": "链接连通记录",
+  "conflict": "与 AI 推荐类站点区分：方法意图",
+  "keywords": [
+   "AI机场测评",
+   "ChatGPT机场测评",
+   "Claude机场测评",
+   "Gemini机场测评"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/articles/liumeiti-cepingfangfa/",
+  "intent": "流媒体",
+  "positioning": "测评方法",
+  "links": "链接记录",
+  "conflict": "无",
+  "keywords": [
+   "YouTube机场测评",
+   "Netflix机场测评",
+   "流媒体机场测评",
+   "机场高清视频体验"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/tools/fit/",
+  "intent": "按场景选套餐",
+  "positioning": "适用性评估工具",
+  "links": "链接档案",
+  "conflict": "场景词不单独造页",
+  "keywords": [
+   "跨境办公机场测评",
+   "日常使用机场测评",
+   "学生机场测评",
+   "办公用户机场测评",
+   "机场使用场景分析",
+   "机场服务适用人群"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/articles/yanchi-di-buyiding-hao/",
+  "intent": "游戏与网页体验",
+  "positioning": "延迟与体验关系",
+  "links": "链接分析工具",
+  "conflict": "无",
+  "keywords": [
+   "游戏网络机场测评",
+   "机场网页加载速度",
+   "机场延迟怎么看"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/articles/changqi-wendingxing/",
+  "intent": "判断稳定",
+  "positioning": "长期稳定判断方法",
+  "links": "链接稳定专题",
+  "conflict": "与专题区分：方法意图",
+  "keywords": [
+   "机场稳定性怎么判断",
+   "机场长时间连接表现",
+   "多设备网络体验",
+   "机场不同网络环境表现"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/articles/yuedu-cesu-baogao/",
+  "intent": "看懂报告",
+  "positioning": "阅读方法",
+  "links": "链接可信度工具",
+  "conflict": "无",
+  "keywords": [
+   "机场测速怎么看",
+   "机场测评报告怎么看",
+   "机场测评数据分析",
+   "机场网络测试方法",
+   "机场测试环境"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/tools/credibility/",
+  "intent": "判断可信度",
+  "positioning": "检查工具",
+  "links": "链接方法页",
+  "conflict": "无",
+  "keywords": [
+   "机场测评数据可信度",
+   "机场测评注意事项"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/tools/score/",
+  "intent": "评分模型与工具",
+  "positioning": "评分计算器",
+  "links": "链接方法页",
+  "conflict": "与方法页区分：操作意图",
+  "keywords": [
+   "机场综合评分模型",
+   "机场质量观察工具"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/articles/changqi-yunying-guancha/",
+  "intent": "研究品牌方法",
+  "positioning": "长期观察方法",
+  "links": "链接观察中心",
+  "conflict": "无",
+  "keywords": [
+   "机场品牌研究方法",
+   "机场怎么测评",
+   "机场服务质量怎么判断"
+  ]
+ },
+ {
+  "tier": "A",
+  "url": "/faq/",
+  "intent": "常见问题",
+  "positioning": "FAQ",
+  "links": "链接各专题",
+  "conflict": "无",
+  "keywords": [
+   "机场测评常见问题"
+  ]
+ }
+]

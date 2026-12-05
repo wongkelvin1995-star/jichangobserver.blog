@@ -1,0 +1,218 @@
+{
+  "id": "AO-003",
+  "order": 3,
+  "slug": "breezenet",
+  "name": "微风网络",
+  "nameEn": "Breezenet",
+  "founded": null,
+  "promoUrl": "https://edp01.breezenetaff.com/#/?code=x2GbcDWz",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "低单价入门机场，每 GB 成本低，不限设备、所有设备共享流量",
+  "highlights": [
+    "入门档每 GB 约 ¥0.13，在 34 家中并列第 1"
+  ],
+  "audiences": [
+    "海外流媒体用户",
+    "家庭多设备用户",
+    "大流量用户",
+    "高性价比用户",
+    "AI 工具用户",
+    "跨境办公人员",
+    "学生及开发者",
+    "低频使用用户"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 53,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，53 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 14
+      },
+      {
+        "region": "日本",
+        "count": 14
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      },
+      {
+        "region": "台湾",
+        "count": 5
+      }
+    ],
+    "regionCountNote": "香港 14、日本 14（含直连）、新加坡 10、美国 10、台湾 5",
+    "lineTypes": [
+      "全 IPLC 专线"
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolText": "VLESS",
+    "multiplier": null
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "乘风（Riding）",
+      "trafficGB": 200,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 25,
+        "quarter": 67,
+        "half": 127,
+        "year": 240
+      },
+      "note": null,
+      "raw": "200 GB/月，月付 ¥25｜季付 ¥67｜半年付 ¥127｜年付 ¥240"
+    },
+    {
+      "category": "periodic",
+      "name": "破风（Breaking）",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 55,
+        "quarter": 148,
+        "half": 280,
+        "year": 528
+      },
+      "note": null,
+      "raw": "500 GB/月，月付 ¥55｜季付 ¥148｜半年付 ¥280｜年付 ¥528"
+    },
+    {
+      "category": "periodic",
+      "name": "御风（Mastery）",
+      "trafficGB": 1200,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 125,
+        "quarter": 337,
+        "half": 637,
+        "year": 998
+      },
+      "note": null,
+      "raw": "1200 GB/月，月付 ¥125｜季付 ¥337｜半年付 ¥637｜年付 ¥998"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "清风（Breeze）",
+      "trafficGB": 60,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 99
+      },
+      "note": "从购买日起每月自动重置",
+      "raw": "60 GB/月，¥99/年（从购买日起每月自动重置）"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "微风·不限时",
+      "trafficGB": 100,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "raw": "100 GB，¥100"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "信风·不限时",
+      "trafficGB": 270,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 200
+      },
+      "note": null,
+      "raw": "270 GB，¥200"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "长风·不限时",
+      "trafficGB": 570,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 370
+      },
+      "note": null,
+      "raw": "570 GB，¥370"
+    }
+  ],
+  "longTermNotes": [],
+  "trafficRules": [
+    "周期套餐从购买日起按月重置，未用完的流量不结转到下月",
+    "不限时流量永不过期，用完为止",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数，所有设备共用同一份流量",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 15 及以上（iOS 通过 Nextin 登录）",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
+    "thirdPartyText": "不支持导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "unsupported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "HBO Max",
+      "TikTok"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "crossBorder": null,
+    "ipNote": "全节点使用住宅 IP",
+    "checks": [
+      "品牌方检测（2026-07-19 18:29，MiaoKo，50 个节点）：YouTube 50/50 解锁，Netflix 50/50 解锁，Disney+ 50/50 解锁"
+    ]
+  },
+  "coupon": {
+    "code": "weifeng90",
+    "discount": "9 折",
+    "applies": "乘风、破风、御风",
+    "excludes": "清风、微风·不限时、信风·不限时、长风·不限时",
+    "limit": null
+  },
+  "support": {
+    "channels": null,
+    "hours": "7×24 小时在线，夜间由 AI 客服值守",
+    "refund": null,
+    "trial": "无免费试用",
+    "payment": null,
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

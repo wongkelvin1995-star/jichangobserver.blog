@@ -1,0 +1,238 @@
+{
+  "id": "AO-016",
+  "order": 16,
+  "slug": "sogocloud",
+  "name": "Sogo云",
+  "nameEn": "SOGO Cloud",
+  "founded": "2026 年",
+  "promoUrl": "https://wzjc.sogoyunaff.cc/#/?code=NVvbkIIM",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "IEPL 专线机场，入门 ¥25 含 150 GB，另有 4 档不限时流量包",
+  "highlights": [
+    "IEPL 专线 + 三网 BGP 优化，全节点 1x 倍率，支持主流软路由"
+  ],
+  "audiences": [
+    "多设备用户",
+    "偶尔使用的人",
+    "需要软路由的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 55,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，55 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 20
+      },
+      {
+        "region": "台湾",
+        "count": 5
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      }
+    ],
+    "regionCountNote": "香港 20、台湾 5、日本 10、新加坡 10、美国 10（其他地区需联系客服增加）",
+    "lineTypes": [
+      "IEPL 专线 + 三网 BGP 优化"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "protocolText": "VLESS、Shadowsocks",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "基础版",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 25,
+        "quarter": 65,
+        "half": 120,
+        "year": 250
+      },
+      "note": null,
+      "raw": "150 GB/月，月付 ¥25｜季付 ¥65｜半年付 ¥120｜年付 ¥250"
+    },
+    {
+      "category": "periodic",
+      "name": "优选版",
+      "trafficGB": 350,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 45,
+        "quarter": 125,
+        "half": 245,
+        "year": 485
+      },
+      "note": null,
+      "raw": "350 GB/月，月付 ¥45｜季付 ¥125｜半年付 ¥245｜年付 ¥485"
+    },
+    {
+      "category": "periodic",
+      "name": "强化版",
+      "trafficGB": 550,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 80,
+        "quarter": 230,
+        "half": 450,
+        "year": 850
+      },
+      "note": null,
+      "raw": "550 GB/月，月付 ¥80｜季付 ¥230｜半年付 ¥450｜年付 ¥850"
+    },
+    {
+      "category": "periodic",
+      "name": "顶配版",
+      "trafficGB": 1100,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 150,
+        "quarter": 440,
+        "half": 870,
+        "year": 1750
+      },
+      "note": null,
+      "raw": "1100 GB/月，月付 ¥150｜季付 ¥440｜半年付 ¥870｜年付 ¥1750"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "小包·年付版",
+      "trafficGB": 60,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 98
+      },
+      "note": null,
+      "raw": "60 GB/月，¥98/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "基础餐不限时版",
+      "trafficGB": 120,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 120
+      },
+      "note": null,
+      "raw": "120 GB，¥120"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "优选餐不限时版",
+      "trafficGB": 250,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 220
+      },
+      "note": null,
+      "raw": "250 GB，¥220"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "强化餐不限时版",
+      "trafficGB": 500,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 450
+      },
+      "note": null,
+      "raw": "500 GB，¥450"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "至尊餐不限时版",
+      "trafficGB": 1000,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 850
+      },
+      "note": null,
+      "raw": "1000 GB，¥850"
+    }
+  ],
+  "longTermNotes": [],
+  "trafficRules": [
+    "每 30 天刷新流量",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "软路由"
+    ],
+    "platformText": "Windows、macOS、iOS、Android、主流软路由",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不提供，只能使用自研官方客户端",
+    "thirdPartyText": "不支持导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "unsupported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "HBO Max",
+      "Hulu",
+      "YouTube Premium"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Midjourney"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": []
+  },
+  "coupon": {
+    "code": "SOGO10000",
+    "discount": "9 折",
+    "applies": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": {
+    "channels": "工单",
+    "hours": null,
+    "refund": "不支持退款",
+    "trial": "无免费试用",
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

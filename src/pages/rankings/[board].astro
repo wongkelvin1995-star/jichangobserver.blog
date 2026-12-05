@@ -1,0 +1,46 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import { BOARDS } from '../../lib/boards';
+import { getAirports, getBenchmarks, benchmarkDateText } from '../../lib/data';
+import { entryMonthly, lowestUnit, perGB, yuan } from '../../lib/pricing';
+import { dimensionScores, dimensions } from '../../lib/scoring';
+export function getStaticPaths() {
+  return BOARDS.map((b) => ({ params: { board: b.slug }, props: { b } }));
+}
+const { b } = Astro.props;
+const airports = await getAirports();
+const bench = await getBenchmarks();
+const name = (s: string) => airports.find((a) => a.slug === s)!.name;
+const cost = [...airports].sort((x, y) => (lowestUnit(x) ?? 9) - (lowestUnit(y) ?? 9));
+const speedtests = bench.filter((x) => x.kind === 'brand-speedtest').sort((x, y) => x.date!.localeCompare(y.date!));
+const done = ['value', 'resources', 'compatibility', 'service', 'transparency'] as const;
+const jsonld = b.slug === 'editorial' || b.slug === 'cost' ? [{ '@context': 'https://schema.org', '@type': 'ItemList', name: b.name, itemListElement: (b.slug === 'cost' ? cost : airports).map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: new URL(`/brands/${a.slug}/`, Astro.site).href })) }] : [];
+---
+<Base title={b.title} description={b.description} searchType="榜单" jsonld={jsonld} crumbs={[{ name: '榜单', href: '/rankings/' }, { name: b.name, href: `/rankings/${b.slug}/` }]}>
+  <PageHead kicker="机场榜单" title={b.name} lede={b.description} />
+  <div class="wrap section">
+    <div class="note"><p><strong>排序规则：</strong>{b.rule}</p></div>
+    {b.slug === 'editorial' && (<>
+      <div class="note"><p><strong>利益关系：</strong>灵动云与本站存在品牌运营关系，被站长指定为首要编辑推荐品牌。其他品牌的外链多为推广链接。本榜不是实测榜。</p></div>
+      <ol class="index-list">{airports.map((a) => <li><span class="n">{String(a.order).padStart(2, '0')}</span><div><a href={`/brands/${a.slug}/`}>{a.name}</a>{a.slug === 'lingdong' && <span class="tag station" style="margin-left:8px">运营关系品牌</span>}<p>{a.positioning}</p></div></li>)}</ol>
+    </>)}
+    {b.slug === 'cost' && (<div class="tablebox"><table class="rtable"><caption>标价计算，未计优惠码</caption><thead><tr><th scope="col">序</th><th scope="col">品牌</th><th scope="col">周期最低单价</th><th scope="col">入门月付</th><th scope="col">年付小包</th></tr></thead>
+      <tbody>{cost.map((a, i) => { const p = entryMonthly(a)!; const y = a.plans.filter((x) => x.category === 'yearly-mini'); return <tr><td data-label="序">{i + 1}</td><th scope="row" data-label="品牌"><a href={`/brands/${a.slug}/`}>{a.name}</a></th><td data-label="最低单价">{perGB(lowestUnit(a))}/GB</td><td data-label="入门月付">{yuan(p.prices.month!)} · {p.trafficGB} GB</td><td data-label="年付小包">{y.length ? y.map((x) => `${yuan(x.prices.year!)}（${x.trafficGB} GB/月）`).join('、') : '无'}</td></tr>; })}</tbody></table></div>)}
+    {b.slug === 'measured' && (<>
+      <SectionHead title="第一组：节点延迟记录（时段各异，不排名）" desc="按时段排列。" />
+      <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">时段</th><th scope="col">品牌</th><th scope="col">日期</th><th scope="col">有读数 / 节点</th><th scope="col">平均延迟</th></tr></thead>
+        <tbody>{bench.filter((x) => x.kind === 'latency-broadband').sort((x, y) => x.timeFrom!.localeCompare(y.timeFrom!)).map((x) => <tr><td data-label="时段">{x.timeFrom}–{x.timeTo}</td><th scope="row" data-label="品牌"><a href={`/benchmarks/${x.id}/`}>{name(x.brand)}</a></th><td data-label="日期">{benchmarkDateText(x)}</td><td data-label="节点">{x.summary!.responded} / {x.summary!.nodes}</td><td data-label="平均">{x.summary!.avg} ms</td></tr>)}</tbody></table></div>
+      <div style="margin-top:40px"><SectionHead title="第二组：品牌方测速（同类工具与线路、日期不同，不排名）" desc="香港地区结果。按测试日期排列。由品牌方提供，读数反映节点带宽上限。" /></div>
+      <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">日期</th><th scope="col">品牌</th><th scope="col">协议</th><th scope="col">香港速度中位数</th><th scope="col">香港 TLS 延迟</th></tr></thead>
+        <tbody>{speedtests.map((x) => { const r = x.regions.find((g) => g.region === '香港'); return <tr><td data-label="日期">{x.date}</td><th scope="row" data-label="品牌"><a href={`/benchmarks/${x.id}/`}>{name(x.brand)}</a></th><td data-label="协议">{x.protocol ?? '未注明'}</td><td data-label="速度">{r ? `${r.speedMBps} MB/s` : '—'}</td><td data-label="TLS">{r ? `${r.tlsMs} ms` : '—'}</td></tr>; })}</tbody></table></div>
+    </>)}
+    {b.slug === 'quality' && (<>
+      <div class="note"><p><strong>当前状态：暂无品牌达到发布条件。</strong>网络稳定性要求至少 7 个测试日期、网络性能要求至少 3 个测试日期，且包含晚高峰、方法一致。下表只列已完成维度，按编辑编号排列。</p></div>
+      <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">品牌</th>{done.map((k) => { const d = dimensions.find((x) => x.key === k)!; return <th scope="col">{d.label}（{d.weight}）</th>; })}<th scope="col">稳定性 / 性能</th></tr></thead>
+        <tbody>{airports.map((a) => { const s = dimensionScores(a); return <tr><th scope="row" data-label="品牌"><a href={`/brands/${a.slug}/`}>{a.name}</a></th>{done.map((k) => <td data-label={dimensions.find((x) => x.key === k)!.label}>{s[k] ?? '数据不足'}</td>)}<td data-label="稳定性/性能">数据不足</td></tr>; })}</tbody></table></div>
+      <p style="margin-top:14px;font-size:14px">线路、兼容性、服务与透明度四项反映资料披露内容，不是体验实测。<a href="/methodology/">查看全部规则</a>。</p>
+    </>)}
+  </div>
+</Base>

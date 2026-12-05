@@ -1,0 +1,109 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, FOOTER } from '../lib/site';
+import Logo from '../components/common/Logo.astro';
+
+interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  crumbs?: Crumb[];
+  jsonld?: Record<string, unknown>[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  searchType?: string;
+  ogImage?: string;
+}
+const { title, description, crumbs = [], jsonld = [], noindex = false, ogType = 'website', searchType, ogImage = '/images/og-default.png' } = Astro.props;
+const path = Astro.url.pathname;
+const canonical = new URL(path, Astro.site).href;
+const blocked = noindex || !import.meta.env.PUBLIC_HAS_SITE_URL;
+const trail = crumbs.length ? [{ name: '首页', href: '/' }, ...crumbs] : [];
+const ld = [...jsonld];
+if (trail.length) {
+  ld.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: trail.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: new URL(c.href, Astro.site).href })),
+  });
+}
+const image = new URL(ogImage, Astro.site).href;
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {blocked && <meta name="robots" content="noindex, follow" />}
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+    <meta name="theme-color" content="#183d32" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {import.meta.env.PUBLIC_BING_VERIFY && <meta name="msvalidate.01" content={import.meta.env.PUBLIC_BING_VERIFY} />}
+    {import.meta.env.PUBLIC_GOOGLE_VERIFY && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_VERIFY} />}
+    {ld.map((j) => <script type="application/ld+json" is:inline set:html={JSON.stringify(j).replace(/</g, '\\u003c')} />)}
+  </head>
+  <body>
+    <a class="skip" href="#main">跳到正文</a>
+    <header class="masthead">
+      <div class="wrap mast-row">
+        <a class="logo" href="/">
+          <Logo />
+          <span><strong>机场观察</strong><small>Airport Observatory</small></span>
+        </a>
+        <nav class="navlinks navdesk" aria-label="主导航">
+          {NAV.map((n) => <a href={n.href} aria-current={path.startsWith(n.href) ? 'page' : undefined}>{n.label}</a>)}
+          <a href="/search/">搜索</a>
+        </nav>
+        <details class="navmob">
+          <summary>菜单</summary>
+          <nav class="navlinks" aria-label="移动端导航">
+            {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+            <a href="/search/">站内搜索</a>
+            <a href="/faq/">常见问题</a>
+          </nav>
+        </details>
+      </div>
+    </header>
+    {trail.length > 0 && (
+      <nav class="wrap crumbs" aria-label="面包屑">
+        <ol>
+          {trail.map((c, i) => <li>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.href}>{c.name}</a>}</li>)}
+        </ol>
+      </nav>
+    )}
+    <main id="main" data-pagefind-body={noindex || searchType === undefined ? undefined : true}>
+      {searchType && <span hidden data-pagefind-filter="类型">{searchType}</span>}
+      <slot />
+    </main>
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footcols">
+          {FOOTER.map((col) => (
+            <div>
+              <h2>{col.title}</h2>
+              <ul>{col.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="fineprint">
+          <p><strong>利益关系披露：</strong>灵动云与本站存在品牌运营关系；站内机场品牌外链多为推广链接，读者经链接注册或购买时本站可能获得返利，但是不会影响购买的价格。编辑推荐顺序由本站安排，不等于实测排名。</p>
+          <p><strong>数据来源说明：</strong>套餐与服务信息主要来自站长提供的品牌资料（版本日期 {SITE.dataDate}），测试记录注明提供方、时间与工具。价格与政策以各品牌结算页为准。本站为独立内容网站，不具备任何外部认证资质。</p>
+          <p>{SITE.name} {SITE.nameEn} · {SITE.slogan}。请遵守所在地法律法规。</p>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

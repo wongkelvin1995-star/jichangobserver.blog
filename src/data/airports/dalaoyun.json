@@ -1,0 +1,186 @@
+{
+  "id": "AO-005",
+  "order": 5,
+  "slug": "dalaoyun",
+  "name": "大佬云",
+  "nameEn": "DalaoYun",
+  "founded": null,
+  "promoUrl": "https://a01vipaff.dalaoyunaff.com/#/?code=9xplPtHj",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "2026 年新上线的低价专线机场，最低月付 ¥19.99，全节点 1x、不限设备",
+  "highlights": [
+    "入门价低于 34 家中位数，晚高峰不限速，不限设备"
+  ],
+  "audiences": [
+    "预算有限",
+    "想先买一个月试试的人",
+    "多设备用户",
+    "用量不大想年付的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国",
+      "韩国"
+    ],
+    "nodeCount": 60,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国、韩国，共 6 个地区，60 个节点",
+    "regionCounts": [],
+    "regionCountNote": null,
+    "lineTypes": [
+      "IEPL 专线"
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolText": "VLESS",
+    "multiplier": "周期套餐全节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "初云·福利版",
+      "trafficGB": 120,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 19.99
+      },
+      "note": null,
+      "raw": "120 GB/月，¥19.99/月"
+    },
+    {
+      "category": "periodic",
+      "name": "初云·进阶版",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 25
+      },
+      "note": null,
+      "raw": "150 GB/月，¥25/月"
+    },
+    {
+      "category": "periodic",
+      "name": "凌云·基础版",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 43,
+        "quarter": 123,
+        "year": 408
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥43｜季付 ¥123｜年付 ¥408"
+    },
+    {
+      "category": "periodic",
+      "name": "御云·高级版",
+      "trafficGB": 600,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 73,
+        "quarter": 210,
+        "year": 696
+      },
+      "note": null,
+      "raw": "600 GB/月，月付 ¥73｜季付 ¥210｜年付 ¥696"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "年付活动包",
+      "trafficGB": 60,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 96
+      },
+      "note": null,
+      "raw": "60 GB/月，¥96/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "闲云·随心包",
+      "trafficGB": 78,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 99
+      },
+      "note": null,
+      "raw": "78 GB，¥99"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "悠云·长享包",
+      "trafficGB": 160,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 199
+      },
+      "note": null,
+      "raw": "160 GB，¥199"
+    }
+  ],
+  "longTermNotes": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "晚高峰不限速，单节点最高 2.5Gbps"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows、macOS、Android（官方客户端），iOS（通过 Nextin）",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "可导入 Clash",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "supported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "TikTok"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "crossBorder": null,
+    "ipNote": "使用原生 IP",
+    "checks": []
+  },
+  "coupon": {
+    "code": "dly888",
+    "discount": "7 折",
+    "applies": "所有套餐",
+    "excludes": null,
+    "limit": "一次性使用"
+  },
+  "support": {
+    "channels": null,
+    "hours": "7×24 小时真人即时客服，相关资讯需通过永久官网询问",
+    "refund": "需联系客服申请退款",
+    "trial": "官方不提供试用",
+    "payment": "仅支持支付宝",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "05_大佬云.md",
+    "verifiedAt": "2026-12-04"
+  }
+}

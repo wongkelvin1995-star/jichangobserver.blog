@@ -1,0 +1,13 @@
+---
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/common/PageHead.astro';
+import { days } from '../../../lib/status';
+const list = [...days].reverse();
+---
+<Base title="机场每日连接观察记录目录 | 机场观察" description="按日期列出机场每日连接观察记录：当天检测轮次、出现异常的品牌数量以及与前一记录日的变化，记录全部来自实际检测数据。" searchType="连接观察" crumbs={[{ name: '连接观察', href: '/status/' }, { name: '每日记录', href: '/status/daily/' }]}>
+  <PageHead kicker="Daily Log" title="机场每日连接观察" lede="每个有检测记录的日期生成一篇。没有检测的日期不会补写。" />
+  <div class="wrap section narrow">
+    <ul class="index-list">{list.map((d) => { const runs = d.runs.filter((r) => r.valid); const bad = new Set(runs.flatMap((r) => r.results.filter((x) => !x.ok).map((x) => x.brand))); return <li><span class="n">{d.date.slice(8)}</span><div><a href={`/status/daily/${d.date}/`}>{d.date} 机场连接观察日记录</a><p>有效检测 {runs.length} 轮 · 出现异常 {bad.size} 家</p></div></li>; })}</ul>
+    {!list.length && <p>尚无记录。</p>}
+  </div>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import rules from '../../data/methodology/scoring-rules.json';
+import { TIME_SLOTS } from '../../lib/stats';
+const pad = (h: number) => `${String(h).padStart(2, '0')}:00`;
+---
+<Base title="机场测评标准与评分方法（v1.0） | 机场观察" description="公开机场测评标准：七个评分维度与权重、各项计算规则、证据门槛、数据来源分级、观察时段分组以及方法局限性。" searchType="测评方法" crumbs={[{ name: '测评标准', href: '/methodology/' }]}>
+  <PageHead kicker="Methodology" title="机场测评标准" lede={`评分规则版本 ${rules.version}，自 ${rules.effectiveFrom} 起使用。${rules.compositePolicy}`} />
+  <div class="wrap section prose" style="max-width:920px">
+    <h2>证据分级</h2>
+    <table><thead><tr><th>类型</th><th>含义</th><th>能支持的结论</th></tr></thead><tbody>
+      <tr><td>官方公开信息</td><td>品牌官网公开内容</td><td>品牌当时如何表述</td></tr><tr><td>站长提供</td><td>站长提供的品牌资料与测试记录</td><td>资料内容与该次记录</td></tr><tr><td>品牌方提供</td><td>品牌方测速与检测</td><td>品牌环境下的结果</td></tr><tr><td>实测数据</td><td>环境完整、可复核的测试</td><td>该环境与时间的表现</td></tr><tr><td>公开用户反馈</td><td>可追溯链接的反馈</td><td>个别体验（本站目前未收录）</td></tr><tr><td>编辑分析</td><td>基于以上材料的判断</td><td>观点，需连同依据阅读</td></tr>
+    </tbody></table>
+    <h2>评分维度（总分 {rules.total}）</h2>
+    {rules.dimensions.map((d) => (<><h3>{d.label} · {d.weight} 分</h3><p>证据类型：{d.evidence}{'gate' in d && d.gate ? `；门槛：至少 ${d.gate.minDates} 个测试日期、包含“${d.gate.requiredSlot}”时段、方法一致` : ''}。</p><ul>{d.rules.map((r) => <li>{r}</li>)}</ul></>))}
+    <h2>观察时段（北京时间 UTC+8）</h2>
+    <table><thead><tr><th>时间</th><th>分组</th></tr></thead><tbody>{TIME_SLOTS.map((s) => <tr><td>{pad(s.from)}–{String(s.to - 1).padStart(2, '0')}:59</td><td>{s.label}</td></tr>)}</tbody></table>
+    <p>分组仅为统计规则，不代表所有运营商在对应时段必然拥堵。测试图中的时段名称（如“傍晚预高峰”）为制图方描述，本站按上表归组。</p>
+    <h2>测试记录应包含的字段</h2><p>品牌、日期、时间与时区、地点、设备、本地宽带、工具、节点名称与地区、延迟、下载、上传、丢包、抖动、原始截图。缺失字段保留为“未注明”。</p>
+    <h2>禁止事项</h2><ul><li>随机或手工指定分数</li><li>按推广佣金调整排序或评分</li><li>用价格推断网络质量</li><li>把单次测试写成长期稳定性</li><li>缺失数据按满分计</li><li>虚构用户评价与好评率</li></ul>
+    <h2>方法局限</h2><p>资料类维度衡量的是“写没写清楚”，不是“做得好不好”。线性插值的上下限是编辑设定值，调整时将发布新版本规则并记录差异。</p>
+    <p><a href="/tools/score/">评分计算器</a> · <a href="/rankings/quality/">综合质量测评榜</a> · <a href="/articles/2027-yanjiu-fangfa/">2027 年度研究方法</a></p>
+  </div>
+</Base>

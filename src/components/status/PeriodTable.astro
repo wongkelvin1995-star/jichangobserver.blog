@@ -1,0 +1,14 @@
+---
+// 一个观察周期内各品牌的汇总，全部由检测记录计算。
+import type { Airport } from '../../types';
+import { samples, summarize } from '../../lib/status-core';
+import { days } from '../../lib/status';
+interface Props { airports: Airport[]; from: string; to: string; caption: string }
+const { airports, from, to, caption } = Astro.props;
+---
+<div class="tablebox"><table class="rtable">
+  <caption>{caption}</caption>
+  <thead><tr><th scope="col">机场</th><th scope="col">有效检测</th><th scope="col">异常次数</th><th scope="col">出现异常天数</th><th scope="col">连接正常率</th><th scope="col">缺测</th></tr></thead>
+  <tbody>{airports.map((a) => { const s = summarize(samples(days, a.slug), from, to); return (
+    <tr><th scope="row" data-label="机场"><a href={`/status/${a.slug}/`}>{a.name}</a></th><td data-label="检测">{s.checks}</td><td data-label="异常">{s.failedChecks}</td><td data-label="异常天数">{s.issueDays}</td><td data-label="正常率">{s.rate === null ? '记录不足' : `${s.rate}%`}</td><td data-label="缺测">{s.missingPercent}%</td></tr>); })}</tbody>
+</table></div>

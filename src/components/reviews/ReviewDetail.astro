@@ -1,0 +1,74 @@
+---
+// 独立品牌测评：30 个模块。未取得证据的模块明确写“暂无实测”。
+import type { CollectionEntry } from 'astro:content';
+import type { Airport, Benchmark } from '../../types';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../common/PageHead.astro';
+import PlanTable from '../pricing/PlanTable.astro';
+import BenchmarkBlock from '../benchmarks/BenchmarkBlock.astro';
+import ScorePanel from './ScorePanel.astro';
+import Terms from '../brands/Terms.astro';
+import BuyBox from '../brands/BuyBox.astro';
+import Faq from '../common/Faq.astro';
+import { entryMonthly, lowestUnit, perGB, yuan, maxTraffic, periodicPlans, cycleSaving, CYCLE_MONTHS, PRICE_LABEL } from '../../lib/pricing';
+import { refundCategory } from '../../lib/scoring';
+import { benchmarkDateText, benchmarkTimeText, benchmarkStart, history } from '../../lib/data';
+import { timeSlot } from '../../lib/stats';
+import { SITE, THIRD_PARTY_LABEL, fmtDate } from '../../lib/site';
+
+interface Props { a: Airport; r: CollectionEntry<'reviews'>['data']; bench: Benchmark[] }
+const { a, r, bench } = Astro.props;
+const latency = bench.filter((b) => b.kind === 'latency-broadband');
+const speed = bench.filter((b) => b.kind === 'station-speed');
+const other = bench.filter((b) => b.kind === 'brand-speedtest' || b.kind === 'brand-connectivity');
+const entry = entryMonthly(a)!;
+const first = periodicPlans(a).find((p) => p.name === entry.name)!;
+const cycles = Object.entries(first.prices).filter(([k]) => k !== 'month' && CYCLE_MONTHS[k]);
+const title = `${a.name}机场测评：套餐、实测记录与局限 | 机场观察`;
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'Article', headline: `${a.name}机场测评`, description: r.description, datePublished: fmtDate(r.publishedAt), dateModified: fmtDate(r.updatedAt), inLanguage: 'zh-CN', mainEntityOfPage: url, author: { '@type': 'Organization', name: SITE.author }, publisher: { '@type': 'Organization', name: SITE.name } }];
+const modules = ['测评摘要', '基础资料', '服务定位', '运营历史', '数据来源', '测评时间与环境', '套餐价格', '流量分配', '性价比分析', '线路研究', '节点地区', '协议研究', '客户端兼容性', '官方客户端体验', '第三方订阅政策', '节点延迟', '下载速度', '上传速度', '网络稳定性', '不同时段表现', 'AI 场景', '流媒体场景', '支付方式', '客服与售后', '退款规则', '主要优点', '实际局限', '适用人群', '综合结论', 'FAQ 与修订记录'];
+const metric = (b: Benchmark, key: string) => b.metrics?.filter(([k]) => k.includes(key) || ['香港', '新加坡', '美国'].includes(k)).map(([k, v]) => `${k} ${v}`).join('；');
+---
+<Base title={title} description={r.description} ogType="article" searchType="测评报告" jsonld={jsonld} crumbs={[{ name: '机场测评', href: '/reviews/' }, { name: a.name, href: `/reviews/${a.slug}/` }]}>
+  <PageHead kicker={`测评报告 ${a.id}`} title={`${a.name}机场测评`} lede={r.description}>
+    <div class="meta"><span>作者：{SITE.author}</span><span>发布：{fmtDate(r.publishedAt)}</span><span>更新：{fmtDate(r.updatedAt)}</span><span>综合评分：数据不足，暂不发布</span></div>
+  </PageHead>
+  <div class="wrap section grid12">
+    <aside class="c3"><nav class="toc sticky" aria-label="报告目录" data-pagefind-ignore><strong>30 项报告目录</strong><ol>{modules.map((m, i) => <li><a href={`#m${i + 1}`}>{m}</a></li>)}</ol></nav></aside>
+    <div class="c9 prose" style="max-width:860px">
+      <h2 id="m1">01 品牌测评摘要</h2><p>{r.summary}</p>
+      <BuyBox a={a} />
+      <h2 id="m2">02 品牌基础资料</h2><p>{a.name}{a.nameEn ? `（${a.nameEn}）` : ''}，档案编号 {a.id}。完整事实资料见<a href={`/brands/${a.slug}/`}>{a.name}品牌档案</a>。</p>
+      <h2 id="m3">03 品牌服务定位</h2><p>资料定位：{a.positioning}。</p>
+      <h2 id="m4">04 品牌运营历史</h2><p>成立时间：{a.founded ? `资料称 ${a.founded}` : '资料未说明'}。{history.some((h) => h.brand === a.slug) ? '已记录政策变化，见品牌档案时间轴。' : '本站自 2026-12 建档，尚无自有长期观察记录。'}</p>
+      <h2 id="m5">05 测评数据来源</h2><ul><li>{a.source.label}（版本 {a.source.verifiedAt}）</li>{bench.map((b) => <li><a href={`/benchmarks/${b.id}/`}>{b.title}</a>（{b.source === 'brand' ? '品牌方提供' : '站长提供'}）</li>)}<li>编辑分析：本页的优点、局限与结论</li></ul>
+      <h2 id="m6">06 测评时间与环境</h2><table><thead><tr><th>记录</th><th>日期</th><th>时间 / 时段</th><th>环境</th></tr></thead><tbody>{bench.map((b) => <tr><td>{b.tool}</td><td>{benchmarkDateText(b)}</td><td>{benchmarkTimeText(b)} {benchmarkStart(b) && timeSlot(benchmarkStart(b))}</td><td>{b.location ?? '未注明'}</td></tr>)}</tbody></table>
+      <h2 id="m7">07 套餐价格研究</h2><PlanTable plans={a.plans} caption="资料标价" />
+      <h2 id="m8">08 流量分配机制</h2><ul>{a.trafficRules.map((x) => <li>{x}</li>)}</ul>
+      <h2 id="m9">09 套餐性价比分析</h2><p>入门档 {entry.name} 月付 {yuan(entry.prices.month!)}，{entry.trafficGB} GB；周期套餐月付最低单价 {perGB(lowestUnit(a))}/GB，最高档月流量 {maxTraffic(a)} GB。单价按“用满流量”计算，实际用得越少单价越高。</p>
+      {cycles.length > 0 && <table><thead><tr><th>{entry.name}周期</th><th>总价</th><th>折合每月</th><th>相对月付少付</th></tr></thead><tbody>{cycles.map(([k, v]) => { const s = cycleSaving(entry.prices.month!, v, CYCLE_MONTHS[k]!); return <tr><td>{PRICE_LABEL[k]}</td><td>{yuan(v)}</td><td>{yuan(s.perMonth)}</td><td>{yuan(s.saving)}（{s.percent.toFixed(1)}%）</td></tr>; })}</tbody></table>}
+      <h2 id="m10">10 网络线路研究</h2><p>资料声明：{a.network.lineTypes.join('；') || '未写明'}。本站没有做线路层面的独立核验。</p>
+      <h2 id="m11">11 节点地区分布</h2><p>{a.network.nodeText}{a.network.regionCountNote ? `。分地区：${a.network.regionCountNote}` : ''}。</p>
+      <h2 id="m12">12 网络协议研究</h2><p>资料声明协议：{a.network.protocolText ?? '未写明'}。协议特点见<a href="/protocols/">网络协议研究</a>。</p>
+      <h2 id="m13">13 客户端兼容性</h2><p>资料列出系统：{a.clients.platformText ?? '未列出'}。设备规则：{a.clients.devices ?? '未写明'}。</p>
+      <h2 id="m14">14 官方客户端体验</h2><p>{a.clients.usage ? `资料写明${a.clients.usage}。` : ''}本站尚未做官方客户端上手体验测试，因此不评价界面、稳定性或易用性。</p>
+      <h2 id="m15">15 第三方订阅政策</h2><p>{THIRD_PARTY_LABEL[a.thirdParty]}。{[a.clients.subscription, a.clients.thirdPartyText].filter(Boolean).join('；')}</p>
+      <h2 id="m16">16 节点延迟分析</h2>{latency.length ? latency.map((b) => <BenchmarkBlock b={b} showImage />) : <p>暂无节点级批量延迟记录。单节点延迟见下方速度记录。</p>}
+      <h2 id="m17">17 下载速度分析</h2><p>{r.speed}</p>{speed.map((b) => <BenchmarkBlock b={b} />)}
+      <h2 id="m18">18 上传速度分析</h2>{speed.length ? <ul>{speed.map((b) => <li>{b.date}：{metric(b, '上传')}</li>)}</ul> : <p>暂无上传速度记录。</p>}
+      <h2 id="m19">19 网络稳定性分析</h2><p>{r.stability}</p>
+      <h2 id="m20">20 不同时段网络表现</h2><p>{bench.some((b) => benchmarkStart(b)) ? `现有记录覆盖时段：${[...new Set(bench.filter((b) => benchmarkStart(b)).map((b) => `${timeSlot(benchmarkStart(b))}（${benchmarkDateText(b)}）`))].join('、')}。` : '暂无带时间的记录。'}不同日期、方法的记录不能连成趋势线。</p>{other.map((b) => <BenchmarkBlock b={b} />)}
+      <h2 id="m21">21 AI 服务使用场景</h2><p>资料列出：{a.media.ai.join('、') || '无'}。连通检测只说明当次能访问，不代表账户可用或付费功能可用。</p>
+      <h2 id="m22">22 流媒体使用场景</h2><p>资料列出：{a.media.streaming.join('、') || '无'}。{a.media.checks.length ? '' : '暂无针对流媒体解锁的检测记录。'}</p>{a.media.checks.length > 0 && <ul>{a.media.checks.map((c) => <li>{c}</li>)}</ul>}
+      <h2 id="m23">23 支付方式</h2><p>{a.support.payment ?? '资料未说明。'}</p>
+      <h2 id="m24">24 客服与售后政策</h2><Terms a={a} />
+      <h2 id="m25">25 退款申请规则</h2><p>{{ path: '资料给出了申请途径，能否退款仍以条款和客服处理为准。', discretion: '资料仅称以条款或客服答复为准，付款前应取得书面说明。', none: '资料写明不支持退款。', unstated: '资料未说明退款规则。' }[refundCategory(a.support.refund)]}{a.support.refund ? ` 原文：${a.support.refund}。` : ''}</p>
+      <h2 id="m26">26 品牌主要优点</h2><ul>{r.pros.map((x) => <li>{x}</li>)}</ul>
+      <h2 id="m27">27 品牌实际局限性</h2><ul>{r.limits.map((x) => <li>{x}</li>)}</ul>
+      <h2 id="m28">28 适用人群</h2><h3>可以考虑</h3><ul>{r.suitable.map((x) => <li>{x}</li>)}</ul><h3>需要谨慎</h3><ul>{r.unsuitable.map((x) => <li>{x}</li>)}</ul>
+      <h2 id="m29">29 综合测评结论</h2><p>{r.conclusion}</p><ScorePanel a={a} />
+      <h2 id="m30">30 品牌 FAQ 及历史修订记录</h2><Faq items={r.faq} /><h3>修订记录</h3><ul>{r.revisions.map((x) => <li>{fmtDate(x.date)}：{x.note}</li>)}</ul>
+    </div>
+  </div>
+</Base>

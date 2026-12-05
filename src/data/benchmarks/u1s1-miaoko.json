@@ -1,0 +1,68 @@
+{
+  "id": "u1s1-miaoko",
+  "brand": "u1s1",
+  "kind": "brand-speedtest",
+  "source": "brand",
+  "title": "U1S1（有一说一） 品牌方测速记录（MiaoKo，2026-04-04）",
+  "date": "2026-04-04",
+  "time": "12:55",
+  "tool": "MiaoKo 测速机器人（32 线程）",
+  "protocol": "Shadowsocks",
+  "location": "珠海联通 9 Gbps 测试线路",
+  "totalNodes": 58,
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 20,
+      "speedMBps": 53,
+      "speedMbps": 420,
+      "tlsMs": 216
+    },
+    {
+      "region": "台湾",
+      "nodes": 5,
+      "speedMBps": 51,
+      "speedMbps": 411,
+      "tlsMs": 251
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "speedMBps": 50,
+      "speedMbps": 398,
+      "tlsMs": 254
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "speedMBps": 51,
+      "speedMbps": 408,
+      "tlsMs": 246
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "speedMBps": 27,
+      "speedMbps": 216,
+      "tlsMs": 344
+    },
+    {
+      "region": "马来西亚",
+      "nodes": 2,
+      "speedMBps": 11,
+      "speedMbps": 85,
+      "tlsMs": 457
+    },
+    {
+      "region": "俄罗斯",
+      "nodes": 1,
+      "speedMBps": 10,
+      "speedMbps": 82,
+      "tlsMs": 412
+    }
+  ],
+  "anomalies": "美国-10 节点速度为 0，马来西亚-02 节点只有 1.84 KB/s；图中前 3 行是订阅信息，不是节点，没有计入",
+  "notes": [
+    "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+  ]
+}

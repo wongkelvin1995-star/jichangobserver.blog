@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import Tool from '../../components/tools/Tools.tsx';
+import { TOOLS } from '../../lib/tools';
+import { getAirports, getBenchmarks } from '../../lib/data';
+import { SITE } from '../../lib/site';
+
+export function getStaticPaths() {
+  return TOOLS.map((t) => ({ params: { slug: t.slug }, props: { tool: t } }));
+}
+const { tool } = Astro.props;
+const needsAirports = ['compare', 'history', 'price-history', 'clients', 'fit'].includes(tool.slug);
+const airports = needsAirports ? await getAirports() : [];
+const benchmarks = tool.slug === 'history' ? (await getBenchmarks()).map((b) => ({ ...b, nodes: undefined, images: undefined, metrics: undefined })) : [];
+const description = `${tool.name}：${tool.desc}所有计算在浏览器本地完成，输入内容不会上传到服务器或第三方分析平台。`;
+---
+<Base title={`${tool.name} | 机场观察`} description={description} searchType="工具" crumbs={[{ name: '工具中心', href: '/tools/' }, { name: tool.name, href: `/tools/${tool.slug}/` }]}>
+  <PageHead kicker="机场观察工具" title={tool.name} lede={tool.desc} />
+  <div class="wrap section">
+    <div class="toolbox">
+      <noscript><p>该工具需要启用 JavaScript。研究数据本身可在品牌档案与实测页面直接阅读。</p></noscript>
+      <Tool client:load slug={tool.slug} airports={airports} benchmarks={benchmarks} dataDate={SITE.dataDate} />
+    </div>
+    <div class="note"><p>输入内容只在当前浏览器中处理。请不要在任何工具中粘贴订阅链接、账号或 Token。</p></div>
+    <p><a href="/tools/">← 返回工具中心</a></p>
+  </div>
+</Base>

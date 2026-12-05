@@ -1,0 +1,220 @@
+{
+  "id": "AO-002",
+  "order": 2,
+  "slug": "twilight",
+  "name": "暮光加速",
+  "nameEn": "Twilight",
+  "founded": null,
+  "promoUrl": "https://varnexa.twilightaff.com/#/?code=8zm4oNsw",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "大流量档位机场，至尊版每月 1500 GB 只要 ¥180，全节点 1x、不限速",
+  "highlights": [
+    "多线路优化、流量选择灵活、AI 与流媒体适用场景"
+  ],
+  "audiences": [
+    "AI 人工智能用户",
+    "海外流媒体用户",
+    "中高流量用户",
+    "跨境办公人员",
+    "机场进阶用户",
+    "学生及开发者",
+    "预算有限的用户",
+    "低频网络用户"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 60,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "regionCounts": [],
+    "regionCountNote": null,
+    "lineTypes": [
+      "BGP 智能路由 + IPLC 专线出口"
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolText": "VLESS",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "基础版",
+      "trafficGB": 120,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 20,
+        "quarter": 57,
+        "half": 108,
+        "year": 204
+      },
+      "note": null,
+      "raw": "120 GB/月，月付 ¥20｜季付 ¥57｜半年付 ¥108｜年付 ¥204"
+    },
+    {
+      "category": "periodic",
+      "name": "标准版",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 40,
+        "quarter": 114,
+        "half": 216,
+        "year": 408
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥40｜季付 ¥114｜半年付 ¥216｜年付 ¥408"
+    },
+    {
+      "category": "periodic",
+      "name": "旗舰版",
+      "trafficGB": 700,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 100,
+        "quarter": 285,
+        "half": 540,
+        "year": 1020
+      },
+      "note": null,
+      "raw": "700 GB/月，月付 ¥100｜季付 ¥285｜半年付 ¥540｜年付 ¥1020"
+    },
+    {
+      "category": "periodic",
+      "name": "至尊版",
+      "trafficGB": 1500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 180,
+        "quarter": 513,
+        "half": 972,
+        "year": 1836
+      },
+      "note": null,
+      "raw": "1500 GB/月，月付 ¥180｜季付 ¥513｜半年付 ¥972｜年付 ¥1836"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "年付轻量版",
+      "trafficGB": 70,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 109
+      },
+      "note": "每 30 天刷新",
+      "raw": "70 GB/月，¥109/年（每 30 天刷新）"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "轻量包",
+      "trafficGB": 150,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 219
+      },
+      "note": null,
+      "raw": "150 GB，¥219"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "标准包",
+      "trafficGB": 400,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 529
+      },
+      "note": null,
+      "raw": "400 GB，¥529"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "大容量包",
+      "trafficGB": 800,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 959
+      },
+      "note": null,
+      "raw": "800 GB，¥959"
+    },
+    {
+      "category": "dedicated",
+      "name": "独享私人定制节点",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 680
+      },
+      "note": "独立带宽、独立公网 IP，需工单咨询",
+      "raw": "500 GB/月，¥680/月（独立带宽、独立公网 IP，需工单咨询）"
+    }
+  ],
+  "longTermNotes": [],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "年付轻量版每 30 天刷新 70 GB",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows、macOS、iOS、Android",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "不推荐导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "discouraged",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Hulu",
+      "HBO",
+      "Disney+",
+      "DAZN"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": []
+  },
+  "coupon": {
+    "code": "mm88",
+    "discount": "8 折",
+    "applies": "周期套餐",
+    "excludes": "年付轻量版",
+    "limit": null
+  },
+  "support": {
+    "channels": "工单",
+    "hours": "24 小时",
+    "refund": "提供退款，具体条件请先询问客服",
+    "trial": "无免费试用",
+    "payment": "支付宝；微信、USDT 需联系客服",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import { CLIENTS } from '../../lib/clients';
+import { getAirports } from '../../lib/data';
+import { THIRD_PARTY_LABEL } from '../../lib/site';
+const airports = await getAirports();
+const groups = ['supported', 'apply', 'discouraged', 'unsupported'] as const;
+---
+<Base title="机场客户端研究中心：兼容性与订阅政策 | 机场观察" description="研究 Clash Verge Rev、Mihomo、v2rayN、小火箭、sing-box、FlClash、Hiddify、Surge、Quantumult X 等客户端与各机场订阅政策的关系。" searchType="客户端" crumbs={[{ name: '客户端研究', href: '/clients/' }]}>
+  <PageHead kicker="Client Research" title="机场客户端研究中心" lede="能否使用某个客户端，取决于品牌服务政策、订阅格式与客户端版本三者。理论上支持某协议不代表某品牌支持该客户端。">
+    <p class="btnrow" style="margin-top:18px"><a class="btn" href="/clients/clash/">Clash 机场测评</a><a class="btn ghost" href="/clients/v2rayn/">v2rayN 机场测评</a><a class="btn ghost" href="/clients/shadowrocket/">小火箭机场测评</a></p>
+  </PageHead>
+  <div class="wrap section">
+    <SectionHead title="客户端一览" desc="本站不提供下载链接，请从客户端项目官方仓库或应用商店获取。" />
+    <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">客户端</th><th scope="col">平台</th><th scope="col">说明</th></tr></thead><tbody>{CLIENTS.map((c) => <tr><th scope="row" data-label="客户端">{c.name}</th><td data-label="平台">{c.platforms}</td><td data-label="说明">{c.note}</td></tr>)}</tbody></table></div>
+  </div>
+  <section class="section tint"><div class="wrap"><SectionHead title="品牌第三方客户端政策" />
+    <div class="grid12">{groups.map((g) => <div class="c3"><h3>{THIRD_PARTY_LABEL[g]}</h3><ul style="list-style:disc;padding-left:1.2em">{airports.filter((a) => a.thirdParty === g).map((a) => <li><a href={`/brands/${a.slug}/`}>{a.name}</a></li>)}</ul></div>)}</div>
+    <p><a href="/tools/clients/">打开兼容性查询工具 →</a></p>
+  </div></section>
+</Base>

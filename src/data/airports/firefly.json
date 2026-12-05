@@ -1,0 +1,205 @@
+{
+  "id": "AO-011",
+  "order": 11,
+  "slug": "firefly",
+  "name": "Firefly",
+  "nameEn": "Firefly",
+  "founded": "2026 年",
+  "promoUrl": "https://vip02.fireflyaff.com/#/?code=xoDD1QBg",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "IPLC 专线入门机场，月付 ¥25 含 150 GB，主打低延迟与晚高峰稳定",
+  "highlights": [
+    "IPLC 专线，不限设备、不限速，原生 IP"
+  ],
+  "audiences": [
+    "常用 AI 办公或深夜追剧的人",
+    "多设备用户",
+    "用量不大想年付的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 49,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，49 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 15
+      },
+      {
+        "region": "台湾",
+        "count": 5
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 9
+      }
+    ],
+    "regionCountNote": "香港 15、台湾 5、日本 10、新加坡 10、美国 9（2026-07-16 测速图，共 49 个）",
+    "lineTypes": [
+      "IPLC 专线"
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolText": "VLESS",
+    "multiplier": null
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "Lite",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 25,
+        "quarter": 67,
+        "year": 240
+      },
+      "note": null,
+      "raw": "150 GB/月，月付 ¥25｜季付 ¥67｜年付 ¥240"
+    },
+    {
+      "category": "periodic",
+      "name": "Plus",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 45,
+        "quarter": 121,
+        "year": 432
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥45｜季付 ¥121｜年付 ¥432"
+    },
+    {
+      "category": "periodic",
+      "name": "Blaze",
+      "trafficGB": 600,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 85,
+        "quarter": 229,
+        "year": 816
+      },
+      "note": null,
+      "raw": "600 GB/月，月付 ¥85｜季付 ¥229｜年付 ¥816"
+    },
+    {
+      "category": "periodic",
+      "name": "Nova",
+      "trafficGB": 1000,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 150,
+        "quarter": 400,
+        "year": 1360
+      },
+      "note": null,
+      "raw": "1000 GB/月，月付 ¥150｜季付 ¥400｜年付 ¥1360"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "年付版",
+      "trafficGB": 60,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 96
+      },
+      "note": null,
+      "raw": "60 GB/月，¥96/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "不限时套餐",
+      "trafficGB": 100,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "raw": "100 GB，¥100"
+    }
+  ],
+  "longTermNotes": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows 10 及以上、macOS 10.15 及以上、Android 5.0 及以上、iOS 12.0 及以上",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端）",
+    "thirdPartyText": "不支持导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "unsupported",
+  "media": {
+    "streaming": [
+      "YouTube",
+      "Netflix",
+      "Disney+",
+      "HBO"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Gemini",
+      "Meta AI"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": [
+      "品牌方检测（2026-07-17 11:48，MiaoKo，49 个节点）：OpenAI 31/49 解锁，Copilot 0/49 解锁，Gemini 34/49 解锁，Meta AI 49/49 解锁",
+      "图中 Claude 一列全部没有给出结果，这里不列；香港 15 个节点的 OpenAI、Copilot、Gemini 均为失败；Copilot 在全部 49 个节点上均为失败",
+      "品牌方检测（2026-07-17 12:11，MiaoKo，49 个节点）：YouTube 48/49 解锁，Netflix 49/49 解锁，Disney+ 49/49 解锁",
+      "香港0001 节点的 YouTube 结果为“送中(CN)”，即被识别为中国大陆地区"
+    ]
+  },
+  "coupon": {
+    "code": "firefly",
+    "discount": "8 折",
+    "applies": "Lite、Plus、Blaze、Nova",
+    "excludes": "年付版",
+    "limit": "新用户专享"
+  },
+  "support": {
+    "channels": "在线客服",
+    "hours": "7×24 小时在线，夜间由 AI 客服值守",
+    "refund": "通过工单申请，以客服答复为准",
+    "trial": null,
+    "payment": "支付宝、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import { getAirports } from '../../lib/data';
+import { refundCategory } from '../../lib/scoring';
+const airports = await getAirports();
+const label = { path: '给出申请途径', discretion: '以条款或客服为准', none: '写明不支持', unstated: '未说明' };
+---
+<Base title="机场服务质量研究：客服、退款与支付政策 | 机场观察" description="按品牌资料对照 20 个机场的客服渠道、服务时间、退款表述、试用说明与支付方式，区分政策披露与实际服务体验。" searchType="服务质量" crumbs={[{ name: '服务质量研究', href: '/service-quality/' }]}>
+  <PageHead kicker="Service Quality" title="机场服务质量研究" lede="本页研究政策披露情况。本站尚未对任何品牌客服做过响应时间或处理结果测试。" />
+  <div class="wrap section">
+    <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">品牌</th><th scope="col">客服渠道 / 时间</th><th scope="col">退款表述</th><th scope="col">归类</th><th scope="col">支付方式</th></tr></thead>
+      <tbody>{airports.map((a) => <tr><th scope="row" data-label="品牌"><a href={`/brands/${a.slug}/`}>{a.name}</a></th><td data-label="客服">{[a.support.channels, a.support.hours].filter(Boolean).join('；') || '未说明'}</td><td data-label="退款">{a.support.refund ?? '未说明'}</td><td data-label="归类">{label[refundCategory(a.support.refund)]}</td><td data-label="支付">{a.support.payment ?? '未说明'}</td></tr>)}</tbody></table></div>
+    <div class="note"><p>没有任何一家应被理解为“无条件退款”。付款前请保存条款截图或客服书面答复。</p></div>
+    <p><a href="/articles/kefu-shouhou-pinggu/">如何评估客服与售后</a> · <a href="/articles/tuikuan-xiaofei-fengxian/">退款政策与消费风险</a> · <a href="/risk/payment-refund-check/">支付与退款核对清单</a></p>
+  </div>
+</Base>

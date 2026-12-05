@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import BenchmarkBlock from '../../components/benchmarks/BenchmarkBlock.astro';
+import { getAirports, getBenchmarks, getReviews, benchmarkDateText, benchmarkTimeText, conflicts } from '../../lib/data';
+export async function getStaticPaths() {
+  return (await getBenchmarks()).map((b) => ({ params: { slug: b.id }, props: { b } }));
+}
+const { b } = Astro.props;
+const a = (await getAirports()).find((x) => x.slug === b.brand)!;
+const reviewed = (await getReviews()).some((r) => r.data.brand === b.brand);
+const issues = conflicts.filter((c) => c.brand === b.brand || (c.id === 'C-10' && ['lingdong-latency-2000', 'flyv-latency-1700'].includes(b.id)));
+const description = b.summary
+  ? `${a.name}北京时间 ${benchmarkTimeText(b)} 节点延迟记录（${benchmarkDateText(b)}）：${b.summary.nodes} 个节点中 ${b.summary.responded} 个有读数，平均 ${b.summary.avg} ms，附分地区数据与研究局限。`
+  : `${b.title}：记录工具、测试环境与分项结果，数据由${b.source === 'brand' ? '品牌方' : '站长'}提供，说明单次测试的适用范围与局限。`;
+const thin = b.kind === 'brand-connectivity' || (b.kind === 'station-speed' && (b.metrics?.length ?? 0) < 6);
+const jsonld = b.summary ? [{ '@context': 'https://schema.org', '@type': 'Dataset', name: b.title, description, url: new URL(`/benchmarks/${b.id}/`, Astro.site).href, inLanguage: 'zh-CN', creator: { '@type': 'Organization', name: '机场观察' }, variableMeasured: '节点延迟（毫秒）' }] : [];
+const suffix = b.kind === 'brand-speedtest' ? '' : ' | 机场观察';
+---
+<Base title={`${b.title.replace('（北京时间 ', ' ').replace('）', '')}${suffix || ' | 机场观察'}`} description={description} noindex={thin} searchType="实测记录" jsonld={jsonld} crumbs={[{ name: '实测研究', href: '/benchmarks/' }, { name: b.title, href: `/benchmarks/${b.id}/` }]}>
+  <PageHead kicker="网络实测记录" title={b.title} lede={description} />
+  <div class="wrap section">
+    <BenchmarkBlock b={b} level={2} link={false} showImage />
+    {issues.length > 0 && <div class="note">{issues.map((c) => <p><strong>{c.topic}：</strong>{c.detail}</p>)}</div>}
+    <div class="note"><p><strong>研究局限：</strong>本记录只代表对应时间与测试环境，非本站独立复测。发布材料中不应包含个人 IP、账号或订阅链接；如发现请<a href="/corrections/">告知我们</a>。</p></div>
+    <p><a href={`/brands/${a.slug}/`}>{a.name}品牌档案</a>{reviewed && <> · <a href={`/reviews/${a.slug}/`}>{a.name}测评报告</a></>} · <a href="/articles/yuedu-cesu-baogao/">如何阅读测速报告</a></p>
+  </div>
+</Base>

@@ -1,0 +1,54 @@
+{
+  "id": "flashleap-miaoko",
+  "brand": "flashleap",
+  "kind": "brand-speedtest",
+  "source": "brand",
+  "title": "闪跃 品牌方测速记录（MiaoKo，2026-07-18）",
+  "date": "2026-07-18",
+  "time": "21:18",
+  "tool": "MiaoKo 测速机器人（32 线程）",
+  "protocol": "VLESS",
+  "location": "珠海联通 9 Gbps 测试线路",
+  "totalNodes": 50,
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 15,
+      "speedMBps": 540,
+      "speedMbps": 4322,
+      "tlsMs": 108
+    },
+    {
+      "region": "台湾",
+      "nodes": 5,
+      "speedMBps": 77,
+      "speedMbps": 619,
+      "tlsMs": 193
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "speedMBps": 128,
+      "speedMbps": 1028,
+      "tlsMs": 136
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "speedMBps": 318,
+      "speedMbps": 2547,
+      "tlsMs": 109
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "speedMBps": 11,
+      "speedMbps": 89,
+      "tlsMs": 245
+    }
+  ],
+  "anomalies": "新加坡 Singapore08 节点平均速度只有 9.60 KB/s",
+  "notes": [
+    "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+  ]
+}

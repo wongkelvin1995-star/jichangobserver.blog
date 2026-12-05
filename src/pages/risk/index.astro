@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import { getRisk, getArticles } from '../../lib/data';
+const risks = await getRisk();
+const related = (await getArticles()).filter((a) => ['服务与风险'].includes(a.data.category) || a.id === 'nianfu-zhuyi-shixiang' || a.id === 'buxianshi-shiyong-renqun');
+---
+<Base title="机场消费风险研究中心：购买避坑与自查 | 机场观察" description="研究机场购买中的年付锁定、流量重置、不限时套餐限制、订阅链接泄露、客户端来源、支付退款与服务中断风险，并提供自查清单。" searchType="消费风险" crumbs={[{ name: '消费风险', href: '/risk/' }]}>
+  <PageHead kicker="Consumer Risk" title="机场消费风险研究中心" lede="只讨论可识别、可预防的风险。没有可追溯证据时，本站不对任何品牌作跑路、诈骗或安全漏洞指控。" />
+  <div class="wrap section grid12">
+    <div class="c8"><SectionHead title="风险知识" /><ul class="index-list">{risks.map((r, i) => <li><span class="n">{i + 1}</span><div><a href={`/risk/${r.id}/`}>{r.data.title}</a><p>{r.data.description}</p></div></li>)}</ul>
+      <div style="margin-top:36px"><SectionHead title="延伸研究" /></div><ul class="index-list">{related.map((r) => <li><span class="n">{String(r.data.number).padStart(2, '0')}</span><div><a href={`/articles/${r.id}/`}>{r.data.title}</a></div></li>)}</ul>
+    </div>
+    <aside class="c4"><div class="dossier"><h2>付款前三件事</h2><p>读退款条款；先买最短周期；只从官网进入。</p><p><a href="/tools/risk-check/">打开风险自查清单 →</a></p><p><a href="/corrections/">品牌回应与纠错机制 →</a></p></div></aside>
+  </div>
+</Base>

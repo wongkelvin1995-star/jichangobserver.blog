@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import { CLIENT_PAGES, CLIENTS, clientStatement } from '../../lib/clients';
+import { getAirports } from '../../lib/data';
+import { THIRD_PARTY_LABEL } from '../../lib/site';
+export function getStaticPaths() {
+  return Object.keys(CLIENT_PAGES).map((slug) => ({ params: { slug } }));
+}
+const slug = Astro.params.slug as keyof typeof CLIENT_PAGES;
+const p = CLIENT_PAGES[slug];
+const airports = await getAirports();
+const rank = { supported: 0, apply: 1, discouraged: 2, unsupported: 3 };
+const list = [...airports].sort((a, b) => rank[a.thirdParty] - rank[b.thirdParty] || a.order - b.order);
+const named = (text: string) => (slug === 'clash' ? /Clash|Mihomo/.test(text) : slug === 'shadowrocket' ? /小火箭|Shadowrocket/.test(text) : /v2rayN/i.test(text));
+---
+<Base title={p.title} description={p.description} searchType="客户端" crumbs={[{ name: '客户端研究', href: '/clients/' }, { name: p.h1, href: `/clients/${slug}/` }]}>
+  <PageHead kicker="客户端专题" title={p.h1} lede={p.intro} />
+  <div class="wrap section">
+    <ul class="tags" style="margin-bottom:20px">{CLIENTS.filter((c) => c.family === slug).map((c) => <li class="tag">{c.name} · {c.platforms}</li>)}</ul>
+    <SectionHead title="各品牌资料政策" desc="按政策开放程度排列。本页是政策核对，尚未对任何品牌做该客户端的导入实测。" />
+    <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">品牌</th><th scope="col">政策归类</th><th scope="col">协议（资料）</th><th scope="col">原文说明</th></tr></thead>
+      <tbody>{list.map((a) => <tr><th scope="row" data-label="品牌"><a href={`/brands/${a.slug}/`}>{a.name}</a></th><td data-label="政策">{THIRD_PARTY_LABEL[a.thirdParty]}{(a.thirdParty === 'supported' || a.thirdParty === 'apply') && named(clientStatement(a)) ? '（点名本类客户端）' : ''}</td><td data-label="协议">{a.network.protocols.join('、')}</td><td data-label="说明">{clientStatement(a)}</td></tr>)}</tbody></table></div>
+    <div class="note"><p><strong>测评前核对：</strong>订阅是否发放 → 订阅格式是否匹配 → 内核版本是否支持协议 → 导入后节点数是否与官方客户端一致。订阅链接等同于账户凭据，请勿公开。</p></div>
+    <p><a href={p.article}>相关深度文章</a> · <a href="/protocols/">协议研究</a> · <a href="/risk/subscription-link-security/">订阅链接安全</a></p>
+  </div>
+</Base>

@@ -1,0 +1,241 @@
+{
+  "id": "AO-020",
+  "order": 20,
+  "slug": "stardream",
+  "name": "星岛梦",
+  "nameEn": "StarDream",
+  "founded": "2025 年 10 月",
+  "promoUrl": "https://vip05.xdmaffvip.com/#/?code=hwCvKvoe",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "套餐形式丰富的 IEPL / IPLC 专线机场，入门 ¥25 含 150 GB",
+  "highlights": [
+    "全节点 1x、晚高峰不降速，有永久不限时流量包，两年付 7 折、三年付 6 折"
+  ],
+  "audiences": [
+    "学生",
+    "多设备家庭或小团队",
+    "需要多地区出口的人",
+    "偶尔使用的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 50,
+    "nodeCountApprox": true,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50+ 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 20
+      },
+      {
+        "region": "台湾",
+        "count": 5
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      }
+    ],
+    "regionCountNote": "香港 20、台湾 5、日本 10、新加坡 10、美国 10",
+    "lineTypes": [
+      "IEPL / IPLC 专线"
+    ],
+    "protocols": [
+      "Shadowsocks"
+    ],
+    "protocolText": "Shadowsocks",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "超量150G",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 25,
+        "quarter": 75,
+        "half": 135,
+        "year": 240
+      },
+      "note": null,
+      "raw": "150 GB/月，月付 ¥25｜季付 ¥75｜半年付 ¥135｜年付 ¥240"
+    },
+    {
+      "category": "periodic",
+      "name": "进阶300G",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 50,
+        "quarter": 145,
+        "half": 270,
+        "year": 480
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥50｜季付 ¥145｜半年付 ¥270｜年付 ¥480"
+    },
+    {
+      "category": "periodic",
+      "name": "闪光500G",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 70,
+        "quarter": 195,
+        "half": 385,
+        "year": 699
+      },
+      "note": null,
+      "raw": "500 GB/月，月付 ¥70｜季付 ¥195｜半年付 ¥385｜年付 ¥699"
+    },
+    {
+      "category": "periodic",
+      "name": "旗舰1T版",
+      "trafficGB": 1000,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 130,
+        "quarter": 370,
+        "half": 699,
+        "year": 1249
+      },
+      "note": null,
+      "raw": "1000 GB/月，月付 ¥130｜季付 ¥370｜半年付 ¥699｜年付 ¥1249"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "贴心小包（全 IPLC 专线）",
+      "trafficGB": 60,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 96
+      },
+      "note": null,
+      "raw": "60 GB/月，¥96/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "永久不限时 100",
+      "trafficGB": 100,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "raw": "100 GB，¥100"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "永久不限时 300",
+      "trafficGB": 300,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 300
+      },
+      "note": null,
+      "raw": "300 GB，¥300"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "永久不限时 1TB",
+      "trafficGB": 1000,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 600
+      },
+      "note": "续费 9 折",
+      "raw": "1000 GB，¥600（续费 9 折）"
+    },
+    {
+      "category": "dedicated",
+      "name": "定制套餐",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 680
+      },
+      "note": null,
+      "raw": "500 GB/月，¥680/月，细节以客服报价为准"
+    }
+  ],
+  "longTermNotes": [
+    "两年付 7 折、三年付 6 折，长期有效"
+  ],
+  "trafficRules": [
+    "每 30 天自动刷新流量",
+    "晚高峰不降速，单节点峰值至 2.5 Gbps（品牌说明）"
+  ],
+  "clients": {
+    "devices": "不限设备，电脑、手机、路由器可同时在线",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows、macOS、iOS、Android",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "discouraged",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "HBO Max",
+      "YouTube",
+      "Spotify",
+      "Hulu",
+      "TikTok"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Copilot",
+      "Gemini"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": []
+  },
+  "coupon": {
+    "code": "nmw888",
+    "discount": "9 折",
+    "applies": null,
+    "excludes": "贴心小包",
+    "limit": "新用户专享"
+  },
+  "support": {
+    "channels": "在线客服、工单",
+    "hours": "全天在线",
+    "refund": "按订单及套餐条款执行，无固定无理由退款承诺",
+    "trial": null,
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

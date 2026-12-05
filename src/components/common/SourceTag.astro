@@ -1,0 +1,7 @@
+---
+import { EVIDENCE_LABEL } from '../../lib/site';
+interface Props { type: keyof typeof EVIDENCE_LABEL; note?: string }
+const { type, note } = Astro.props;
+const cls = type === 'measured' ? 'measured' : type === 'station' ? 'station' : type === 'brand' ? 'brand' : '';
+---
+<span class:list={['tag', cls]}>{EVIDENCE_LABEL[type]}{note ? ` · ${note}` : ''}</span>

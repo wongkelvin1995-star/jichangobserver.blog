@@ -1,0 +1,264 @@
+{
+  "id": "AO-017",
+  "order": 17,
+  "slug": "onlyrabbit",
+  "name": "唯兔云",
+  "nameEn": "OnlyRabbit",
+  "founded": "2025 年",
+  "promoUrl": "https://fast.v2yunvipaff.com/#/?code=5K47xDoS",
+  "officialSite": null,
+  "aliases": [
+    "V2云"
+  ],
+  "positioning": "低价入门、多地区节点的专线机场，月付 ¥19.9 起含 150 GB",
+  "highlights": [
+    "价格低、档位多，共 65 个节点（含马来西亚与欧洲），其他地区可找客服加开"
+  ],
+  "audiences": [
+    "看重每 GB 单价的人",
+    "预算有限的人",
+    "个人家庭或小团队"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国",
+      "马来西亚",
+      "欧洲"
+    ],
+    "nodeCount": 65,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国、马来西亚、欧洲，共 7 个地区，65 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 20
+      },
+      {
+        "region": "台湾",
+        "count": 10
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      },
+      {
+        "region": "马来西亚",
+        "count": 2
+      },
+      {
+        "region": "欧洲",
+        "count": 3
+      }
+    ],
+    "regionCountNote": "香港 20、台湾 10、日本 10、新加坡 10、美国 10、马来西亚 2、欧洲 3（欧洲为英国、德国、法国各 1 个）",
+    "lineTypes": [
+      "全 IPLC 专线；年付加强专线为 IEPL；另有备用直连节点"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "protocolText": "VLESS、Shadowsocks",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "普通版",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 19.9,
+        "quarter": 53.9,
+        "half": 101.9,
+        "year": 191.9
+      },
+      "note": null,
+      "raw": "150 GB/月，月付 ¥19.9｜季付 ¥53.9｜半年付 ¥101.9｜年付 ¥191.9"
+    },
+    {
+      "category": "periodic",
+      "name": "进阶版",
+      "trafficGB": 200,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 29.9,
+        "quarter": 80.9,
+        "half": 152.9,
+        "year": 286.9
+      },
+      "note": null,
+      "raw": "200 GB/月，月付 ¥29.9｜季付 ¥80.9｜半年付 ¥152.9｜年付 ¥286.9"
+    },
+    {
+      "category": "periodic",
+      "name": "专业版",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 59.9,
+        "quarter": 161.9,
+        "half": 305.9,
+        "year": 547.9
+      },
+      "note": null,
+      "raw": "500 GB/月，月付 ¥59.9｜季付 ¥161.9｜半年付 ¥305.9｜年付 ¥547.9"
+    },
+    {
+      "category": "periodic",
+      "name": "至尊版",
+      "trafficGB": 1000,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 119.9,
+        "quarter": 323.9,
+        "half": 611.9,
+        "year": 1150.9
+      },
+      "note": null,
+      "raw": "1000 GB/月，月付 ¥119.9｜季付 ¥323.9｜半年付 ¥611.9｜年付 ¥1150.9"
+    },
+    {
+      "category": "periodic",
+      "name": "节假日限时",
+      "trafficGB": 100,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 14.9,
+        "quarter": 40.9,
+        "half": 75.9,
+        "year": 149.9
+      },
+      "note": "限时开放",
+      "raw": "100 GB/月，月付 ¥14.9｜季付 ¥40.9｜半年付 ¥75.9｜年付 ¥149.9（限时开放）"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "年付版限量款（全 IPLC 专线）",
+      "trafficGB": 45,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 79.9
+      },
+      "note": null,
+      "raw": "45 GB/月，¥79.9/年"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "年付加强专线（IEPL）",
+      "trafficGB": 75,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 120
+      },
+      "note": null,
+      "raw": "75 GB/月，¥120/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "永久不限时",
+      "trafficGB": 100,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "raw": "100 GB，¥100"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "永久不限时",
+      "trafficGB": 200,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 160
+      },
+      "note": null,
+      "raw": "200 GB，¥160"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "永久不限时",
+      "trafficGB": 500,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 340
+      },
+      "note": "续费重置 9 折",
+      "raw": "500 GB，¥340（续费重置 9 折）"
+    }
+  ],
+  "longTermNotes": [
+    "年付 8 折、两年付 7 折、三年付 6 折，节日活动可再打折"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows、macOS、iOS、Android",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不再提供，统一使用官方客户端",
+    "thirdPartyText": "不支持导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "unsupported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Hulu",
+      "HBO",
+      "Disney+",
+      "HUGO"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Gemini"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": []
+  },
+  "coupon": {
+    "code": "rabbit",
+    "discount": "9 折",
+    "applies": "普通版、进阶版、专业版、至尊版",
+    "excludes": "年付版限量款、年付加强专线",
+    "limit": "新用户专享"
+  },
+  "support": {
+    "channels": "在线客服",
+    "hours": "全天在线",
+    "refund": "依实际订单处理，不公布固定比例和期限",
+    "trial": null,
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

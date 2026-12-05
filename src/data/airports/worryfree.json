@@ -1,0 +1,217 @@
+{
+  "id": "AO-010",
+  "order": 10,
+  "slug": "worryfree",
+  "name": "无忧连接",
+  "nameEn": null,
+  "founded": "2026 年",
+  "promoUrl": "https://wep01.worryfreeaff.com/#/?code=PQKobbDW",
+  "officialSite": null,
+  "aliases": [
+    "无忧"
+  ],
+  "positioning": "低门槛入门机场，月付 ¥19 起，年付 MINI ¥79，主打跨境电商与 TikTok",
+  "highlights": [
+    "门槛低、全线 1x 倍率、不限设备，支持 TikTok 跨区直连与直播"
+  ],
+  "audiences": [
+    "预算有限想先试一个月的人",
+    "跨境电商与 TikTok 用户",
+    "需要备用机场的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 50,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 15
+      },
+      {
+        "region": "台湾",
+        "count": 5
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      }
+    ],
+    "regionCountNote": "香港 15、台湾 5、日本 10、新加坡 10、美国 10（2026-07-18 测速图）",
+    "lineTypes": [
+      "IPLC 专线"
+    ],
+    "protocols": [
+      "VLESS",
+      "Trojan",
+      "Hysteria2"
+    ],
+    "protocolText": "VLESS、Trojan、Hysteria2",
+    "multiplier": "全线 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "舒心链接",
+      "trafficGB": 100,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 19,
+        "quarter": 51,
+        "year": 182
+      },
+      "note": null,
+      "raw": "100 GB/月，月付 ¥19｜季付 ¥51｜年付 ¥182"
+    },
+    {
+      "category": "periodic",
+      "name": "省心链接",
+      "trafficGB": 200,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 33,
+        "quarter": 89,
+        "year": 316
+      },
+      "note": null,
+      "raw": "200 GB/月，月付 ¥33｜季付 ¥89｜年付 ¥316"
+    },
+    {
+      "category": "periodic",
+      "name": "随心链接",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 77,
+        "quarter": 207,
+        "year": 739
+      },
+      "note": null,
+      "raw": "500 GB/月，月付 ¥77｜季付 ¥207｜年付 ¥739"
+    },
+    {
+      "category": "periodic",
+      "name": "忘忧链接",
+      "trafficGB": 1000,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 117,
+        "quarter": 315,
+        "year": 1123
+      },
+      "note": null,
+      "raw": "1000 GB/月，月付 ¥117｜季付 ¥315｜年付 ¥1123"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "MINI 链接",
+      "trafficGB": 40,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 79
+      },
+      "note": null,
+      "raw": "40 GB/月，¥79/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "100G 永久不限时",
+      "trafficGB": 100,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 108
+      },
+      "note": null,
+      "raw": "100 GB，¥108"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "300G 永久不限时",
+      "trafficGB": 300,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 298
+      },
+      "note": null,
+      "raw": "300 GB，¥298"
+    }
+  ],
+  "longTermNotes": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows、macOS、iOS、Android",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端，老用户原有订阅不受影响）",
+    "thirdPartyText": "不支持导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "unsupported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "YouTube",
+      "TikTok"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Gemini"
+    ],
+    "crossBorder": "支持 TikTok 跨区直连与直播",
+    "ipNote": null,
+    "checks": [
+      "品牌方检测（2026-07-18 21:47，MiaoKo，50 个节点）：YouTube 49/50 解锁，Netflix 50/50 解锁，Disney+ 50/50 解锁",
+      "香港 HKG - 01 节点的 YouTube 结果为“送中(CN)”，即被识别为中国大陆地区"
+    ]
+  },
+  "coupon": {
+    "code": "wuyou666",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": "MINI 链接",
+    "limit": null
+  },
+  "support": {
+    "channels": "在线客服",
+    "hours": "7×24 小时在线，夜间由 AI 客服值守",
+    "refund": "依实际订单条件处理，以客服答复为准",
+    "trial": null,
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

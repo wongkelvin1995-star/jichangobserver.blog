@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import { getReports } from '../../lib/data';
+const reports = await getReports();
+const types = [['专项研究', '围绕一个问题整理现有证据。'], ['月度观察', '需要一个完整自然月的变化与测试记录。首个可能周期：2026 年 12 月结束后。'], ['季度观察', '需要连续三个月数据。尚未具备。'], ['年度观察', '需要完整年度数据。2027 年度尚未开始。']] as const;
+---
+<Base title="机场研究报告：专项、月度、季度与年度 | 机场观察" description="机场观察研究报告目录，目前发布节点延迟与套餐价格两项专项研究，月度、季度与年度观察在取得完整周期数据后发布。" searchType="研究报告" crumbs={[{ name: '研究报告', href: '/reports/' }]}>
+  <PageHead kicker="Research Reports" title="机场研究报告" lede="报告带数据周期与版本号。没有对应周期的数据就不发布。" />
+  <div class="wrap section">{types.map(([t, d]) => { const list = reports.filter((r) => r.data.type === t); return (
+    <div style="margin-bottom:34px"><SectionHead title={t} desc={d} />{list.length ? <ul class="index-list">{list.map((r, i) => <li><span class="n">{i + 1}</span><div><a href={`/reports/${r.id}/`}>{r.data.title}</a><p>周期 {r.data.period} · 版本 {r.data.version}</p></div></li>)}</ul> : <p>暂无已发布报告。</p>}</div>); })}</div>
+</Base>

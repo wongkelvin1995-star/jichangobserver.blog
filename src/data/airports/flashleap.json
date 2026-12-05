@@ -1,0 +1,189 @@
+{
+  "id": "AO-014",
+  "order": 14,
+  "slug": "flashleap",
+  "name": "闪跃",
+  "nameEn": "FlashLeap",
+  "founded": "2026 年",
+  "promoUrl": "https://vip02.flashleapaff.com/#/?code=lD8lLXqy",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "纯 IPLC 专线机场，主打晚高峰稳定，入门档约 ¥0.16/GB",
+  "highlights": [
+    "全 IPLC 专线、不限设备、不限速，品牌方晚高峰测速香港节点平均速度中位数约 540 MB/s"
+  ],
+  "audiences": [
+    "长期高频使用 AI 或追剧的人",
+    "在意 IPLC 线路的人",
+    "想一年付一次的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 50,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 15
+      },
+      {
+        "region": "台湾",
+        "count": 5
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      }
+    ],
+    "regionCountNote": "香港 15、台湾 5、日本 10、新加坡 10、美国 10（2026-07-18 测速图）",
+    "lineTypes": [
+      "全 IPLC 专线"
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolText": "VLESS",
+    "multiplier": null
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "闪动 Flicker",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 24,
+        "quarter": 64,
+        "year": 230
+      },
+      "note": null,
+      "raw": "150 GB/月，月付 ¥24｜季付 ¥64｜年付 ¥230"
+    },
+    {
+      "category": "periodic",
+      "name": "飞跃 Leap",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 44,
+        "quarter": 118,
+        "year": 422
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥44｜季付 ¥118｜年付 ¥422"
+    },
+    {
+      "category": "periodic",
+      "name": "瞬移 Teleport",
+      "trafficGB": 600,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 84,
+        "quarter": 226,
+        "year": 806
+      },
+      "note": null,
+      "raw": "600 GB/月，月付 ¥84｜季付 ¥226｜年付 ¥806"
+    },
+    {
+      "category": "periodic",
+      "name": "跃迁 Warp",
+      "trafficGB": 1000,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 134,
+        "quarter": 369,
+        "year": 1315
+      },
+      "note": null,
+      "raw": "1000 GB/月，月付 ¥134｜季付 ¥369｜年付 ¥1315"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "闪跃年付版",
+      "trafficGB": 60,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 96
+      },
+      "note": null,
+      "raw": "60 GB/月，¥96/年"
+    }
+  ],
+  "longTermNotes": [],
+  "trafficRules": [
+    "周期套餐流量按月重置",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "全套餐不限设备",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "Linux"
+    ],
+    "platformText": "Windows、macOS、iOS、Android、Linux",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "discouraged",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "HBO"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": [
+      "品牌方检测（2026-07-18 21:19，MiaoKo，50 个节点）：YouTube 50/50 解锁，Netflix 50/50 解锁，Disney+ 50/50 解锁"
+    ]
+  },
+  "coupon": {
+    "code": "shanyue",
+    "discount": "8 折",
+    "applies": "闪动、飞跃、瞬移、跃迁",
+    "excludes": "闪跃年付版",
+    "limit": null
+  },
+  "support": {
+    "channels": "在线客服、工单",
+    "hours": "工单 24 小时内回复",
+    "refund": "可通过工单申请，以客服答复为准",
+    "trial": null,
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

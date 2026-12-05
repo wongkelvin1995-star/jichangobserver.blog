@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import SourceTag from '../../components/common/SourceTag.astro';
+import PlanTable from '../../components/pricing/PlanTable.astro';
+import Terms from '../../components/brands/Terms.astro';
+import BuyBox from '../../components/brands/BuyBox.astro';
+import Timeline from '../../components/observatory/Timeline.astro';
+import ScorePanel from '../../components/reviews/ScorePanel.astro';
+import BenchmarkBlock from '../../components/benchmarks/BenchmarkBlock.astro';
+import { getAirports, getBenchmarks, getReviews, history, conflicts, benchmarkDateText } from '../../lib/data';
+import { THIRD_PARTY_LABEL } from '../../lib/site';
+import StatusMini from '../../components/status/StatusMini.astro';
+
+export async function getStaticPaths() {
+  return (await getAirports()).map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props;
+const airports = await getAirports();
+const reviewed = (await getReviews()).some((r) => r.data.brand === a.slug);
+const bench = (await getBenchmarks()).filter((b) => b.brand === a.slug);
+const records = history.filter((h) => h.brand === a.slug);
+const issues = conflicts.filter((c) => c.brand === a.slug);
+const n = a.network;
+const description = `${a.name}${a.nameEn && a.nameEn !== a.name ? `（${a.nameEn}）` : ''}品牌档案：${a.plans.length} 个套餐标价、${n.protocols.join(' / ') || '协议'}与线路资料、客户端政策、支付售后条款、测试记录和历史变化，资料版本 ${a.source.verifiedAt}。`;
+const regionNotes = a.network.lineTypes;
+---
+<Base title={`${a.name}品牌档案：套餐、线路与政策记录 | 机场观察`} description={description} searchType="品牌档案" crumbs={[{ name: '品牌档案', href: '/brands/' }, { name: a.name, href: `/brands/${a.slug}/` }]}>
+  <PageHead kicker={`品牌研究档案 ${a.id}`} title={`${a.name}品牌档案`} lede={a.positioning ?? undefined}>
+    <div class="meta"><span>资料版本：{a.source.verifiedAt}</span><span><SourceTag type="station" note="品牌资料" /></span>{reviewed && <span><a href={`/reviews/${a.slug}/`}>阅读{a.name}测评报告 →</a></span>}</div>
+  </PageHead>
+  <div class="wrap section">
+    <div class="grid12">
+      <div class="c8">
+        <SectionHead title="基础资料" />
+        <dl class="kv">
+          <dt>中文名称</dt><dd>{a.name}</dd>
+          <dt>英文名称</dt><dd>{a.nameEn ?? '资料未提供'}</dd>
+          {a.aliases.length > 0 && (<><dt>别名</dt><dd>{a.aliases.join('、')}</dd></>)}
+          <dt>成立时间</dt><dd>{a.founded ?? '资料未说明'}</dd>
+          <dt>节点资料</dt><dd>{n.nodeText ?? '未写明'}{n.regionCountNote ? `（分地区：${n.regionCountNote}）` : ''}</dd>
+          <dt>线路</dt><dd>{regionNotes.join('；') || '未写明'}</dd>
+          <dt>协议</dt><dd>{n.protocolText ?? '未写明'}</dd>
+          <dt>倍率</dt><dd>{n.multiplier ?? '未写明'}</dd>
+          <dt>资料列出适用人群</dt><dd>{a.audiences.join('、') || '未列出'}</dd>
+        </dl>
+      </div>
+      <div class="c4"><StatusMini slug={a.slug} name={a.name} /><BuyBox a={a} /></div>
+    </div>
+  </div>
+  <section class="section tint"><div class="wrap">
+    <SectionHead title="套餐与价格" desc="标价来自品牌资料；每 GB 单价由本站计算，未计优惠。" />
+    <PlanTable plans={a.plans} caption={`${a.name}套餐（资料版本 ${a.source.verifiedAt}）`} />
+    <h3 style="margin-top:22px">流量规则与长周期</h3>
+    <ul style="list-style:disc;padding-left:1.3em">{[...a.trafficRules, ...a.longTermNotes].map((r) => <li>{r}</li>)}</ul>
+  </div></section>
+  <section class="section"><div class="wrap grid12">
+    <div class="c6">
+      <SectionHead title="客户端与订阅政策" />
+      <dl class="kv">
+        <dt>第三方客户端</dt><dd>{THIRD_PARTY_LABEL[a.thirdParty]}</dd>
+        <dt>订阅说明</dt><dd>{a.clients.subscription ?? '未写明'}</dd>
+        <dt>第三方说明</dt><dd>{a.clients.thirdPartyText ?? '未写明'}</dd>
+        <dt>支持系统</dt><dd>{a.clients.platformText ?? '资料未列出'}</dd>
+        <dt>设备数</dt><dd>{a.clients.devices ?? '未写明'}</dd>
+        <dt>下载渠道</dt><dd>{a.clients.download ?? '请仅从品牌官网获取客户端。'}</dd>
+      </dl>
+      <h3 style="margin-top:24px">流媒体与 AI（资料声明）</h3>
+      <p>流媒体：{a.media.streaming.join('、') || '未列出'}<br />AI 工具：{a.media.ai.join('、') || '未列出'}{a.media.crossBorder ? <><br />跨境 / 社交：{a.media.crossBorder}</> : null}{a.media.ipNote ? <><br />IP 说明（资料）：{a.media.ipNote}</> : null}</p>
+      {a.media.checks.length > 0 && <ul style="list-style:disc;padding-left:1.3em;font-size:14px;color:var(--muted)">{a.media.checks.map((c) => <li>{c}</li>)}</ul>}
+      <p style="font-size:13px;color:var(--muted)">可用性不作持续保证，以实测为准。</p>
+    </div>
+    <div class="c6"><SectionHead title="条款与说明" /><Terms a={a} /></div>
+  </div></section>
+  {a.highlights.length > 0 && (
+    <section class="section tint"><div class="wrap narrow">
+      <SectionHead title="资料自述优势" desc="以下为品牌资料中的自我描述，不是本站测评结论。" />
+      <ul style="list-style:disc;padding-left:1.3em">{a.highlights.filter((h) => !/34 家/.test(h)).map((h) => <li>{h}</li>)}</ul>
+    </div></section>
+  )}
+  <section class="section"><div class="wrap">
+    <SectionHead title="测试记录" desc={bench.length ? '每条记录保留提供方、时间与方法。' : '尚无该品牌的实测或测速记录，网络表现视为未知。'} />
+    {bench.length > 0 && (reviewed
+      ? <ul class="index-list">{bench.map((b, i) => <li><span class="n">{i + 1}</span><div><a href={`/benchmarks/${b.id}/`}>{b.title}</a><p>{benchmarkDateText(b)} · {b.tool}</p></div></li>)}</ul>
+      : bench.map((b) => <BenchmarkBlock b={b} />))}
+  </div></section>
+  <section class="section tint"><div class="wrap"><SectionHead title="可完成的评估维度" /><ScorePanel a={a} /></div></section>
+  <section class="section"><div class="wrap grid12">
+    <div class="c7">
+      <SectionHead title="历史观察时间轴" />
+      {records.length ? <Timeline records={records} airports={airports} /> : <p>建档版本 {a.source.verifiedAt}，尚无变更记录。后续变化将追加记录，不覆盖旧内容。</p>}
+    </div>
+    <div class="c5">
+      <SectionHead title="资料疑点" />
+      {issues.length ? <ul style="list-style:disc;padding-left:1.3em">{issues.map((c) => <li><strong>{c.topic}：</strong>{c.detail}</li>)}</ul> : <p>建档时未发现资料内部冲突。这不代表资料已被独立核实。</p>}
+      <p><a href="/corrections/">提交纠错或品牌回应 →</a></p>
+    </div>
+  </div></section>
+</Base>

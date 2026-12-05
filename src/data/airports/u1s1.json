@@ -1,0 +1,188 @@
+{
+  "id": "AO-018",
+  "order": 18,
+  "slug": "u1s1",
+  "name": "U1S1（有一说一）",
+  "nameEn": "U1S1",
+  "founded": "2023 年",
+  "promoUrl": "https://pkdj7.vipaff.cc/#/?code=YChFoeTg",
+  "officialSite": null,
+  "aliases": [
+    "有一说一"
+  ],
+  "positioning": "大流量档位的专线机场，最低 ¥20/月含 120 GB，最高每月 1500 GB",
+  "highlights": [
+    "大流量（最高每月 1500 GB），每两个月额外增加 200 兆带宽（品牌说明）"
+  ],
+  "audiences": [
+    "流量用得多的人",
+    "需要多出口地区的人",
+    "多台设备一起用的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国",
+      "欧洲"
+    ],
+    "nodeCount": 50,
+    "nodeCountApprox": true,
+    "nodeText": "香港、台湾、日本、新加坡、美国、欧洲（英国、德国、法国），共 50+ 个节点",
+    "regionCounts": [],
+    "regionCountNote": null,
+    "lineTypes": [
+      "BGP 三网智能优化 + IEPL 专线出口"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "protocolText": "Shadowsocks、VLESS",
+    "multiplier": null
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "普通人真够了包",
+      "trafficGB": 120,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 20,
+        "quarter": 54,
+        "half": 102,
+        "year": 192
+      },
+      "note": null,
+      "raw": "120 GB/月，月付 ¥20｜季付 ¥54｜半年付 ¥102｜年付 ¥192"
+    },
+    {
+      "category": "periodic",
+      "name": "你以为用不到包",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 40,
+        "quarter": 108,
+        "half": 204,
+        "year": 384
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥40｜季付 ¥108｜半年付 ¥204｜年付 ¥384"
+    },
+    {
+      "category": "periodic",
+      "name": "瘾大就拉满包",
+      "trafficGB": 700,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 100,
+        "quarter": 270,
+        "half": 510,
+        "year": 960
+      },
+      "note": null,
+      "raw": "700 GB/月，月付 ¥100｜季付 ¥270｜半年付 ¥510｜年付 ¥960"
+    },
+    {
+      "category": "periodic",
+      "name": "我全都要包",
+      "trafficGB": 1500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 180,
+        "quarter": 486,
+        "half": 918,
+        "year": 1728
+      },
+      "note": null,
+      "raw": "1500 GB/月，月付 ¥180｜季付 ¥486｜半年付 ¥918｜年付 ¥1728"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "就是好用包",
+      "trafficGB": 60,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 96
+      },
+      "note": null,
+      "raw": "60 GB/月，¥96/年"
+    },
+    {
+      "category": "dedicated",
+      "name": "定制包",
+      "trafficGB": null,
+      "trafficPeriod": "custom",
+      "prices": {
+        "month": 600
+      },
+      "note": null,
+      "raw": "流量按需定制，¥600/月"
+    }
+  ],
+  "longTermNotes": [
+    "季付 9 折、半年付 85 折、年付 8 折"
+  ],
+  "trafficRules": [
+    "每自然月自动重置流量",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "路由器"
+    ],
+    "platformText": "Windows、macOS、iOS、Android、路由器",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "discouraged",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "HBO",
+      "DAZN"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Midjourney"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": []
+  },
+  "coupon": {
+    "code": "U1S1",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": "就是好用包",
+    "limit": null
+  },
+  "support": {
+    "channels": "工单",
+    "hours": null,
+    "refund": "需通过工单咨询",
+    "trial": null,
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

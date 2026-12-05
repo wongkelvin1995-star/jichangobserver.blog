@@ -1,0 +1,17 @@
+---
+interface Props { items: { label: string; value: number | null; display: string }[]; caption: string; max?: number; label: string }
+const { items, caption, label } = Astro.props;
+const max = Astro.props.max ?? Math.max(1, ...items.map((i) => i.value ?? 0));
+---
+<figure>
+  <ul class="bars" aria-label={label}>
+    {items.map((i) => (
+      <li>
+        <span>{i.label}</span>
+        <span class="track" aria-hidden="true">{i.value !== null && <span class="fill" style={`width:${Math.min(100, (i.value / max) * 100)}%`} />}</span>
+        <span class="val">{i.display}</span>
+      </li>
+    ))}
+  </ul>
+  <figcaption>{caption}</figcaption>
+</figure>

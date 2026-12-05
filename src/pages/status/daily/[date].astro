@@ -1,0 +1,36 @@
+---
+// 每日记录由数据直接生成；内容短且结构相似，设为 noindex，避免批量薄页面进入索引。
+import Base from '../../../layouts/Base.astro';
+import PageHead from '../../../components/common/PageHead.astro';
+import PeriodTable from '../../../components/status/PeriodTable.astro';
+import { getAirports } from '../../../lib/data';
+import { days } from '../../../lib/status';
+export function getStaticPaths() {
+  return days.map((d, i) => ({ params: { date: d.date }, props: { d, prev: days[i - 1] ?? null } }));
+}
+const { d, prev } = Astro.props;
+const airports = await getAirports();
+const name = (s: string) => airports.find((a) => a.slug === s)?.name ?? s;
+const runs = d.runs.filter((r) => r.valid);
+const badSet = (x: typeof d) => new Set(x.runs.filter((r) => r.valid).flatMap((r) => r.results.filter((y) => !y.ok).map((y) => y.brand)));
+const bad = badSet(d);
+const before = prev ? badSet(prev) : null;
+const added = before ? [...bad].filter((b) => !before.has(b)) : [];
+const recovered = before ? [...before].filter((b) => !bad.has(b) && runs.length) : [];
+const failures = runs.flatMap((r) => r.results.filter((x) => !x.ok).map((x) => ({ ...x, time: r.time.slice(11, 16) })));
+const description = `${d.date} 机场连接观察：当天有效检测 ${runs.length} 轮，${airports.length} 个品牌中 ${bad.size} 个的官网入口出现过访问异常，附明细、与前一记录日的变化和局限说明。`;
+---
+<Base title={`${d.date} 机场连接观察日记录 | 机场观察`} description={description} noindex ogType="article" crumbs={[{ name: '连接观察', href: '/status/' }, { name: '每日记录', href: '/status/daily/' }, { name: d.date, href: `/status/daily/${d.date}/` }]}>
+  <PageHead kicker="每日观察" title={`${d.date} 机场连接观察`} lede={description}>
+    <div class="meta"><span>检测时间：{runs.map((r) => r.time.slice(11, 16)).join('、') || '无有效轮次'}</span><span>环境：{d.environment}</span></div>
+  </PageHead>
+  <div class="wrap section prose" style="max-width:960px">
+    <h2>当天异常</h2>
+    {failures.length ? <table><thead><tr><th>时间</th><th>机场</th><th>域名</th><th>原因</th></tr></thead><tbody>{failures.map((f) => <tr><td>{f.time}</td><td><a href={`/status/${f.brand}/`}>{name(f.brand)}</a></td><td><code>{f.host}</code></td><td>{f.error}</td></tr>)}</tbody></table> : <p>{runs.length ? '当天各轮检测未记录到异常。' : '当天没有有效检测，视为缺测。'}</p>}
+    <h2>与前一记录日相比</h2>
+    {before ? <ul><li>新出现异常：{added.map(name).join('、') || '无'}</li><li>前次异常、本日未见异常：{recovered.map(name).join('、') || '无'}</li><li>对比日期：{prev!.date}</li></ul> : <p>这是第一个记录日，没有可对比的数据。</p>}
+    <h2>当日汇总</h2>
+    <PeriodTable airports={airports} from={d.date} to={d.date} caption={`${d.date} 单日汇总`} />
+    <p>局限：单一观测点，只检测官网入口。异常不等于节点故障，更不等于停服。灵动云与本站存在品牌运营关系。<a href="/status/#method">检测方法</a></p>
+  </div>
+</Base>

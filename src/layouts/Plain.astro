@@ -1,0 +1,10 @@
+---
+import Base from './Base.astro';
+import PageHead from '../components/common/PageHead.astro';
+interface Props { title: string; h1: string; description: string; kicker: string }
+const { title, h1, description, kicker } = Astro.props;
+---
+<Base title={title} description={description} searchType="本站说明" crumbs={[{ name: h1, href: Astro.url.pathname }]}>
+  <PageHead kicker={kicker} title={h1} />
+  <div class="wrap section prose" style="max-width:820px"><slot /></div>
+</Base>

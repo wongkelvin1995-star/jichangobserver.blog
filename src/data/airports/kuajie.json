@@ -1,0 +1,191 @@
+{
+  "id": "AO-015",
+  "order": 15,
+  "slug": "kuajie",
+  "name": "跨界云",
+  "nameEn": null,
+  "founded": "2023 年",
+  "promoUrl": "https://vip02.kuajieaff.com/#/?code=RRYaGiux",
+  "officialSite": null,
+  "aliases": [
+    "跨界"
+  ],
+  "positioning": "大流量 IPLC 专线机场，顶档每月 1800 GB 月付 ¥130，入门 ¥20 含 120 GB",
+  "highlights": [
+    "每 GB 单价低，所有节点 1x 倍率、不限设备、不限速"
+  ],
+  "audiences": [
+    "流量用得多的人",
+    "多设备用户",
+    "想先小额试用的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 50,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 15
+      },
+      {
+        "region": "台湾",
+        "count": 5
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      }
+    ],
+    "regionCountNote": "香港 15、台湾 5、日本 10、新加坡 10、美国 10（2026-07-19 测速图）",
+    "lineTypes": [
+      "IPLC 专线"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VLESS",
+      "Trojan"
+    ],
+    "protocolText": "VLESS、Trojan、Shadowsocks",
+    "multiplier": "所有节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "轻云 Lite",
+      "trafficGB": 120,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 20,
+        "quarter": 54,
+        "year": 192
+      },
+      "note": null,
+      "raw": "120 GB/月，月付 ¥20｜季付 ¥54｜年付 ¥192"
+    },
+    {
+      "category": "periodic",
+      "name": "跃云 Leap",
+      "trafficGB": 330,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 40,
+        "year": 384
+      },
+      "note": null,
+      "raw": "330 GB/月，月付 ¥40｜年付 ¥384"
+    },
+    {
+      "category": "periodic",
+      "name": "凌云 Soar",
+      "trafficGB": 830,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 90,
+        "year": 864
+      },
+      "note": null,
+      "raw": "830 GB/月，月付 ¥90｜年付 ¥864"
+    },
+    {
+      "category": "periodic",
+      "name": "无界 Infinity",
+      "trafficGB": 1800,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 130,
+        "year": 1248
+      },
+      "note": null,
+      "raw": "1800 GB/月，月付 ¥130｜年付 ¥1248"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "跨界年付版",
+      "trafficGB": 60,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 96
+      },
+      "note": null,
+      "raw": "60 GB/月，¥96/年"
+    }
+  ],
+  "longTermNotes": [],
+  "trafficRules": [
+    "从购买日起算每月流量",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限登录设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows 10 及以上、macOS 10.15 及以上、iOS 12.0 及以上、Android 5.0 及以上",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "discouraged",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Hulu",
+      "HBO",
+      "Disney+",
+      "DAZN"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Gemini",
+      "Claude"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": [
+      "品牌方检测（2026-07-19 16:07，MiaoKo，50 个节点）：YouTube 50/50 解锁，Netflix 50/50 解锁，Disney+ 50/50 解锁"
+    ]
+  },
+  "coupon": {
+    "code": "kuajie",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": null,
+    "limit": "新用户专享"
+  },
+  "support": {
+    "channels": "在线客服",
+    "hours": null,
+    "refund": "可通过工单申请，以客服答复为准",
+    "trial": null,
+    "payment": "支付宝、微信",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

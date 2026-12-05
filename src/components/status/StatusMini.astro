@@ -1,0 +1,14 @@
+---
+import StatusBadge from './StatusBadge.astro';
+import DayStrip from './DayStrip.astro';
+import { samples } from '../../lib/status-core';
+import { days } from '../../lib/status';
+interface Props { slug: string; name: string }
+const { slug, name } = Astro.props;
+const list = samples(days, slug);
+---
+<div class="statusmini" data-pagefind-ignore>
+  <StatusBadge list={list} />
+  <DayStrip list={list} name={name} compact />
+  <a href={`/status/${slug}/`}>连接稳定性详情 →</a>
+</div>

@@ -1,0 +1,180 @@
+{
+  "id": "AO-013",
+  "order": 13,
+  "slug": "civet",
+  "name": "灵猫网络",
+  "nameEn": null,
+  "founded": "2026 年",
+  "promoUrl": "https://vip02.civetaff.com/#/?code=hYsychWj",
+  "officialSite": null,
+  "aliases": [
+    "灵猫"
+  ],
+  "positioning": "全 IPLC 专线、不限设备的机场，年付性价比高",
+  "highlights": [
+    "年付 Big ¥295 含每月 300 GB，每 GB 约 ¥0.082"
+  ],
+  "audiences": [
+    "愿意年付的长期用户",
+    "多设备用户",
+    "需要直播电商定制线路的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 50,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 15
+      },
+      {
+        "region": "台湾",
+        "count": 5
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      }
+    ],
+    "regionCountNote": "香港 15、台湾 5、日本 10、新加坡 10、美国 10（2026-07-19 测速图）",
+    "lineTypes": [
+      "全 IPLC 专线"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "protocolText": "Shadowsocks、VLESS",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "Small",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 25,
+        "quarter": 65,
+        "year": 195
+      },
+      "note": null,
+      "raw": "150 GB/月，月付 ¥25｜季付 ¥65｜年付 ¥195"
+    },
+    {
+      "category": "periodic",
+      "name": "Big",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 45,
+        "quarter": 125,
+        "year": 295
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥45｜季付 ¥125｜年付 ¥295"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "年付小包",
+      "trafficGB": 45,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 85
+      },
+      "note": null,
+      "raw": "45 GB/月，¥85/年"
+    },
+    {
+      "category": "dedicated",
+      "name": "大流量定制（直播、电商专线）",
+      "trafficGB": null,
+      "trafficPeriod": "custom",
+      "prices": {
+        "month": 999
+      },
+      "note": null,
+      "raw": "¥999/月，细节以客服报价为准"
+    }
+  ],
+  "longTermNotes": [
+    "没有半年付"
+  ],
+  "trafficRules": [
+    "按订单日每月自动重置流量",
+    "流量用完可购买加油包补充",
+    "不限速，最大带宽 1000Mbps"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows、macOS、iOS、Android",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不提供（2026 年 10 月起新订单只能使用官方客户端）",
+    "thirdPartyText": "不支持导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "unsupported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Hulu",
+      "HBO",
+      "Disney+",
+      "HUGO"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Gemini"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": [
+      "品牌方检测（2026-07-19 18:18，MiaoKo，50 个节点）：YouTube 50/50 解锁，Netflix 50/50 解锁，Disney+ 50/50 解锁"
+    ]
+  },
+  "coupon": {
+    "code": "lingmao",
+    "discount": "8 折",
+    "applies": "Small、Big",
+    "excludes": "年付小包",
+    "limit": null
+  },
+  "support": {
+    "channels": "在线客服、工单（增加节点需提交工单）",
+    "hours": "全天在线",
+    "refund": "未公布正式退款条款，需咨询客服",
+    "trial": null,
+    "payment": "支付宝、微信",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import Timeline from '../../components/observatory/Timeline.astro';
+import { getAirports, getObservations, history, conflicts } from '../../lib/data';
+const airports = await getAirports();
+const obs = await getObservations();
+---
+<Base title="机场长期观察中心：政策、价格与服务变化 | 机场观察" description="机场观察长期观察中心记录品牌订阅政策、套餐价格、线路节点与服务变化，支持按品牌、类型和日期筛选，历史记录只追加不覆盖。" searchType="长期观察" crumbs={[{ name: '长期观察', href: '/observatory/' }]}>
+  <PageHead kicker="Longitudinal Research" title="机场长期观察中心" lede="观察从 2026 年 12 月建档开始。早于建档的变化仅按资料文字记录，并标注状态。" />
+  <div class="wrap section grid12">
+    <div class="c8"><SectionHead title="历史观察时间轴" /><Timeline records={history} airports={airports} filter /></div>
+    <aside class="c4"><SectionHead title="观察专题" />
+      <ul class="index-list">{obs.map((o, i) => <li><span class="n">{i + 1}</span><div><a href={`/observatory/${o.id}/`}>{o.data.title}</a><p>{o.data.updatedAt.toISOString().slice(0, 10)}</p></div></li>)}</ul>
+      <div class="note"><p>观察项目：套餐、价格、优惠、线路、节点、客户端版本、订阅政策、协议、售后、维护公告、实测结果。</p><p>价格变化需要至少两个资料版本，目前只有基准版本。</p></div>
+    </aside>
+  </div>
+  <section class="section tint"><div class="wrap"><SectionHead title="待核查的资料问题" />
+    <div class="tablebox"><table class="rtable"><thead><tr><th scope="col">编号</th><th scope="col">事项</th><th scope="col">情况</th><th scope="col">本站处理</th></tr></thead>
+      <tbody>{conflicts.map((c) => <tr><th scope="row" data-label="编号">{c.id}</th><td data-label="事项">{c.brand ? `${airports.find((a) => a.slug === c.brand)!.name} · ` : ''}{c.topic}</td><td data-label="情况">{c.detail}</td><td data-label="处理">{c.handling}</td></tr>)}</tbody></table></div>
+  </div></section>
+</Base>

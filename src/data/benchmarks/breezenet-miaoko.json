@@ -1,0 +1,54 @@
+{
+  "id": "breezenet-miaoko",
+  "brand": "breezenet",
+  "kind": "brand-speedtest",
+  "source": "brand",
+  "title": "微风网络 品牌方测速记录（MiaoKo，2026-07-19）",
+  "date": "2026-07-19",
+  "time": "18:38",
+  "tool": "MiaoKo 测速机器人（32 线程）",
+  "protocol": "VLESS",
+  "location": "珠海联通 9 Gbps 测试线路",
+  "totalNodes": 50,
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 15,
+      "speedMBps": 539,
+      "speedMbps": 4309,
+      "tlsMs": 108
+    },
+    {
+      "region": "台湾",
+      "nodes": 5,
+      "speedMBps": 92,
+      "speedMbps": 734,
+      "tlsMs": 176
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "speedMBps": 157,
+      "speedMbps": 1257,
+      "tlsMs": 137
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "speedMBps": 287,
+      "speedMbps": 2299,
+      "tlsMs": 87
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "speedMBps": 13,
+      "speedMbps": 106,
+      "tlsMs": 246
+    }
+  ],
+  "anomalies": "台湾 02 节点速度为 0，日本 05 节点只有 8 KB/s",
+  "notes": [
+    "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+  ]
+}

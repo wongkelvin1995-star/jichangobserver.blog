@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import BrandCard from '../../components/brands/BrandCard.astro';
+import { getAirports, getReviews } from '../../lib/data';
+const airports = await getAirports();
+const reviewed = new Set((await getReviews()).map((r) => r.data.brand));
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: '机场品牌研究档案', itemListElement: airports.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: new URL(`/brands/${a.slug}/`, Astro.site).href })) }];
+---
+<Base title="机场品牌研究档案：20 个品牌基础资料 | 机场观察" description="收录灵动云、暮光加速、微风网络、飞猫云等 20 个机场品牌的研究档案：套餐价格、线路节点、协议客户端、支付售后政策与历史变化记录。" searchType="品牌档案" jsonld={jsonld} crumbs={[{ name: '品牌档案', href: '/brands/' }]}>
+  <PageHead kicker="BRAND RESEARCH & NETWORK ANALYSIS" title="机场品牌研究与实测档案" lede="深入了解不同机场的品牌特色、线路架构、节点表现、连接稳定性与套餐价值。本站通过品牌资料整理、网络测速记录及长期观察，为读者提供具有参考价值的机场研究档案。">
+    <p class="lede">每一家机场都有不同的服务定位与网络优势。您可以通过各品牌的实测报告、套餐分析及使用场景，进一步了解其特色，并根据自身网络需求选择适合自己的机场。</p>
+    <p class="meta">品牌研究 · 节点实测 · 线路分析 · 套餐研究 · 长期网络观察</p>
+    <p style="font-size:13px;color:var(--muted);margin:8px 0 0">档案编号按照本站编辑顺序排列，不直接代表品牌质量或网络性能排名。</p>
+  </PageHead>
+  <div class="wrap section"><ul class="cards">{airports.map((a) => <BrandCard a={a} reviewed={reviewed.has(a.slug)} />)}</ul></div>
+</Base>

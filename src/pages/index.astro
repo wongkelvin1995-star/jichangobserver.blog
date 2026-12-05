@@ -1,0 +1,335 @@
+---
+import Base from '../layouts/Base.astro';
+import SectionHead from '../components/common/SectionHead.astro';
+import Bars from '../components/charts/Bars.astro';
+import Faq from '../components/common/Faq.astro';
+import Timeline from '../components/observatory/Timeline.astro';
+import StatusMini from '../components/status/StatusMini.astro';
+import { SITE } from '../lib/site';
+import { getAirports, getBenchmarks, getReviews, getArticles, getReports, getObservations, getRisk, history, benchmarkDateText, benchmarkTimeText } from '../lib/data';
+import { entryMonthly, lowestUnit, perGB, yuan, maxTraffic } from '../lib/pricing';
+import { CATEGORIES } from '../lib/categories';
+import { dimensions } from '../lib/scoring';
+import { TOOLS } from '../lib/tools';
+import faq from '../data/faq.json';
+
+const airports = await getAirports();
+const bench = await getBenchmarks();
+const reviews = await getReviews();
+const articles = await getArticles();
+const reports = await getReports();
+const observations = await getObservations();
+const risks = await getRisk();
+const reviewed = new Set(reviews.map((r) => r.data.brand));
+const by = (slug: string) => airports.find((a) => a.slug === slug)!;
+const latency = bench.filter((b) => b.kind === 'latency-broadband').sort((a, b) => a.timeFrom!.localeCompare(b.timeFrom!));
+// 首页稳定性列表的展示顺序由站长指定（编辑安排，非排名）；未列入的品牌排在其后
+const STABILITY_ORDER = ['lingdong', 'flyv', 'invisible', 'laddercloud', 'twilight', 'flycat'];
+const position = (slug: string) => { const i = STABILITY_ORDER.indexOf(slug); return i < 0 ? STABILITY_ORDER.length : i; };
+const stabilityList = [...latency].sort((a, b) => position(a.brand) - position(b.brand));
+const evening = latency.find((b) => b.id === 'lingdong-latency-2000')!;
+const eveningLow = bench.find((b) => b.id === 'lingdong-evening-20261028')!;
+const speedtests = bench.filter((b) => b.kind === 'brand-speedtest');
+const regionCount = new Set(airports.flatMap((a) => a.network.regions)).size;
+const planCount = airports.reduce((n, a) => n + a.plans.length, 0);
+const cat = (slug: string) => CATEGORIES.find((c) => c.slug === slug)!;
+const picks = (slug: string, n = 4) => cat(slug).select(airports).slice(0, n);
+const protocolCount = ['Shadowsocks', 'VLESS', 'Trojan', 'Hysteria2'].map((p) => ({ p, n: airports.filter((a) => a.network.protocols.includes(p as never)).length }));
+const cheapest = [...airports].sort((a, b) => (entryMonthly(a)?.prices.month ?? 999) - (entryMonthly(b)?.prices.month ?? 999)).slice(0, 6);
+const jsonld = [
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE.name, alternateName: SITE.nameEn, url: new URL('/', Astro.site).href, inLanguage: 'zh-CN' },
+  { '@context': 'https://schema.org', '@type': 'Organization', name: SITE.name, alternateName: SITE.nameEn, url: new URL('/', Astro.site).href, logo: new URL('/favicon.svg', Astro.site).href },
+];
+---
+<Base title={SITE.homeTitle} description={SITE.homeDescription} jsonld={jsonld} searchType="栏目">
+  <div class="home">
+  <!-- 02 Hero -->
+  <section class="hero">
+    <div class="wrap grid12">
+      <div class="c8">
+        <span class="kicker">Airport Observatory · {SITE.slogan}</span>
+        <h1><span>机场测评2027<b style="font-family:var(--sans);font-weight:400;margin-left:.15em">·</b> </span><em>用真实数据观察每一个机场</em></h1>
+        <p class="herosub">
+          {airports.slice(0, 9).map((a, i) => (<>{i > 0 && '、'}<a href={reviewed.has(a.slug) ? `/reviews/${a.slug}/` : `/brands/${a.slug}/`}>{a.name}</a></>))}
+          <span> 机场测评：花多少钱、有什么证据、现在能不能打开，付款前一次看清。</span>
+        </p>
+        <ul class="herovalue">
+          <li><strong>算清花费</strong>比较套餐价格与每 GB 单价，看清优惠码和年付的限制。</li>
+          <li><strong>看懂实测</strong>每条记录标明时间与来源，写清能说明什么、不能说明什么。</li>
+          <li><strong>留意风险</strong>查看官网入口状态与 30 天记录，连续异常会标记待核实。</li>
+          <li><strong>避开踩坑</strong>付款前核对退款、支付方式、设备数与第三方客户端政策。</li>
+        </ul>
+        <p style="font-size:13px;color:var(--muted);margin:10px 0 0">名单按编辑编号取前 9 家，不是实测排名；灵动云与本站存在品牌运营关系。部分品牌目前只有资料档案，暂无独立测评。</p>
+        <div class="btnrow" style="margin-top:22px">
+          <a class="btn" href="/reviews/">阅读机场测评报告</a>
+          <a class="btn ghost" href="/brands/">浏览 {airports.length} 个品牌档案</a>
+        </div>
+      </div>
+      <aside class="c4 dossier">
+        <span class="fileno" style="color:var(--bronze)">本期案卷 · 资料版本 {SITE.dataDate}</span>
+        <h2>证据现状</h2>
+        <dl>
+          <dt>建档品牌</dt><dd>{airports.length}</dd>
+          <dt>节点延迟记录</dt><dd>{latency.length} 组</dd>
+          <dt>品牌方测速</dt><dd>{speedtests.length} 组</dd>
+          <dt>可发布综合评分的品牌</dt><dd>0</dd>
+        </dl>
+        <p style="font-size:13px;margin:12px 0 0">2027 年度研究尚未开始，现有记录均产生于 2026 年。<a href="/methodology/">为什么没有综合评分？</a></p>
+      </aside>
+    </div>
+  </section>
+
+  <!-- 03 核心价值 -->
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead no="研究主张" title="机场测评应该回答什么问题" desc="一次测速只回答一小部分。本站把判断拆成四类，每一类对应不同证据。" />
+      <div class="grid12">
+        {[['能连上吗', '节点响应与超时记录，注明时段与样本数。', '/benchmarks/'], ['够快、够稳吗', '需要多日期、同方法的下载、上传与抖动数据；目前尚不足。', '/network-quality/'], ['花得值吗', '按套餐标价和自己的用量计算每 GB 成本与长周期锁定风险。', '/pricing-research/'], ['出问题怎么办', '客服渠道、退款表述、订阅政策与变更记录。', '/service-quality/']].map(([t, d, h], i) => (
+          <div class="c3" style="border-top:1px solid var(--ink);padding-top:12px">
+            <span class="fileno">0{i + 1}</span><h3 style="margin:6px 0"><a href={h}>{t}</a></h3><p style="font-size:14.5px;color:var(--muted)">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 搜索 -->
+  <section class="section">
+    <div class="wrap narrow">
+      <SectionHead title="全站研究资料搜索" desc="可搜品牌中英文名、套餐名、协议、客户端、节点地区、消费风险与常见问题。" />
+      <form class="searchform" action="/search/" method="get" role="search">
+        <label class="skip" for="home-q">搜索关键词</label>
+        <input id="home-q" name="q" type="search" placeholder="例如：灵动云、IEPL、退款、小火箭" />
+        <button class="btn" type="submit">搜索资料库</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 05 数据概览 -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead title="品牌与研究数据概览" desc="数字由本站数据文件在构建时统计。" />
+      <dl class="stats">
+        <div class="stat"><dt>品牌档案</dt><dd>{airports.length}</dd></div>
+        <div class="stat"><dt>收录套餐条目</dt><dd>{planCount}</dd></div>
+        <div class="stat"><dt>资料涉及地区</dt><dd>{regionCount}</dd></div>
+        <div class="stat"><dt>实测与检测记录</dt><dd>{bench.length}</dd></div>
+        <div class="stat"><dt>测评档案</dt><dd>{reviews.length}</dd></div>
+        <div class="stat"><dt>深度文章</dt><dd>{articles.length}</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- 06 本期观察 -->
+  <section class="section dark">
+    <div class="wrap grid12">
+      <div class="c5">
+        <SectionHead no="本期重点观察" title="同一个品牌，两份看起来相反的记录" desc="灵动云（与本站存在品牌运营关系）的两条记录说明：延迟读数好看，不代表速度快。" />
+        <p><a href="/reviews/lingdong/">阅读灵动云测评档案 →</a></p>
+      </div>
+      <div class="c7">
+        <dl class="kv" style="border-color:var(--bronze)">
+          <dt style="color:var(--bronze)">{benchmarkDateText(evening)} {benchmarkTimeText(evening)}</dt><dd>客户端节点延迟：{evening.summary!.responded}/{evening.summary!.nodes} 有读数，平均 {evening.summary!.avg} ms。不含速度数据。</dd>
+          <dt style="color:var(--bronze)">{benchmarkDateText(eveningLow)} {eveningLow.time}</dt><dd>中国联通晚高峰手动测速：下载 7.07–13.2 Mbps。记录结论为不适合 1080p 以上视频或大文件下载。</dd>
+        </dl>
+        <p style="font-size:14px;margin-top:14px">两次测试日期、方法与指标都不同。本站不会只展示其中有利的一条。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 连接观察入口 -->
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead no="自 2026-12-04 起逐日记录" title="机场连接观察" desc="记录各品牌官网入口能否访问，提供近 30 天记录、阶段报告与月报。它不是节点在线率，单一异常也不代表停服。" href="/status/" linkText="查看全部在线状态与稳定性详情" />
+    </div>
+  </section>
+
+  <!-- 07 编辑推荐榜 -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead no="编辑安排 · 非实测排名" title="核心品牌编辑推荐榜" desc="按站长指定顺序展示。灵动云与本站存在品牌运营关系；外链多为推广链接。" href="/rankings/editorial/" linkText="完整编辑推荐榜与说明" />
+      <ol class="index-list grid12" style="border:0">
+        {airports.slice(0, 6).map((a) => (
+          <li class="c6" style="border-top:2px solid var(--ink)"><span class="n">{String(a.order).padStart(2, '0')}</span><div><a href={`/brands/${a.slug}/`}>{a.name}</a>{a.slug === 'lingdong' && <span class="tag station" style="margin-left:8px">运营关系品牌</span>}<p>{a.positioning}</p></div></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 08 全部测评目录 -->
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead title="全部机场测评目录" desc="按专题进入，每个专题都写明筛选规则和不能得出的结论。" />
+      <ul class="cards">
+        {CATEGORIES.map((c) => (<li class="card"><h3><a href={`/reviews/${c.slug}/`}>{c.h1}</a></h3><p>{c.rule}</p></li>))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 09 全部机场（原品牌档案中心模块已并入此处） -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead title="最新品牌深度测评" desc={`收录全部 ${airports.length} 家机场，按编辑编号排列。${reviews.length} 家有站长测试记录并建立了独立测评，其余暂列资料档案，取得实测后补充测评。`} href="/reviews/" linkText="查看测评目录" />
+      <div class="grid12">
+        {airports.map((a, i) => {
+          const r = reviews.find((x) => x.data.brand === a.slug);
+          const href = r ? `/reviews/${a.slug}/` : `/brands/${a.slug}/`;
+          const price = entryMonthly(a);
+          return (
+            <article class={i === 0 ? 'c12' : 'c4'} style="border-top:2px solid var(--ink);padding-top:12px;display:flex;flex-direction:column;gap:6px">
+              <span class="fileno">{r ? `报告 ${a.id} · ${r.data.updatedAt.toISOString().slice(0, 10)}` : `档案 ${a.id} · 暂无独立测评`}{a.slug === 'lingdong' ? ' · 本站运营关系品牌' : ''}</span>
+              <h3><a href={href}>{a.name}{r ? '机场测评' : '机场档案'}</a></h3>
+              <p style="font-size:14.5px;color:var(--muted);max-width:760px;margin:0">{r ? r.data.summary : a.positioning}</p>
+              <div style="margin-top:auto;max-width:420px;width:100%"><StatusMini slug={a.slug} name={a.name} /></div>
+              <p style="font-size:13px;margin:0">{price && <span>入门 {yuan(price.prices.month!)}/月 · {price.trafficGB} GB</span>}{r && <> · <a href={`/brands/${a.slug}/`}>品牌资料</a></>}</p>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 综合质量评估 -->
+  <section class="section">
+    <div class="wrap grid12">
+      <div class="c5">
+        <SectionHead title="综合质量评估中心" desc="100 分制、七个维度。证据不足的维度不打分，综合分不发布。" href="/rankings/quality/" linkText="查看各品牌可完成维度" />
+        <p><a href="/tools/score/">用自己的测试结果计算评分 →</a></p>
+      </div>
+      <div class="c7"><Bars label="评分维度权重" max={25} items={dimensions.map((d) => ({ label: d.label.replace('及消费保障', '').replace('及协议兼容性', '兼容性'), value: d.weight, display: `${d.weight} 分` }))} caption="评分规则 1.0 的权重分配。" /></div>
+    </div>
+  </section>
+
+  <!-- 12 稳定性 / 13 网络性能 -->
+  <section class="section tint">
+    <div class="wrap grid12">
+      <div class="c6">
+        <SectionHead title="机场稳定性观察" desc="单次样本的响应情况。顺序为编辑安排，不是稳定性排名；各品牌测试时段不同。" href="/reviews/stability/" linkText="稳定性测评说明" />
+        <ul class="index-list">{stabilityList.map((b, i) => <li><span class="n">{String(i + 1).padStart(2, '0')}</span><div><a href={`/benchmarks/${b.id}/`}>{by(b.brand).name}</a><p>{b.summary!.responded} / {b.summary!.nodes} 节点有读数 · 超时 {b.summary!.timeout} · 测试时段 {benchmarkTimeText(b)}</p></div></li>)}</ul>
+      </div>
+      <div class="c6">
+        <SectionHead title="机场网络性能分析" desc="下载与上传速度只有少量单节点记录和品牌方测速。" href="/network-quality/" linkText="网络质量分析" />
+        <ul class="index-list">{bench.filter((b) => b.kind === 'station-speed').map((b, i) => <li><span class="n">{i + 1}</span><div><a href={`/benchmarks/${b.id}/`}>{b.title}</a><p>{b.metrics!.slice(0, 2).map(([k, v]) => `${k} ${v}`).join('｜')}</p></div></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14 晚高峰 -->
+  <section class="section">
+    <div class="wrap grid12">
+      <div class="c4"><SectionHead title="晚高峰网络观察" desc="本站把 20:00–22:59 划为重点观察时段。目前该时段仅有灵动云两条记录，浪网 22 时段原图待补。" href="/articles/wangaofeng-biaoxian/" linkText="晚高峰评估方法" /></div>
+      <div class="c8"><Bars label="灵动云 11 月 29 日晚间各地区平均延迟" max={120} items={evening.regions.map((r) => ({ label: r.region, value: r.avg ?? null, display: `${r.avg} ms` }))} caption="灵动云 2026-11-29 20:00–21:00 客户端节点延迟（站长提供，方法未独立核实）。客户端读数不等于跨境往返时延。" /></div>
+    </div>
+  </section>
+
+  <!-- 15 节点延迟研究 -->
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead title="节点延迟研究" desc="六组记录分处六个时段，只能并列阅读，不能排名。" href="/reports/latency-records-2026-11/" linkText="阅读专项研究" />
+      <div class="tablebox"><table class="rtable">
+        <thead><tr><th scope="col">时段（北京时间）</th><th scope="col">品牌</th><th scope="col">有读数 / 节点</th><th scope="col">平均</th><th scope="col">范围</th></tr></thead>
+        <tbody>{latency.map((b) => <tr><th scope="row" data-label="时段">{benchmarkTimeText(b)}</th><td data-label="品牌"><a href={`/benchmarks/${b.id}/`}>{by(b.brand).name}</a></td><td data-label="节点">{b.summary!.responded} / {b.summary!.nodes}</td><td data-label="平均">{b.summary!.avg} ms</td><td data-label="范围">{b.summary!.min}–{b.summary!.max} ms</td></tr>)}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- 16–19 分类研究 -->
+  <section class="section">
+    <div class="wrap grid12">
+      {(['dedicated', 'value', 'premium', 'established'] as const).map((slug) => (
+        <div class="c6">
+          <SectionHead title={cat(slug).h1} desc={cat(slug).caveat} href={`/reviews/${slug}/`} linkText="完整列表与规则" />
+          <ul class="index-list">{picks(slug).map((a, i) => <li><span class="n">{i + 1}</span><div><a href={`/brands/${a.slug}/`}>{a.name}</a><p>{cat(slug).metricLabel}：{cat(slug).metric(a)}</p></div></li>)}</ul>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- 20 套餐价格 -->
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead title="机场套餐价格研究" desc="入门月付最低的六个品牌。限时档位以结算页是否开放为准。" href="/pricing-research/" linkText="全部价格研究" />
+      <div class="tablebox"><table class="rtable">
+        <thead><tr><th scope="col">品牌</th><th scope="col">入门套餐</th><th scope="col">月付</th><th scope="col">月流量</th><th scope="col">周期套餐最低单价</th></tr></thead>
+        <tbody>{cheapest.map((a) => { const p = entryMonthly(a)!; return <tr><th scope="row" data-label="品牌"><a href={`/brands/${a.slug}/`}>{a.name}</a></th><td data-label="套餐">{p.name}</td><td data-label="月付">{yuan(p.prices.month!)}</td><td data-label="月流量">{p.trafficGB} GB</td><td data-label="最低单价">{perGB(lowestUnit(a))}/GB（最高档 {maxTraffic(a)} GB）</td></tr>; })}</tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- 21 运营变化 -->
+  <section class="section">
+    <div class="wrap grid12">
+      <div class="c4"><SectionHead title="机场运营变化记录" desc="只追加、不覆盖。当前记录均为订阅政策变化，状态为资料记录。" href="/observatory/" linkText="进入观察中心" /></div>
+      <div class="c8"><Timeline records={history.slice(0, 3)} airports={airports} /></div>
+    </div>
+  </section>
+
+  <!-- 22 客户端 / 23 协议 -->
+  <section class="section tint">
+    <div class="wrap grid12">
+      <div class="c6">
+        <SectionHead title="客户端使用体验研究" desc="以下按资料政策统计，不是客户端上手体验测试。" href="/clients/" linkText="客户端研究中心" />
+        <Bars label="第三方客户端政策分布" max={airports.length} items={[['资料写明可导入', 'supported'], ['需向客服确认', 'apply'], ['官方不推荐', 'discouraged'], ['不支持', 'unsupported']].map(([l, k]) => { const n = airports.filter((a) => a.thirdParty === k).length; return { label: l!, value: n, display: `${n} 家` }; })} caption="20 个品牌的第三方客户端政策。" />
+      </div>
+      <div class="c6">
+        <SectionHead title="网络协议研究" desc="品牌资料声明的协议数量分布。" href="/protocols/" linkText="协议研究" />
+        <Bars label="协议声明分布" max={airports.length} items={protocolCount.map((x) => ({ label: x.p, value: x.n, display: `${x.n} 家` }))} caption="一个品牌可声明多种协议。声明未经独立核验。" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 售后 / 25 风险 / 26 场景 -->
+  <section class="section">
+    <div class="wrap grid12">
+      <div class="c4">
+        <SectionHead title="机场售后服务研究" desc={`${airports.filter((a) => a.support.refund).length} 家资料提及退款，${airports.filter((a) => a.support.channels).length} 家写明客服渠道。提及退款不等于可以退款。`} href="/service-quality/" linkText="服务质量研究" />
+      </div>
+      <div class="c4">
+        <SectionHead title="机场消费风险及避坑" desc="从订阅安全到年付锁定，购买前逐项核对。" href="/risk/" linkText="风险研究中心" />
+        <ul class="index-list">{risks.slice(0, 4).map((r, i) => <li><span class="n">{i + 1}</span><div><a href={`/risk/${r.id}/`}>{r.data.title}</a></div></li>)}</ul>
+      </div>
+      <div class="c4">
+        <SectionHead title="AI 与办公使用场景研究" desc="品牌列出的 AI 工具是资料声明；单节点连通检测只代表当时能访问。" href="/articles/ai-gongju-wangluo/" linkText="AI 场景评估方法" />
+        <ul class="index-list"><li><span class="n">AI</span><div><a href="/benchmarks/lingdong-ipcheck-20261110/">灵动云单节点连通记录</a><p>2026-11-10</p></div></li><li><span class="n">AI</span><div><a href="/benchmarks/flyv-ipcheck-20261110/">FLYV 单节点连通记录</a><p>2026-11-10</p></div></li></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 27 研究报告（月度/季度/年度在取得完整周期数据前不展示） -->
+  <section class="section tint">
+    <div class="wrap">
+      <SectionHead title="观察报告与专项研究" desc="月度、季度与年度报告需要完整周期数据，目前发布的是专项研究与观察记录。" href="/reports/" />
+      <ul class="cards">
+        {[...reports.map((r) => ({ href: `/reports/${r.id}/`, t: r.data.title, d: r.data.description, k: `${r.data.type} v${r.data.version}` })), ...observations.map((r) => ({ href: `/observatory/${r.id}/`, t: r.data.title, d: r.data.description, k: '观察记录' }))].map((x) => (
+          <li class="card"><span class="fileno">{x.k}</span><h3><a href={x.href}>{x.t}</a></h3><p>{x.d}</p></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- 29 工具 -->
+  <section class="section">
+    <div class="wrap">
+      <SectionHead title="机场观察实用工具" desc="全部在浏览器本地计算，不上传输入内容。" href="/tools/" />
+      <ul class="cards">{TOOLS.map((t, i) => <li class="card"><span class="fileno">工具 {String(i + 1).padStart(2, '0')}</span><h3><a href={`/tools/${t.slug}/`}>{t.name}</a></h3><p>{t.desc}</p></li>)}</ul>
+    </div>
+  </section>
+
+  <!-- 30 文章 -->
+  <section class="section tint">
+    <div class="wrap grid12">
+      <div class="c4"><SectionHead title="深度原创知识文章" desc="测评方法、网络知识与消费研究。" href="/articles/" linkText={`全部 ${articles.length} 篇`} /></div>
+      <ul class="index-list c8">{articles.slice(0, 8).map((a) => <li><span class="n">{String(a.data.number).padStart(2, '0')}</span><div><a href={`/articles/${a.id}/`}>{a.data.title}</a><p>{a.data.description}</p></div></li>)}</ul>
+    </div>
+  </section>
+
+  <!-- 31 标准与 FAQ -->
+  <section class="section">
+    <div class="wrap grid12">
+      <div class="c4"><SectionHead title="测评标准及常见问题" desc="先看方法，再看结论。" href="/methodology/" linkText="机场测评标准" /><p><a href="/faq/">全部 {faq.length} 个问题 →</a></p></div>
+      <div class="c8"><Faq items={[faq[0]!, faq[4]!, faq[36]!, faq[37]!, faq[38]!]} /></div>
+    </div>
+  </section>
+  </div>
+  <!-- 32 页脚与数据来源说明见 Base 布局 -->
+</Base>

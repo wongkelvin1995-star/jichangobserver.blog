@@ -1,0 +1,243 @@
+{
+  "id": "AO-009",
+  "order": 9,
+  "slug": "laddercloud",
+  "name": "梯子云",
+  "nameEn": "LadderCloud",
+  "founded": "2025 年",
+  "promoUrl": "https://tiziy01.ladderaff.com/#/?code=LGBPYVFE",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "按用量分档的机场，四档常规订阅月付 ¥25 起，最高每月 1600 GB",
+  "highlights": [
+    "套餐形态多：四档订阅、年付小包、不限时流量包与独享定制；四个平台都有官方客户端，也提供通用订阅"
+  ],
+  "audiences": [
+    "新手与轻度上网的人",
+    "需要备用连接的人",
+    "日常看流媒体与用 AI 的人",
+    "流量用得多的人",
+    "需要独享 IP 的跨境业务用户"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 50,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，50 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 13
+      },
+      {
+        "region": "台湾",
+        "count": 10
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 7
+      }
+    ],
+    "regionCountNote": "香港 13、台湾 10、日本 10、新加坡 10、美国 7（2026 年 11 月客户端记录）",
+    "lineTypes": [
+      "初阶：基础中转",
+      "中阶：BGP 三网入口优化 + 中转出口",
+      "高阶：IEPL 专线",
+      "顶阶：企业级专线集群"
+    ],
+    "protocols": [
+      "VLESS"
+    ],
+    "protocolText": "VLESS",
+    "multiplier": "初阶套餐全节点 1x 计费（其他档位未列倍率表）"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "初阶网络·基础视界",
+      "trafficGB": 125,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 25,
+        "quarter": 71.25,
+        "half": 135,
+        "year": 255
+      },
+      "note": null,
+      "raw": "125 GB/月，月付 ¥25｜季付 ¥71.25｜半年付 ¥135｜年付 ¥255"
+    },
+    {
+      "category": "periodic",
+      "name": "中阶加速·极清多线",
+      "trafficGB": 350,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 60,
+        "quarter": 171,
+        "half": 324,
+        "year": 612
+      },
+      "note": null,
+      "raw": "350 GB/月，月付 ¥60｜季付 ¥171｜半年付 ¥324｜年付 ¥612"
+    },
+    {
+      "category": "periodic",
+      "name": "高阶专线·全球智联",
+      "trafficGB": 750,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 110,
+        "quarter": 313.5,
+        "half": 594,
+        "year": 1122
+      },
+      "note": null,
+      "raw": "750 GB/月，月付 ¥110｜季付 ¥313.5｜半年付 ¥594｜年付 ¥1122"
+    },
+    {
+      "category": "periodic",
+      "name": "顶阶商业·全球骨干",
+      "trafficGB": 1600,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 190,
+        "quarter": 541.5,
+        "half": 1026,
+        "year": 1938
+      },
+      "note": null,
+      "raw": "1600 GB/月，月付 ¥190｜季付 ¥541.5｜半年付 ¥1026｜年付 ¥1938"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "天梯随行·年度保活方案",
+      "trafficGB": 60,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 89
+      },
+      "note": null,
+      "raw": "60 GB/月，¥89/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "永不限时轻量包",
+      "trafficGB": 120,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 169
+      },
+      "note": null,
+      "raw": "120 GB，¥169"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "永不限时标准包",
+      "trafficGB": 350,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 449
+      },
+      "note": null,
+      "raw": "350 GB，¥449"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "永不限时精英包",
+      "trafficGB": 700,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 849
+      },
+      "note": null,
+      "raw": "700 GB，¥849"
+    },
+    {
+      "category": "dedicated",
+      "name": "云端独享·私人定制专线",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 680
+      },
+      "note": "独享公网 IP、独立带宽，约 2–3 个工作日交付",
+      "raw": "500 GB/月，¥680/月（独享公网 IP、独立带宽，约 2–3 个工作日交付）"
+    }
+  ],
+  "longTermNotes": [
+    "季付 95 折、半年付 9 折、年付 85 折"
+  ],
+  "trafficRules": [
+    "所有周期套餐每月重置，未用完的流量不结转到下月",
+    "品牌资料写全程不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows、macOS、Android、iOS（官方自研客户端）",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "提供通用订阅，可用于 Clash、Clash Verge、Shadowrocket、sing-box 等",
+    "thirdPartyText": "支持；建议优先使用官方客户端",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "supported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "YouTube",
+      "Disney+",
+      "TikTok",
+      "Spotify"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Gemini"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": []
+  },
+  "coupon": {
+    "code": "tzy888",
+    "discount": null,
+    "applies": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": {
+    "channels": "在线客服、工单",
+    "hours": null,
+    "refund": "未见正式退款政策，以面板条款或客服书面答复为准",
+    "trial": "未见免费试用说明",
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

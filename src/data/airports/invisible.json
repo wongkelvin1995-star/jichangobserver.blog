@@ -1,0 +1,243 @@
+{
+  "id": "AO-008",
+  "order": 8,
+  "slug": "invisible",
+  "name": "隐形人",
+  "nameEn": "Invisible Network",
+  "founded": "2026 年",
+  "promoUrl": "https://varnexa.invisibleaff.com/#/?code=ZpUDThgK",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "大流量、多套餐的 IEPL 专线机场，入门月付 ¥24 含 144 GB，顶档每月 1600 GB",
+  "highlights": [
+    "全节点 IEPL 专线、1x 倍率、不限速，顶档 1600 GB 约 ¥0.12/GB"
+  ],
+  "audiences": [
+    "流量用得多的人",
+    "需要多个出口地区的人",
+    "需要独享带宽的人"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 60,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 20
+      },
+      {
+        "region": "台湾",
+        "count": 10
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      }
+    ],
+    "regionCountNote": "香港 20、台湾 10、日本 10、新加坡 10、美国 10（2026-11-10 站长客户端截图）",
+    "lineTypes": [
+      "全节点 IEPL 专线 + BGP 智能优化"
+    ],
+    "protocols": [
+      "VLESS",
+      "REALITY"
+    ],
+    "protocolText": "VLESS（配合 TLS / REALITY）",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "白银纪元",
+      "trafficGB": 144,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 24,
+        "quarter": 68.4,
+        "half": 129.6,
+        "year": 244.8
+      },
+      "note": null,
+      "raw": "144 GB/月，月付 ¥24｜季付 ¥68.4｜半年付 ¥129.6｜年付 ¥244.8"
+    },
+    {
+      "category": "periodic",
+      "name": "黄金序列",
+      "trafficGB": 360,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 48,
+        "quarter": 136.8,
+        "half": 259.2,
+        "year": 489.6
+      },
+      "note": null,
+      "raw": "360 GB/月，月付 ¥48｜季付 ¥136.8｜半年付 ¥259.2｜年付 ¥489.6"
+    },
+    {
+      "category": "periodic",
+      "name": "铂金至臻",
+      "trafficGB": 750,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 105,
+        "quarter": 299.25,
+        "half": 567,
+        "year": 1071
+      },
+      "note": null,
+      "raw": "750 GB/月，月付 ¥105｜季付 ¥299.25｜半年付 ¥567｜年付 ¥1071"
+    },
+    {
+      "category": "periodic",
+      "name": "钻石穹顶",
+      "trafficGB": 1600,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 185,
+        "quarter": 527.25,
+        "half": 999,
+        "year": 1887
+      },
+      "note": null,
+      "raw": "1600 GB/月，月付 ¥185｜季付 ¥527.25｜半年付 ¥999｜年付 ¥1887"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "星耀风暴",
+      "trafficGB": 80,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 109
+      },
+      "note": "每 30 天刷新",
+      "raw": "80 GB/月，¥109/年（每 30 天刷新）"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "小流量包",
+      "trafficGB": 160,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 229
+      },
+      "note": "限 1 台设备",
+      "raw": "160 GB，¥229（限 1 台设备）"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "标准流量包",
+      "trafficGB": 420,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 549
+      },
+      "note": "限 2 台设备",
+      "raw": "420 GB，¥549（限 2 台设备）"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "精英流量包",
+      "trafficGB": 1000,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 1199
+      },
+      "note": "限 3 台设备",
+      "raw": "1000 GB，¥1199（限 3 台设备）"
+    },
+    {
+      "category": "dedicated",
+      "name": "王者定制版（独享带宽）",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 680
+      },
+      "note": null,
+      "raw": "500 GB/月，¥680/月"
+    }
+  ],
+  "longTermNotes": [
+    "季付 95 折、半年付 9 折、年付 85 折"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "周期套餐不限设备；一次性流量包限 1 / 2 / 3 台",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "Linux"
+    ],
+    "platformText": "Windows、macOS、Linux、iOS、Android",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "discouraged",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "Prime Video",
+      "BBC",
+      "Abema",
+      "TVer"
+    ],
+    "ai": [
+      "ChatGPT",
+      "GitHub Copilot",
+      "Hugging Face"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": [
+      "站长实测（2026-11-10，香港03）：IPCheck.ing 连通性测试 23 项服务全部可用，含 ChatGPT、Claude、Gemini、Perplexity、YouTube、TikTok、Spotify 等"
+    ]
+  },
+  "coupon": {
+    "code": "yxr888",
+    "discount": null,
+    "applies": null,
+    "excludes": null,
+    "limit": null
+  },
+  "support": {
+    "channels": "24 小时客服专线",
+    "hours": null,
+    "refund": "支持不满意退款，适用范围以条款为准",
+    "trial": "无免费试用",
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

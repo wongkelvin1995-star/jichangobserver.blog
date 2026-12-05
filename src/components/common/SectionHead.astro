@@ -1,0 +1,10 @@
+---
+interface Props { title: string; no?: string; desc?: string; href?: string; linkText?: string; id?: string }
+const { title, no, desc, href, linkText, id } = Astro.props;
+---
+<div class="sec-head">
+  {no && <span class="no">{no}</span>}
+  <h2 id={id}>{title}</h2>
+  {desc && <p>{desc}</p>}
+  {href && <p><a href={href}>{linkText ?? '查看全部'} →</a></p>}
+</div>

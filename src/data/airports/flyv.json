@@ -1,0 +1,210 @@
+{
+  "id": "AO-006",
+  "order": 6,
+  "slug": "flyv",
+  "name": "FLYV（飞V）",
+  "nameEn": "FlyV",
+  "founded": null,
+  "promoUrl": "https://varnexa.flyvaff.com/#/?code=l8EXSlJz",
+  "officialSite": "https://flyv.site",
+  "aliases": [],
+  "positioning": "主打专线线路和官方客户端，登录即用，不对外发放订阅链接，保护用户隐私和线路稳定",
+  "highlights": [],
+  "audiences": [],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 60,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60个节点",
+    "regionCounts": [],
+    "regionCountNote": null,
+    "lineTypes": [
+      "香港：IEPL 专线 x20节点",
+      "台湾：IEPL 专线 x10节点",
+      "日本：IPLC / IEPL 专线 x10节点",
+      "新加坡：IPLC / IEPL 专线 x10节点",
+      "美国：BGP 直连优化 x10节点"
+    ],
+    "protocols": [
+      "Shadowsocks"
+    ],
+    "protocolText": "Shadowsocks",
+    "multiplier": "常规会员套餐全节点统一 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "入门方案",
+      "trafficGB": 150,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 25
+      },
+      "note": null,
+      "raw": "150 GB/月，¥25/月"
+    },
+    {
+      "category": "periodic",
+      "name": "进阶方案",
+      "trafficGB": 380,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 50
+      },
+      "note": null,
+      "raw": "380 GB/月，¥50/月"
+    },
+    {
+      "category": "periodic",
+      "name": "高端方案",
+      "trafficGB": 800,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 110
+      },
+      "note": null,
+      "raw": "800 GB/月，¥110/月"
+    },
+    {
+      "category": "periodic",
+      "name": "商业方案",
+      "trafficGB": 1800,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 190
+      },
+      "note": null,
+      "raw": "1.8 TB/月，¥190/月"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "年付标准轻量版",
+      "trafficGB": 65,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 99
+      },
+      "note": null,
+      "raw": "65 GB/月，¥99/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "单次轻量版 · 小流量包",
+      "trafficGB": 130,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 189
+      },
+      "note": null,
+      "raw": "130 GB，¥189"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "单次轻量版 · 标准流量包",
+      "trafficGB": 380,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 479
+      },
+      "note": null,
+      "raw": "380 GB，¥479"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "单次轻量版 · 精英流量包",
+      "trafficGB": 600,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 799
+      },
+      "note": null,
+      "raw": "600 GB，¥799"
+    },
+    {
+      "category": "dedicated",
+      "name": "原生 IP · 独享黄金专线",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 680
+      },
+      "note": "适合 TikTok、跨境电商",
+      "raw": "500 GB/月，¥680/月（适合 TikTok、跨境电商）"
+    }
+  ],
+  "longTermNotes": [
+    "四档周期套餐均提供季付、半年付、年付、二年付、三年付",
+    "季付约为月付总价的 95%",
+    "半年付约为月付总价的 90%",
+    "年付约为月付总价的 85%"
+  ],
+  "trafficRules": [
+    "周期套餐流量每月重置，未用完的流量不结转到下月",
+    "月内流量用完，可购买同档重置包，价格等于该套餐月付价"
+  ],
+  "clients": {
+    "devices": "常规周期套餐不限同时在线设备数，所有设备共享同一套餐流量",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS"
+    ],
+    "platformText": "Windows、macOS、Android、iOS",
+    "usage": "官方客户端，用飞V 账号登录即可连接，分流规则已内置",
+    "subscription": "不对外发放，防止订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "不支持导入 Clash、小火箭等",
+    "note": null,
+    "download": "仅限官网用户中心；网上出售的「飞V 订阅链接」或网盘分发的「飞V 客户端」均非官方渠道",
+    "other": "请先咨询客服"
+  },
+  "thirdParty": "unsupported",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Disney+",
+      "YouTube Premium",
+      "Prime Video",
+      "Abema",
+      "TVer"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude",
+      "Midjourney",
+      "GitHub Copilot"
+    ],
+    "crossBorder": null,
+    "ipNote": "使用原生 IP",
+    "checks": [
+      "站长实测（2026-11-10，新加坡节点）：IPCheck.ing 连通性测试 23 项服务全部可用，含 ChatGPT、Claude、Gemini、Perplexity、YouTube、TikTok、Spotify 等"
+    ]
+  },
+  "coupon": {
+    "code": "fly20",
+    "discount": "8 折（例如入门方案月付折后约 ¥20）",
+    "applies": "入门、进阶、高端、商业四档周期套餐（含长周期）",
+    "excludes": "年付标准轻量版、不限时流量包、独享黄金专线",
+    "limit": "新用户首单专享，每个账号限用一次"
+  },
+  "support": {
+    "channels": "官网用户中心工单；客服不会私下索要账号凭证",
+    "hours": null,
+    "refund": null,
+    "trial": null,
+    "payment": null,
+    "antiFraud": "宣称「¥9.9/月」「1 折码」「全场免费」的都不是官方；官方入门价为 ¥25/月，正规优惠码只有 fly20"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

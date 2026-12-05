@@ -1,0 +1,387 @@
+{
+  "id": "lingdong-latency-2000",
+  "brand": "lingdong",
+  "kind": "latency-broadband",
+  "source": "station",
+  "tool": "灵动云官方客户端节点延迟截图（站长提供）",
+  "location": "中国（未注明具体省市、运营商与带宽）",
+  "device": null,
+  "date": "2026-11-29",
+  "dateFrom": "2026-11-29",
+  "dateTo": "2026-11-29",
+  "timeFrom": "20:00",
+  "timeTo": "21:00",
+  "protocol": null,
+  "summary": {
+    "nodes": 60,
+    "responded": 60,
+    "timeout": 0,
+    "avg": 41.8,
+    "min": 10,
+    "max": 103
+  },
+  "regions": [
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 11.7,
+      "min": 10,
+      "max": 18
+    },
+    {
+      "region": "香港",
+      "nodes": 20,
+      "responded": 20,
+      "avg": 27.1,
+      "min": 26,
+      "max": 29
+    },
+    {
+      "region": "台湾",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 36.6,
+      "min": 34,
+      "max": 39
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 48.8,
+      "min": 46,
+      "max": 52
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "responded": 10,
+      "avg": 99.5,
+      "min": 96,
+      "max": 103
+    }
+  ],
+  "nodes": [
+    {
+      "name": "新加坡1",
+      "region": "新加坡",
+      "ms": 11
+    },
+    {
+      "name": "新加坡2",
+      "region": "新加坡",
+      "ms": 11
+    },
+    {
+      "name": "新加坡3",
+      "region": "新加坡",
+      "ms": 11
+    },
+    {
+      "name": "新加坡4",
+      "region": "新加坡",
+      "ms": 10
+    },
+    {
+      "name": "新加坡5",
+      "region": "新加坡",
+      "ms": 11
+    },
+    {
+      "name": "新加坡6",
+      "region": "新加坡",
+      "ms": 11
+    },
+    {
+      "name": "新加坡7",
+      "region": "新加坡",
+      "ms": 11
+    },
+    {
+      "name": "新加坡8",
+      "region": "新加坡",
+      "ms": 12
+    },
+    {
+      "name": "新加坡9",
+      "region": "新加坡",
+      "ms": 11
+    },
+    {
+      "name": "新加坡10",
+      "region": "新加坡",
+      "ms": 18
+    },
+    {
+      "name": "香港1",
+      "region": "香港",
+      "ms": 26
+    },
+    {
+      "name": "香港2",
+      "region": "香港",
+      "ms": 26
+    },
+    {
+      "name": "香港3",
+      "region": "香港",
+      "ms": 27
+    },
+    {
+      "name": "香港4",
+      "region": "香港",
+      "ms": 26
+    },
+    {
+      "name": "香港5",
+      "region": "香港",
+      "ms": 27
+    },
+    {
+      "name": "香港6",
+      "region": "香港",
+      "ms": 29
+    },
+    {
+      "name": "香港7",
+      "region": "香港",
+      "ms": 27
+    },
+    {
+      "name": "香港8",
+      "region": "香港",
+      "ms": 28
+    },
+    {
+      "name": "香港9",
+      "region": "香港",
+      "ms": 26
+    },
+    {
+      "name": "香港10",
+      "region": "香港",
+      "ms": 27
+    },
+    {
+      "name": "香港11",
+      "region": "香港",
+      "ms": 26
+    },
+    {
+      "name": "香港12",
+      "region": "香港",
+      "ms": 29
+    },
+    {
+      "name": "香港13",
+      "region": "香港",
+      "ms": 27
+    },
+    {
+      "name": "香港14",
+      "region": "香港",
+      "ms": 27
+    },
+    {
+      "name": "香港15",
+      "region": "香港",
+      "ms": 27
+    },
+    {
+      "name": "香港16",
+      "region": "香港",
+      "ms": 27
+    },
+    {
+      "name": "香港17",
+      "region": "香港",
+      "ms": 28
+    },
+    {
+      "name": "香港18",
+      "region": "香港",
+      "ms": 28
+    },
+    {
+      "name": "香港19",
+      "region": "香港",
+      "ms": 28
+    },
+    {
+      "name": "香港20",
+      "region": "香港",
+      "ms": 26
+    },
+    {
+      "name": "台湾1",
+      "region": "台湾",
+      "ms": 34
+    },
+    {
+      "name": "台湾2",
+      "region": "台湾",
+      "ms": 38
+    },
+    {
+      "name": "台湾3",
+      "region": "台湾",
+      "ms": 35
+    },
+    {
+      "name": "台湾4",
+      "region": "台湾",
+      "ms": 34
+    },
+    {
+      "name": "台湾5",
+      "region": "台湾",
+      "ms": 39
+    },
+    {
+      "name": "台湾6",
+      "region": "台湾",
+      "ms": 35
+    },
+    {
+      "name": "台湾7",
+      "region": "台湾",
+      "ms": 37
+    },
+    {
+      "name": "台湾8",
+      "region": "台湾",
+      "ms": 38
+    },
+    {
+      "name": "台湾9",
+      "region": "台湾",
+      "ms": 37
+    },
+    {
+      "name": "台湾10",
+      "region": "台湾",
+      "ms": 39
+    },
+    {
+      "name": "日本1",
+      "region": "日本",
+      "ms": 51
+    },
+    {
+      "name": "日本2",
+      "region": "日本",
+      "ms": 46
+    },
+    {
+      "name": "日本3",
+      "region": "日本",
+      "ms": 48
+    },
+    {
+      "name": "日本4",
+      "region": "日本",
+      "ms": 47
+    },
+    {
+      "name": "日本5",
+      "region": "日本",
+      "ms": 51
+    },
+    {
+      "name": "日本6",
+      "region": "日本",
+      "ms": 52
+    },
+    {
+      "name": "日本7",
+      "region": "日本",
+      "ms": 49
+    },
+    {
+      "name": "日本8",
+      "region": "日本",
+      "ms": 47
+    },
+    {
+      "name": "日本9",
+      "region": "日本",
+      "ms": 46
+    },
+    {
+      "name": "日本10",
+      "region": "日本",
+      "ms": 51
+    },
+    {
+      "name": "美国1",
+      "region": "美国",
+      "ms": 100
+    },
+    {
+      "name": "美国2",
+      "region": "美国",
+      "ms": 98
+    },
+    {
+      "name": "美国3",
+      "region": "美国",
+      "ms": 100
+    },
+    {
+      "name": "美国4",
+      "region": "美国",
+      "ms": 101
+    },
+    {
+      "name": "美国5",
+      "region": "美国",
+      "ms": 98
+    },
+    {
+      "name": "美国6",
+      "region": "美国",
+      "ms": 100
+    },
+    {
+      "name": "美国7",
+      "region": "美国",
+      "ms": 103
+    },
+    {
+      "name": "美国8",
+      "region": "美国",
+      "ms": 100
+    },
+    {
+      "name": "美国9",
+      "region": "美国",
+      "ms": 96
+    },
+    {
+      "name": "美国10",
+      "region": "美国",
+      "ms": 99
+    }
+  ],
+  "timeouts": [],
+  "auxiliary": null,
+  "notes": [
+    "数据为客户端节点延迟（ms）。平均值只统计有读数的节点；延迟不等于下载速度，也不代表长期在线率。",
+    "已去除重复截图、自动选择、故障转移和 DIRECT。测试方法与环境未经独立核实。",
+    "部分读数低于从中国到该地区的物理往返时延下限，说明客户端显示值并非端到端跨境往返时延。"
+  ],
+  "title": "灵动云 节点延迟记录（北京时间 20:00–21:00）",
+  "images": {
+    "full": {
+      "src": "/images/benchmarks/lingdong-latency-2000-1600.webp",
+      "width": 1600,
+      "height": 1707
+    },
+    "small": {
+      "src": "/images/benchmarks/lingdong-latency-2000-720.webp",
+      "width": 720,
+      "height": 768
+    }
+  }
+}

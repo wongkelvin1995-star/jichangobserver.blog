@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../common/PageHead.astro';
+import type { Category } from '../../lib/categories';
+import { getAirports, getReviews, getBenchmarks } from '../../lib/data';
+import { entryMonthly, yuan } from '../../lib/pricing';
+import { THIRD_PARTY_LABEL } from '../../lib/site';
+interface Props { c: Category }
+const { c } = Astro.props;
+const airports = await getAirports();
+const reviewed = new Set((await getReviews()).map((r) => r.data.brand));
+const bench = await getBenchmarks();
+const list = c.select(airports);
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1, itemListElement: list.map((a, i) => ({ '@type': 'ListItem', position: i + 1, name: a.name, url: new URL(`/brands/${a.slug}/`, Astro.site).href })) }];
+---
+<Base title={c.title} description={c.description} searchType="测评报告" jsonld={jsonld} crumbs={[{ name: '机场测评', href: '/reviews/' }, { name: c.h1, href: `/reviews/${c.slug}/` }]}>
+  <PageHead kicker="专题测评" title={c.h1} lede={c.description} />
+  <div class="wrap section">
+    <div class="note"><p><strong>筛选规则：</strong>{c.rule}</p><p><strong>不能得出的结论：</strong>{c.caveat}</p></div>
+    <div class="tablebox"><table class="rtable">
+      <caption>符合条件 {list.length} 家。灵动云与本站存在品牌运营关系。</caption>
+      <thead><tr><th scope="col">品牌</th><th scope="col">{c.metricLabel}</th><th scope="col">入门月付</th><th scope="col">第三方客户端</th><th scope="col">实测记录</th></tr></thead>
+      <tbody>{list.map((a) => { const p = entryMonthly(a); const n = bench.filter((b) => b.brand === a.slug); return (
+        <tr><th scope="row" data-label="品牌"><a href={reviewed.has(a.slug) ? `/reviews/${a.slug}/` : `/brands/${a.slug}/`}>{a.name}</a></th><td data-label={c.metricLabel}>{c.metric(a)}</td><td data-label="入门月付">{p ? yuan(p.prices.month!) : '—'}</td><td data-label="第三方">{THIRD_PARTY_LABEL[a.thirdParty]}</td><td data-label="记录">{n.length ? `${n.length} 条` : '无'}</td></tr>); })}</tbody>
+    </table></div>
+    {c.slug === 'stability' && (
+      <div class="tablebox" style="margin-top:24px"><table class="rtable"><caption>现有节点延迟样本的响应情况</caption><thead><tr><th scope="col">时段</th><th scope="col">品牌</th><th scope="col">有读数 / 节点</th><th scope="col">超时节点</th></tr></thead>
+        <tbody>{bench.filter((b) => b.kind === 'latency-broadband').sort((x, y) => x.timeFrom!.localeCompare(y.timeFrom!)).map((b) => <tr><th scope="row" data-label="时段">{b.timeFrom}–{b.timeTo}</th><td data-label="品牌"><a href={`/benchmarks/${b.id}/`}>{airports.find((a) => a.slug === b.brand)!.name}</a></td><td data-label="节点">{b.summary!.responded} / {b.summary!.nodes}</td><td data-label="超时">{b.timeouts?.join('、') || '无'}</td></tr>)}</tbody></table></div>
+    )}
+    <p style="margin-top:22px">相关阅读：<a href="/methodology/">机场测评标准</a> · <a href="/articles/changqi-wendingxing/">如何判断长期稳定性</a> · <a href="/risk/">消费风险研究</a></p>
+  </div>
+</Base>

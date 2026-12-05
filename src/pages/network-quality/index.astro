@@ -1,0 +1,25 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import Bars from '../../components/charts/Bars.astro';
+import { getAirports, getBenchmarks } from '../../lib/data';
+const airports = await getAirports();
+const bench = await getBenchmarks();
+const name = (s: string) => airports.find((a) => a.slug === s)!.name;
+const ip = bench.filter((b) => b.id.includes('ipcheck'));
+const value = (id: string, k: string) => Number(ip.find((b) => b.id === id)!.metrics!.find(([x]) => x === k)![1].match(/[\d.]+/)![0]);
+---
+<Base title="机场网络质量分析：下载、上传、延迟与抖动 | 机场观察" description="基于现有单节点实测与节点延迟记录分析机场网络质量指标，对照下载、上传、延迟、抖动读数，说明当前证据能与不能支持的结论。" searchType="网络质量" crumbs={[{ name: '网络质量分析', href: '/network-quality/' }]}>
+  <PageHead kicker="Network Quality" title="机场网络质量分析" lede="四条同日单节点记录可以展示指标之间并不同步，但节点、测速服务器各不相同，不能当作品牌对比。" />
+  <div class="wrap section grid12">
+    <div class="c6"><SectionHead title="单节点下载读数（2026-11-10）" /><Bars label="下载速度" items={ip.map((b) => ({ label: name(b.brand), value: value(b.id, '下载'), display: `${value(b.id, '下载')}` }))} caption="单位 Mbps。节点地区与测速服务器不同，仅作记录展示。" /></div>
+    <div class="c6"><SectionHead title="单节点上传读数（2026-11-10）" /><Bars label="上传速度" items={ip.map((b) => ({ label: name(b.brand), value: value(b.id, '上传'), display: `${value(b.id, '上传')}` }))} caption="单位 Mbps。灵动云与浪网记录的上传明显低于同次下载。" /></div>
+  </div>
+  <section class="section tint"><div class="wrap">
+    <SectionHead title="记录明细" />
+    <ul class="index-list">{bench.filter((b) => b.kind === 'station-speed').map((b, i) => <li><span class="n">{i + 1}</span><div><a href={`/benchmarks/${b.id}/`}>{b.title}</a><p>{b.tool} · {b.node}</p></div></li>)}</ul>
+    <div class="note"><p>尚缺：统一测试环境、多日期重复、丢包率、长时间连接记录。高峰与非高峰对比图、历史趋势图在取得同品牌同方法的两组以上样本前不生成。</p></div>
+    <p><a href="/articles/yanchi-di-buyiding-hao/">为什么低延迟不代表质量好</a> · <a href="/articles/doudong-diubao/">抖动与丢包</a> · <a href="/tools/latency/">节点延迟分析工具</a></p>
+  </div></section>
+</Base>

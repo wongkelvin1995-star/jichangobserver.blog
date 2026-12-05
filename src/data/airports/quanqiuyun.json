@@ -1,0 +1,239 @@
+{
+  "id": "AO-012",
+  "order": 12,
+  "slug": "quanqiuyun",
+  "name": "全球云",
+  "nameEn": null,
+  "founded": "2026 年",
+  "promoUrl": "https://n3oplhjnm.quanqiugttt1.club/#/?code=DY5IJGU0",
+  "officialSite": null,
+  "aliases": [],
+  "positioning": "大流量机场，入门月付 ¥20 含 120 GB，顶档每月 1500 GB",
+  "highlights": [
+    "全节点 1x、不限速、不限设备，长周期最低三年付 6 折，可选独享私人专线"
+  ],
+  "audiences": [
+    "流量需求大的人",
+    "需要独享 IP 的人",
+    "多设备用户"
+  ],
+  "network": {
+    "regions": [
+      "香港",
+      "台湾",
+      "日本",
+      "新加坡",
+      "美国"
+    ],
+    "nodeCount": 60,
+    "nodeCountApprox": false,
+    "nodeText": "香港、台湾、日本、新加坡、美国，共 5 个地区，60 个节点",
+    "regionCounts": [
+      {
+        "region": "香港",
+        "count": 20
+      },
+      {
+        "region": "台湾",
+        "count": 10
+      },
+      {
+        "region": "日本",
+        "count": 10
+      },
+      {
+        "region": "新加坡",
+        "count": 10
+      },
+      {
+        "region": "美国",
+        "count": 10
+      }
+    ],
+    "regionCountNote": "香港 20、台湾 10、日本 10、新加坡 10、美国 10（其他地区需联系客服增加）",
+    "lineTypes": [
+      "BGP 智能优化 + 专线出口；轻量版为 IPLC 专线"
+    ],
+    "protocols": [
+      "Shadowsocks",
+      "VLESS"
+    ],
+    "protocolText": "VLESS、Shadowsocks",
+    "multiplier": "全节点 1x 倍率"
+  },
+  "plans": [
+    {
+      "category": "periodic",
+      "name": "入门方案",
+      "trafficGB": 120,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 20,
+        "quarter": 54,
+        "half": 102,
+        "year": 192
+      },
+      "note": null,
+      "raw": "120 GB/月，月付 ¥20｜季付 ¥54｜半年付 ¥102｜年付 ¥192"
+    },
+    {
+      "category": "periodic",
+      "name": "进阶方案",
+      "trafficGB": 300,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 40,
+        "quarter": 108,
+        "half": 204,
+        "year": 384
+      },
+      "note": null,
+      "raw": "300 GB/月，月付 ¥40｜季付 ¥108｜半年付 ¥204｜年付 ¥384"
+    },
+    {
+      "category": "periodic",
+      "name": "高端方案",
+      "trafficGB": 700,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 100,
+        "quarter": 270,
+        "half": 510,
+        "year": 960
+      },
+      "note": null,
+      "raw": "700 GB/月，月付 ¥100｜季付 ¥270｜半年付 ¥510｜年付 ¥960"
+    },
+    {
+      "category": "periodic",
+      "name": "商业方案",
+      "trafficGB": 1500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 180,
+        "quarter": 486,
+        "half": 918,
+        "year": 1728
+      },
+      "note": null,
+      "raw": "1500 GB/月，月付 ¥180｜季付 ¥486｜半年付 ¥918｜年付 ¥1728"
+    },
+    {
+      "category": "yearly-mini",
+      "name": "轻量版（全 IPLC 专线）",
+      "trafficGB": 59,
+      "trafficPeriod": "month",
+      "prices": {
+        "year": 99
+      },
+      "note": null,
+      "raw": "59 GB/月，¥99/年"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "不限时轻量包",
+      "trafficGB": 100,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 100
+      },
+      "note": null,
+      "raw": "100 GB，¥100"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "不限时标准包",
+      "trafficGB": 400,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 360
+      },
+      "note": null,
+      "raw": "400 GB，¥360"
+    },
+    {
+      "category": "traffic-pack",
+      "name": "不限时大容量包",
+      "trafficGB": 800,
+      "trafficPeriod": "total",
+      "prices": {
+        "once": 700
+      },
+      "note": null,
+      "raw": "800 GB，¥700"
+    },
+    {
+      "category": "dedicated",
+      "name": "独享私人专线节点",
+      "trafficGB": 500,
+      "trafficPeriod": "month",
+      "prices": {
+        "month": 680
+      },
+      "note": "独立带宽、独立公网 IP，约 2–3 个工作日交付",
+      "raw": "500 GB/月，¥680/月（独立带宽、独立公网 IP，约 2–3 个工作日交付）"
+    }
+  ],
+  "longTermNotes": [
+    "季付 9 折、半年付 85 折、年付 8 折、两年付 7 折、三年付 6 折"
+  ],
+  "trafficRules": [
+    "未用完的流量不结转到下月",
+    "所有套餐不限速"
+  ],
+  "clients": {
+    "devices": "不限同时在线设备数",
+    "platforms": [
+      "Windows",
+      "macOS",
+      "Android",
+      "iOS",
+      "路由器"
+    ],
+    "platformText": "Windows、macOS、iOS、Android、路由器",
+    "usage": "官方客户端，账号登录即可连接",
+    "subscription": "不推荐使用，避免订阅外泄被他人盗用导致节点拥挤",
+    "thirdPartyText": "官方不推荐导入 Clash、小火箭等",
+    "note": "官网客户端由官方统一发布和更新，同样可以安全使用",
+    "download": "仅限官网；网上出售的订阅链接或网盘分发的客户端均非官方渠道",
+    "other": null
+  },
+  "thirdParty": "discouraged",
+  "media": {
+    "streaming": [
+      "Netflix",
+      "Hulu",
+      "HBO",
+      "Disney+",
+      "DAZN"
+    ],
+    "ai": [
+      "ChatGPT",
+      "Claude"
+    ],
+    "crossBorder": null,
+    "ipNote": null,
+    "checks": []
+  },
+  "coupon": {
+    "code": "qq88",
+    "discount": "8 折",
+    "applies": null,
+    "excludes": "独享私人专线节点",
+    "limit": null
+  },
+  "support": {
+    "channels": "工单、Telegram",
+    "hours": "7×24 小时",
+    "refund": "以客服答复为准",
+    "trial": null,
+    "payment": "支付宝、微信、USDT",
+    "antiFraud": "只通过官网注册购买，价格与优惠以结算页为准"
+  },
+  "source": {
+    "type": "station",
+    "label": "站长提供的品牌资料",
+    "file": "推荐机场资料库_19家_2026-12-03.md",
+    "verifiedAt": "2026-12-03"
+  }
+}

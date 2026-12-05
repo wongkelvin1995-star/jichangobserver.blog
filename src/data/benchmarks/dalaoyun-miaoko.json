@@ -1,0 +1,54 @@
+{
+  "id": "dalaoyun-miaoko",
+  "brand": "dalaoyun",
+  "kind": "brand-speedtest",
+  "source": "brand",
+  "title": "大佬云 品牌方测速记录（MiaoKo，2026-09-23）",
+  "date": "2026-09-23",
+  "time": "15:13",
+  "tool": "MiaoKo 测速机器人（32 线程）",
+  "protocol": "VLESS",
+  "location": "珠海联通 9 Gbps 测试线路",
+  "totalNodes": 60,
+  "regions": [
+    {
+      "region": "香港",
+      "nodes": 20,
+      "speedMBps": 22,
+      "speedMbps": 179,
+      "tlsMs": 28
+    },
+    {
+      "region": "台湾",
+      "nodes": 10,
+      "speedMBps": 24,
+      "speedMbps": 190,
+      "tlsMs": 66
+    },
+    {
+      "region": "日本",
+      "nodes": 10,
+      "speedMBps": 13,
+      "speedMbps": 103,
+      "tlsMs": 76
+    },
+    {
+      "region": "新加坡",
+      "nodes": 10,
+      "speedMBps": 23,
+      "speedMbps": 181,
+      "tlsMs": 69
+    },
+    {
+      "region": "美国",
+      "nodes": 10,
+      "speedMBps": 22,
+      "speedMbps": 178,
+      "tlsMs": 181
+    }
+  ],
+  "anomalies": "日本 05、06、09 三个节点没有延迟读数，速度为 0",
+  "notes": [
+    "1 MB/s ＝ 8 Mbps；测试线路带宽远高于一般家庭宽带，读数反映节点带宽上限，不代表日常使用速度"
+  ]
+}

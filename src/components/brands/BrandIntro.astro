@@ -1,0 +1,13 @@
+---
+// 品牌介绍正文（构建时静态输出）。段落内仅支持站内链接写法 [文字](/path/)。
+import intros from '../../data/brand-intros.json';
+interface Props { slug: string }
+const paragraphs = (intros as Record<string, string[]>)[Astro.props.slug] ?? [];
+const parts = (text: string) => text.split(/(\[[^\]]+\]\(\/[^)]*\))/).filter(Boolean).map((s) => {
+  const m = s.match(/^\[([^\]]+)\]\((\/[^)]*)\)$/);
+  return m ? { text: m[1]!, href: m[2]! } : { text: s, href: null };
+});
+---
+<div class="intro">
+  {paragraphs.map((p) => <p>{parts(p).map((x) => (x.href ? <a href={x.href}>{x.text}</a> : x.text))}</p>)}
+</div>

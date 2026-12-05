@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import SectionHead from '../../components/common/SectionHead.astro';
+import Faq from '../../components/common/Faq.astro';
+import faq from '../../data/faq.json';
+const groups = [...new Set(faq.map((f) => f.g))];
+const jsonld = [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }];
+---
+<Base title="机场测评常见问题 40 问 | 机场观察" description="回答机场测评的 40 个常见问题：测评指标、延迟与速度、稳定性、专线、套餐单价、客户端与协议、退款售后以及本站数据与评分方法。" searchType="常见问题" jsonld={jsonld} crumbs={[{ name: '常见问题', href: '/faq/' }]}>
+  <PageHead kicker="FAQ" title="机场测评常见问题" lede={`${faq.length} 个问题，按主题分组。`} />
+  <div class="wrap section narrow">{groups.map((g) => <div style="margin-bottom:36px"><SectionHead title={g} /><Faq items={faq.filter((f) => f.g === g)} /></div>)}</div>
+</Base>

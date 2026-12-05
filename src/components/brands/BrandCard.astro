@@ -1,0 +1,28 @@
+---
+import type { Airport } from '../../types';
+import { entryMonthly, yuan } from '../../lib/pricing';
+import StatusMini from '../status/StatusMini.astro';
+import BrandIntro from './BrandIntro.astro';
+interface Props { a: Airport; reviewed?: boolean }
+const { a, reviewed } = Astro.props;
+const p = entryMonthly(a);
+// 有资料所列官网则直连官网，否则使用资料中的推广链接并明示
+const site = a.officialSite ?? a.promoUrl;
+const promo = !a.officialSite;
+---
+<li class="card">
+  <span class="fileno">档案 {a.id}{a.slug === 'lingdong' ? ' · 本站运营关系品牌' : ''}</span>
+  <h3><a href={`/brands/${a.slug}/`}>{a.name}</a></h3>
+  <p>{a.positioning}</p>
+  <BrandIntro slug={a.slug} />
+  <ul class="tags">
+    {a.network.protocols.map((x) => <li class="tag">{x}</li>)}
+    {a.network.nodeCount && <li class="tag">{a.network.nodeCount}{a.network.nodeCountApprox ? '+' : ''} 节点（资料）</li>}
+  </ul>
+  <StatusMini slug={a.slug} name={a.name} />
+  <div class="foot">
+    {p && <span>入门 {yuan(p.prices.month!)}/月 · {p.trafficGB} GB</span>}
+    {reviewed && <a href={`/reviews/${a.slug}/`}>测评报告 →</a>}
+    {site && <a class="sitelink" href={site} target="_blank" rel={promo ? 'sponsored nofollow noopener' : 'nofollow noopener'} aria-label={`官方网站入口${promo ? '（推广链接）' : ''}，新标签页打开`}>官方网站入口{promo ? '（推广链接）' : ''} →</a>}
+  </div>
+</li>

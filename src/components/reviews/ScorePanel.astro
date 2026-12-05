@@ -1,0 +1,25 @@
+---
+import type { Airport } from '../../types';
+import { dimensionScores, dimensions, compositeScore, transparencyItems, type DimensionKey } from '../../lib/scoring';
+interface Props { a: Airport }
+const { a } = Astro.props;
+const scores = dimensionScores(a);
+const total = compositeScore(scores);
+const missing = transparencyItems(a).filter((i) => !i.ok).map((i) => i.label);
+---
+<div class="tablebox">
+  <table class="rtable">
+    <caption>按<a href="/methodology/">评分规则 1.0</a>计算的可完成维度</caption>
+    <thead><tr><th scope="col">维度</th><th scope="col">权重</th><th scope="col">得分</th><th scope="col">依据</th></tr></thead>
+    <tbody>
+      {dimensions.map((d) => {
+        const v = scores[d.key as DimensionKey];
+        return (<tr><th scope="row" data-label="维度">{d.label}</th><td data-label="权重">{d.weight}</td><td data-label="得分">{v === null ? '数据不足' : v}</td><td data-label="依据">{d.evidence}</td></tr>);
+      })}
+    </tbody>
+  </table>
+</div>
+<div class="note">
+  <p>{total === null ? '综合评分：暂不发布。网络稳定性与网络性能尚未达到证据门槛，已完成维度不可相加视作总分。' : `综合评分：${total} / 100`}</p>
+  {missing.length > 0 && <p>透明度缺项：{missing.join('、')}（指现有资料未写明，不代表品牌没有相应政策）。</p>}
+</div>

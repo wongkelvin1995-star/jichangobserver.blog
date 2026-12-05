@@ -1,0 +1,21 @@
+---
+import { currentStatus, STALE_HOURS, type Sample } from '../../lib/status-core';
+interface Props { list: Sample[]; showTime?: boolean }
+const { list, showTime = true } = Astro.props;
+const s = currentStatus(list);
+const when = s.last ? `${s.last.time.slice(5, 10)} ${s.last.time.slice(11, 16)}` : null;
+---
+<span class="statusline" data-checked={s.last?.time} data-stale={STALE_HOURS}>
+  <span class:list={['badge', s.level]}>{s.label}</span>
+  {showTime && when && <span class="when">检测于 {when}</span>}
+</span>
+<script>
+  // 静态页面可能长时间未重新构建：记录过期时不再以当前状态呈现
+  document.querySelectorAll<HTMLElement>('.statusline[data-checked]').forEach((el) => {
+    const age = (Date.now() - Date.parse(el.dataset.checked!)) / 3600000;
+    if (age <= Number(el.dataset.stale)) return;
+    const badge = el.querySelector('.badge')!;
+    badge.className = 'badge nodata';
+    badge.textContent = '记录已过期，当前状态未知';
+  });
+</script>

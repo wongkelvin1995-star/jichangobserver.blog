@@ -1,0 +1,12 @@
+---
+import { render } from 'astro:content';
+import Doc from '../../layouts/Doc.astro';
+import { getReports } from '../../lib/data';
+import { linkTitles } from '../../lib/titles';
+export async function getStaticPaths() {
+  return (await getReports()).map((e) => ({ params: { slug: e.id }, props: { e } }));
+}
+const { e } = Astro.props;
+const { Content, headings } = await render(e);
+---
+<Doc data={e.data} kicker={`${e.data.type} · 数据周期 ${e.data.period} · 版本 ${e.data.version}`} parent={{ name: '研究报告', href: '/reports/' }} headings={headings} titles={await linkTitles()} searchType="研究报告"><Content /></Doc>

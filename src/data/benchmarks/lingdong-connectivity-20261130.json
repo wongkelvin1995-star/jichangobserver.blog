@@ -1,0 +1,22 @@
+{
+  "source": "brand",
+  "kind": "brand-connectivity",
+  "regions": [],
+  "notes": [
+    "只代表当次检测能否连通，不等于能使用付费功能。"
+  ],
+  "id": "lingdong-connectivity-20261130",
+  "brand": "lingdong",
+  "date": "2026-11-30",
+  "time": "10:40",
+  "tool": "连通性检测（品牌方提供）",
+  "location": "新加坡出口",
+  "node": "未注明",
+  "metrics": [
+    [
+      "可连通",
+      "17/17 项：Google、YouTube、GitHub、Cloudflare、Claude、ChatGPT、WeChat、Spotify、TikTok、Twitch、Apple TV+、Apple Music、YouTube Music、Gemini、Hugging Face、Meta AI、Perplexity"
+    ]
+  ],
+  "title": "灵动云 品牌方连通性检测（2026-11-30 10:40）"
+}

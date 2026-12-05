@@ -1,0 +1,12 @@
+---
+import { strip, CELL_LABEL, type Sample } from '../../lib/status-core';
+import { today } from '../../lib/status';
+interface Props { list: Sample[]; compact?: boolean; name: string }
+const { list, compact = false, name } = Astro.props;
+const cells = strip(list, today);
+const count = (s: string) => cells.filter((c) => c.state === s).length;
+---
+<span class:list={['daystrip', { compact }]} role="img" aria-label={`${name}近 30 天记录：未见异常 ${count('ok')} 天，出现过异常 ${count('issue')} 天，缺测 ${count('missing')} 天，尚未开始 ${count('none')} 天`}>
+  <span class="cells" aria-hidden="true">{cells.map((c) => <i class={c.state} title={`${c.date} ${CELL_LABEL[c.state]}${c.checks ? `（检测 ${c.checks} 次，异常 ${c.failed} 次）` : ''}`} />)}</span>
+  {!compact && <span class="ends" aria-hidden="true"><span>{cells[0]!.date.slice(5)}</span><span>{cells.at(-1)!.date.slice(5)}</span></span>}
+</span>

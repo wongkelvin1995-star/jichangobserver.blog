@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+---
+<Base title="站内搜索 | 机场观察" description="搜索机场观察的品牌档案、测评报告、实测记录、研究文章、套餐名称、网络协议、客户端、节点地区、消费风险与常见问题。" noindex crumbs={[{ name: '站内搜索', href: '/search/' }]}>
+  <PageHead kicker="Search" title="站内研究资料搜索" lede="支持品牌中英文名、套餐名、协议、客户端、节点地区与风险主题。左侧可按资料类型筛选。" />
+  <div class="wrap section">
+    <div id="search"></div>
+    <p id="search-error" hidden>搜索索引在构建后生成。开发模式下请先执行 npm run build，再用 npm run preview 查看。</p>
+    <noscript><p>搜索需要启用 JavaScript。也可以从<a href="/brands/">品牌档案</a>与<a href="/articles/">文章目录</a>浏览。</p></noscript>
+  </div>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <script is:inline>
+    (() => {
+      const s = document.createElement('script');
+      s.src = '/pagefind/pagefind-ui.js';
+      s.onerror = () => { document.getElementById('search-error').hidden = false; };
+      s.onload = () => {
+        const ui = new window.PagefindUI({
+          element: '#search', showSubResults: true, showImages: false, openFilters: window.innerWidth >= 768 ? ['类型'] : [], resetStyles: false,
+          translations: { placeholder: '搜索品牌、套餐、协议、客户端、风险…', zero_results: '没有找到与“[SEARCH_TERM]”相关的内容', many_results: '找到 [COUNT] 条结果', one_result: '找到 1 条结果', filters_label: '筛选', load_more: '加载更多', clear_search: '清除', searching: '正在搜索…' },
+        });
+        const q = new URLSearchParams(location.search).get('q');
+        if (q) ui.triggerSearch(q);
+      };
+      document.head.appendChild(s);
+    })();
+  </script>
+</Base>

@@ -1,0 +1,48 @@
+---
+// 历史观察时间轴：静态输出全部记录，脚本只做筛选显示。
+import type { Airport, HistoryRecord } from '../../types';
+interface Props { records: HistoryRecord[]; airports: Airport[]; filter?: boolean }
+const { records, airports, filter = false } = Astro.props;
+const name = (slug: string) => airports.find((a) => a.slug === slug)?.name ?? slug;
+const sorted = [...records].sort((a, b) => b.date.localeCompare(a.date));
+const brands = [...new Set(sorted.map((r) => r.brand))];
+const types = [...new Set(sorted.map((r) => r.type))];
+---
+<div data-timeline>
+  {filter && (
+    <div class="filters">
+      <label class="field">品牌<select data-f="brand"><option value="">全部</option>{brands.map((b) => <option value={b}>{name(b)}</option>)}</select></label>
+      <label class="field">变化类型<select data-f="type"><option value="">全部</option>{types.map((t) => <option>{t}</option>)}</select></label>
+      <label class="field">起始月份<input type="month" data-f="from" /></label>
+    </div>
+  )}
+  <ol class="timeline">
+    {sorted.map((r) => (
+      <li data-brand={r.brand} data-type={r.type} data-date={r.date}>
+        <time datetime={r.date}>{r.date}{r.precision === 'month' ? '（精确到月）' : ''}</time> · <a href={`/brands/${r.brand}/`}>{name(r.brand)}</a> · <span class="tag">{r.type}</span> <span class="tag station">{r.status}</span>
+        <p><strong>变化前：</strong>{r.before ?? '资料未记录'}</p>
+        <p><strong>变化后：</strong>{r.after}</p>
+        <p><strong>影响分析（编辑）：</strong>{r.impact}</p>
+        <p style="color:var(--muted);font-size:13px">来源：{r.source}</p>
+      </li>
+    ))}
+  </ol>
+  <p data-empty hidden>没有符合条件的记录。</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-timeline]').forEach((root) => {
+    const apply = () => {
+      const val = (k: string) => root.querySelector<HTMLInputElement>(`[data-f="${k}"]`)?.value ?? '';
+      let shown = 0;
+      root.querySelectorAll<HTMLElement>('.timeline > li').forEach((li) => {
+        const ok = (!val('brand') || li.dataset.brand === val('brand')) && (!val('type') || li.dataset.type === val('type')) && (!val('from') || (li.dataset.date ?? '') >= val('from'));
+        li.hidden = !ok;
+        if (ok) shown++;
+      });
+      const empty = root.querySelector<HTMLElement>('[data-empty]');
+      if (empty) empty.hidden = shown > 0;
+    };
+    root.addEventListener('input', apply);
+    apply();
+  });
+</script>

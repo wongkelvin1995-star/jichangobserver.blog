@@ -1,0 +1,11 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/common/PageHead.astro';
+import { TOOLS } from '../../lib/tools';
+---
+<Base title="机场观察工具中心：评分、成本与延迟分析工具 | 机场观察" description="十二个在浏览器本地运行的机场研究工具：综合评分计算、品牌比较、流量成本、月付年付对比、延迟分析、历史记录查询与风险自查清单。" searchType="工具" crumbs={[{ name: '工具中心', href: '/tools/' }]}>
+  <PageHead kicker="Research Tools" title="机场观察工具中心" lede="结果只来自你的输入、站内资料和公开的计算规则。本站没有在线检测接口，因此不提供任何“实时检测”。" />
+  <div class="wrap section">
+    <ul class="cards">{TOOLS.map((t, i) => <li class="card"><span class="fileno">工具 {String(i + 1).padStart(2, '0')}</span><h3><a href={`/tools/${t.slug}/`}>{t.name}</a></h3><p>{t.desc}</p></li>)}</ul>
+  </div>
+</Base>

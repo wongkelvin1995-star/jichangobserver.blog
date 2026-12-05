@@ -1,0 +1,4 @@
+---
+import { CELL_LABEL } from '../../lib/status-core';
+---
+<ul class="legend">{Object.entries(CELL_LABEL).map(([k, v]) => <li><i class={k} aria-hidden="true" />{v}</li>)}</ul>
