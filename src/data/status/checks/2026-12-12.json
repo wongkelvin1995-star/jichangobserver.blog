@@ -353,6 +353,182 @@
      "error": null
     }
    ]
+  },
+  {
+   "time": "2026-12-12T21:00:07+08:00",
+   "valid": true,
+   "control": [
+    {
+     "url": "https://www.baidu.com/",
+     "ok": true
+    },
+    {
+     "url": "https://www.qq.com/",
+     "ok": true
+    }
+   ],
+   "results": [
+    {
+     "brand": "lingdong",
+     "host": "varnexa.lingdongaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 230,
+     "error": null
+    },
+    {
+     "brand": "twilight",
+     "host": "varnexa.twilightaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 177,
+     "error": null
+    },
+    {
+     "brand": "breezenet",
+     "host": "edp01.breezenetaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 223,
+     "error": null
+    },
+    {
+     "brand": "flycat",
+     "host": "flycat1.flycatvipaff.cc",
+     "ok": true,
+     "http": 200,
+     "ms": 309,
+     "error": null
+    },
+    {
+     "brand": "dalaoyun",
+     "host": "a01vipaff.dalaoyunaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 466,
+     "error": null
+    },
+    {
+     "brand": "flyv",
+     "host": "flyv.site",
+     "ok": true,
+     "http": 200,
+     "ms": 236,
+     "error": null
+    },
+    {
+     "brand": "wavenet",
+     "host": "varnexa.wavenetaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 152,
+     "error": null
+    },
+    {
+     "brand": "invisible",
+     "host": "varnexa.invisibleaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 159,
+     "error": null
+    },
+    {
+     "brand": "laddercloud",
+     "host": "tiziy01.ladderaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 419,
+     "error": null
+    },
+    {
+     "brand": "worryfree",
+     "host": "wep01.worryfreeaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 260,
+     "error": null
+    },
+    {
+     "brand": "firefly",
+     "host": "vip02.fireflyaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 133,
+     "error": null
+    },
+    {
+     "brand": "quanqiuyun",
+     "host": "n3oplhjnm.quanqiugttt1.club",
+     "ok": true,
+     "http": 200,
+     "ms": 487,
+     "error": null
+    },
+    {
+     "brand": "civet",
+     "host": "vip02.civetaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 547,
+     "error": null
+    },
+    {
+     "brand": "flashleap",
+     "host": "vip02.flashleapaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 345,
+     "error": null
+    },
+    {
+     "brand": "kuajie",
+     "host": "vip02.kuajieaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 547,
+     "error": null
+    },
+    {
+     "brand": "sogocloud",
+     "host": "wzjc.sogoyunaff.cc",
+     "ok": true,
+     "http": 200,
+     "ms": 327,
+     "error": null
+    },
+    {
+     "brand": "onlyrabbit",
+     "host": "fast.v2yunvipaff.com",
+     "ok": true,
+     "http": 200,
+     "ms": 109,
+     "error": null
+    },
+    {
+     "brand": "u1s1",
+     "host": "pkdj7.vipaff.cc",
+     "ok": true,
+     "http": 200,
+     "ms": 179,
+     "error": null
+    },
+    {
+     "brand": "lightspeed",
+     "host": "eszqd.guangzssytt.cyou",
+     "ok": true,
+     "http": 200,
+     "ms": 428,
+     "error": null
+    },
+    {
+     "brand": "stardream",
+     "host": "vip05.xdmaffvip.com",
+     "ok": true,
+     "http": 200,
+     "ms": 202,
+     "error": null
+    }
+   ]
   }
  ]
 }
